@@ -1,0 +1,60 @@
+name: CI
+
+on:
+    push:
+        branches: [main]
+    pull_request:
+
+jobs:
+    lint:
+        runs-on: ubuntu-latest
+        steps:
+            - uses: actions/checkout@v4
+            - uses: shivammathur/setup-php@v2
+              with:
+                  php-version: '8.4'
+                  coverage: none
+            - name: PHP lint
+              run: find src tests compat -name '*.php' -print0 | xargs -0 -n1 -P4 php -l > /dev/null
+
+    tests:
+        name: PHPStan and tests (PHP ${{ matrix.php }}, ${{ matrix.database }})
+        runs-on: ubuntu-latest
+        strategy:
+            fail-fast: false
+            matrix:
+                include:
+                    - { php: '8.4', database: 'mariadb:11.4' }
+                    - { php: '8.5', database: 'mariadb:12.3' }
+                    - { php: '8.5', database: 'mysql:8.4' }
+        services:
+            db:
+                image: ${{ matrix.database }}
+                ports: ['3306:3306']
+                env:
+                    MYSQL_ROOT_PASSWORD: root
+                    MARIADB_ROOT_PASSWORD: root
+                    MYSQL_DATABASE: catlyn_test
+                    MARIADB_DATABASE: catlyn_test
+                options: >-
+                    --health-cmd="mysqladmin ping -h 127.0.0.1 -proot || mariadb-admin ping -h 127.0.0.1 -proot"
+                    --health-interval=5s --health-timeout=5s --health-retries=20
+        env:
+            APP_ENV: test
+            CATLYN_TEST: 1
+            CATLYN_PROJECT_ROOT: ${{ github.workspace }}
+            CATLYN_TEST_DB_DSN: mysql://root:root@127.0.0.1:3306/catlyn_test
+        steps:
+            - uses: actions/checkout@v4
+            - uses: shivammathur/setup-php@v2
+              with:
+                  php-version: ${{ matrix.php }}
+                  coverage: none
+                  extensions: intl, pdo_mysql, gd, bcmath
+            - name: Set up the test app
+              run: .github/ci/scripts/setup-catlyn-environment.sh
+            - uses: ramsey/composer-install@v3
+            - name: PHPStan
+              run: vendor/bin/phpstan analyse --no-progress --memory-limit=2G
+            - name: Codeception
+              run: vendor/bin/codecept run -c .

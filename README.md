@@ -1,4 +1,93 @@
-# E-Commerce Framework
+# Catlyn Ecommerce Bundle
+
+[![CI](https://github.com/catlynmdm/ecommerce-bundle/actions/workflows/ci.yaml/badge.svg)](https://github.com/catlynmdm/ecommerce-bundle/actions/workflows/ci.yaml)
+[![Packagist](https://img.shields.io/packagist/v/catlyn/ecommerce-bundle?include_prereleases)](https://packagist.org/packages/catlyn/ecommerce-bundle)
+[![License: GPL v3](https://img.shields.io/badge/license-GPLv3-blue.svg)](LICENSE.md)
+
+The e-commerce framework for [Catlyn](https://catlyn.io): product index and filters, carts, prices and
+taxes, pricing rules and vouchers, checkout, payment and order management. Your product data stays in
+Catlyn; the bundle gives you the building blocks for the shop on top of it.
+
+It is based on the e-commerce framework of Pimcore 11, see [NOTICE.md](NOTICE.md).
+
+## Requirements
+
+| | Version |
+| --- | --- |
+| Catlyn | 1.0 or later |
+| PHP | 8.4, 8.5 |
+| Symfony | 7.4 |
+| Database | MariaDB 11.4 or later, MySQL 8.4 or later |
+
+## Install
+
+```bash
+composer require catlyn/ecommerce-bundle
+bin/console catlyn:bundle:install CatlynEcommerceBundle
+```
+
+With the Catlyn Docker setup, run both commands with `docker compose exec php`.
+
+The installer adds the order, voucher, tax class and filter definition classes, the field collections the
+framework needs, its tables, translations and permissions. Your product and category classes are your
+own: make them extend `Catlyn\EcommerceBundle\Model\AbstractProduct` and `AbstractCategory`, or implement
+the interfaces. See [Installation](./doc/03_Installation/README.md).
+
+## Configure
+
+All settings live under the `catlyn_ecommerce` key, for example in `config/packages/ecommerce.yaml`:
+
+```yaml
+catlyn_ecommerce:
+    index_service:
+        tenants:
+            default:
+                attributes:
+                    name: { type: varchar(255), locale: en }
+                    price: { type: double }
+    checkout_manager:
+        tenants:
+            _defaults:
+                payment:
+                    provider: test
+```
+
+The full reference is in [Configuration](./doc/04_Configuration/README.md); `bin/console config:dump-reference catlyn_ecommerce`
+prints every option.
+
+## Coming from Pimcore
+
+Code written for `pimcore/ecommerce-framework-bundle` 1.x keeps working:
+
+- **Class names:** `Pimcore\Bundle\EcommerceFrameworkBundle\*` classes and interfaces are aliases of their
+  `Catlyn\EcommerceBundle\*` counterparts, loaded on first use (`compat/aliases.php`). `instanceof` checks
+  and type hints work with either name. Switch to the new names when you touch the code; a search and replace
+  of `Pimcore\Bundle\EcommerceFrameworkBundle` with `Catlyn\EcommerceBundle` is enough.
+- **Configuration:** settings under `pimcore_ecommerce_framework` are read as `catlyn_ecommerce`, with a
+  deprecation notice. Rename the key.
+- **Templates:** `@PimcoreEcommerceFramework/...` still finds the bundle's templates; the new name is
+  `@CatlynEcommerce/...`.
+- **Database:** table names (`ecommerceframework_*`) and the installed classes are unchanged, so existing
+  carts, orders, vouchers and pricing rules stay where they are.
+
+Changed on purpose:
+
+- **Other Pimcore names:** Catlyn itself renamed `Pimcore\` to `Catlyn\`. Code using
+  `Pimcore\Model\...` or other core classes needs that rename too, see the Catlyn upgrade notes.
+- **Service ids and events:** names that started with `pimcore_ecommerce` or `pimcore.ecommerce` now start
+  with `catlyn_ecommerce` and `catlyn.ecommerce`.
+- **Personalization:** the `TargetGroup` pricing condition is gone, together with the dependency on
+  `pimcore/personalization-bundle`.
+- **Google Analytics:** the Universal Analytics trackers (`Ecommerce`, `EnhancedEcommerce`,
+  `UniversalEcommerce`) are gone; Google switched Universal Analytics off. The Tag Manager tracker stays:
+  print its `dataLayer` with `{{ catlyn_ecommerce_tracking_codes() }}` in your layout's `<head>`.
+- **Elasticsearch and OpenSearch:** `es_client_name` and `opensearch_client_name` take the service id of a
+  client you define, see [Elasticsearch](./doc/05_Index_Service/01_Product_Index_Configuration/07_Elastic_Search/01_Configuration_Details.md).
+
+## Demo store
+
+A demo store built on this bundle, with products, variants, cart, checkout with a test payment provider and
+order confirmation, is maintained separately. Ask us at [catlyn.io](https://catlyn.io) for a walkthrough.
 
 ## Why Catlyn E-Commerce Framework
 The e-commerce environment has fundamentally changed and e-commerce projects often face new challenges like: 
@@ -37,11 +126,9 @@ it is a set of tools and functionality to help building e-commerce applications 
 - Tools for working with and managing Orders
 - Concepts for setting up multi tenant and multi shop solutions
 
-For a first impression have a look at our [Demo](https://demo.catlyn.fun). For more complex solutions
-have a look at our [case studies](https://pimcore.com/en/customers?industry=&capability=618). 
 
 
-## Working With E-Commerce Framework
+## Documentation
  
 Following aspects are short-cuts into the documentation for start working with the E-Commerce Framework: 
 
@@ -56,3 +143,11 @@ Following aspects are short-cuts into the documentation for start working with t
 - [Working with Orders](./doc/17_Order_Manager/README.md)
 - [Tracking Manager](./doc/19_Tracking_Manager.md)
 - [Events](./doc/20_Event_API_and_Event_Manager.md)
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md). Security issues: see [SECURITY.md](SECURITY.md).
+
+## License
+
+GNU General Public License version 3, see [LICENSE.md](LICENSE.md) and [NOTICE.md](NOTICE.md).

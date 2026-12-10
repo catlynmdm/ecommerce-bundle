@@ -81,7 +81,7 @@ completely free how to merge common configuration entries.
 
 When configuring tenant specific services, there are multiple configuration entries demanding a service ID as configuration
 value. This means, the system expects the configured value to be available as service definition on the container. You can
-read through the service definitions defined in [CatlynEcommerceBundle](https://github.com/pimcore/ecommerce-framework-bundle/blob/1.x/src/Resources/config)
+read through the service definitions defined in [CatlynEcommerceBundle](https://github.com/catlynmdm/ecommerce-bundle/blob/main/src/Resources/config)
 to get an insight of default e-commerce services.
 
 As an example let's take a look at a price system configuration:
@@ -136,7 +136,7 @@ service ID as *template* to configure 2 independent child services by utilizing 
 
 This means, that when you request the `Catlyn\EcommerceBundle\OrderManager\OrderManager` service from the
 container, it would be neither the default nor the b2b tenant. In fact, getting that service directly wouldn't work anyways
-as it is missing dependencies. If you take a look at the [service definition](https://github.com/pimcore/ecommerce-framework-bundle/tree/1.x/src/Resources/config/order_manager.yaml)
+as it is missing dependencies. If you take a look at the [service definition](https://github.com/catlynmdm/ecommerce-bundle/tree/main/src/Resources/config/order_manager.yaml)
 you can see that the definition is missing the `OrderAgentFactoryInterface` argument which will be resolved and set for each
 tenant specific order manager.
 

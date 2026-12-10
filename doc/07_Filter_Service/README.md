@@ -28,7 +28,7 @@ Therefore `\Catlyn\EcommerceBundle\FilterService\FilterType\AbstractFilterType` 
 `getFilterValues()` and `addCondition()` to be implemented. 
 
 Each Filter Type needs to be defined as service and registered on the `catlyn_ecommerce.filter_service` configuration.
-The framework already defines a number of core filter types in [filter_service_filter_types.yaml](https://github.com/pimcore/ecommerce-framework-bundle/blob/1.x/src/Resources/config/filter_service_filter_types.yaml).
+The framework already defines a number of core filter types in [filter_service_filter_types.yaml](https://github.com/catlynmdm/ecommerce-bundle/blob/main/src/Resources/config/filter_service_filter_types.yaml).
 
 > FilterTypes are dependent of the used index backend. You need to use different FilterTypes when using MySQL, ElasticSearch or OpenSearch etc. 
 > Catlyn ships with FilterTypes implementations for all supported index backends. For details see for example 
@@ -139,7 +139,7 @@ The Filter Definition class can be extended and modified to custom needs of the 
 
 Filter Definition objects can be assigned to category objects to build up automatic category pages or to area bricks in 
 Catlyn documents to set up manual landing pages etc. 
-Both is demonstrated at our [Demo](https://demo.catlyn.fun) and also available as 
+Both is demonstrated at our [demo store](https://github.com/catlynmdm/ecommerce-bundle#demo-store) and also available as 
 [source code](https://github.com/pimcore/demo). 
 
 In case that a filter contains relational objects (`FilterMultiRelation`, `FilterRelation`, etc.), 

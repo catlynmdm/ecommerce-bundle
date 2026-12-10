@@ -13,7 +13,7 @@ In terms of product availabilities and stocks, the very similar concept of Avail
 
 A price system is a class implementing `Catlyn\EcommerceBundle\PriceSystem\PriceSystemInterface` which is defined
 as service and registered with a name in the `catlyn_ecommerce.price_systems` configuration tree. The framework
-already ships with a number of [concrete implementations](https://github.com/pimcore/ecommerce-framework-bundle/blob/1.x/src/PriceSystem)
+already ships with a number of [concrete implementations](https://github.com/catlynmdm/ecommerce-bundle/blob/main/src/PriceSystem)
 which you can use as starting point.
 
 There are 3 places where the configuration of Price Systems takes place: 
@@ -81,9 +81,9 @@ catlyn_ecommerce:
 
 ```
 
-> The simplest price system is [`Catlyn\EcommerceBundle\PriceSystem\AttributePriceSystem`](https://github.com/pimcore/ecommerce-framework-bundle/blob/1.x/src/PriceSystem/AttributePriceSystem.php) 
+> The simplest price system is [`Catlyn\EcommerceBundle\PriceSystem\AttributePriceSystem`](https://github.com/catlynmdm/ecommerce-bundle/blob/main/src/PriceSystem/AttributePriceSystem.php) 
 > which reads the price from an attribute of the product object. For implementing custom price systems have a look at method comments 
-> of [`\Catlyn\EcommerceBundle\PriceSystem\PriceSystemInterface`](https://github.com/pimcore/ecommerce-framework-bundle/blob/1.x/src/PriceSystem/PriceSystemInterface.php) 
+> of [`\Catlyn\EcommerceBundle\PriceSystem\PriceSystemInterface`](https://github.com/catlynmdm/ecommerce-bundle/blob/main/src/PriceSystem/PriceSystemInterface.php) 
 > and the implementations of the existing price systems. 
 
 

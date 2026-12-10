@@ -4,6 +4,7 @@ $finder = PhpCsFixer\Finder::create()
     ->in([
         __DIR__ . '/src',
         __DIR__ . '/tests',
+        __DIR__ . '/compat',
     ])
 
     ->exclude([
@@ -20,18 +21,6 @@ $config->setRules([
     'array_syntax'           => ['syntax' => 'short'],
     'list_syntax'            => ['syntax' => 'short'],
 
-    'header_comment'         => [
-        'comment_type' => 'PHPDoc',
-        'header' => 'Catlyn' . PHP_EOL . PHP_EOL .
-            'This source file is available under two different licenses:' . PHP_EOL .
-            '- GNU General Public License version 3 (GPLv3)' . PHP_EOL .
-            '- Catlyn Commercial License (PCL)' . PHP_EOL .
-            'Full copyright and license information is available in' . PHP_EOL .
-            'LICENSE.md which is distributed with this source code.' . PHP_EOL .
-            PHP_EOL .
-            ' @copyright  Copyright (c) Pimcore GmbH (http://www.pimcore.org)' . PHP_EOL .
-            ' @license    http://www.pimcore.org/license     GPLv3 and PCL'
-    ],
 
     'blank_line_before_statement'         => true,
     'encoding'                            => true,

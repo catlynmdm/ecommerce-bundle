@@ -5,13 +5,13 @@ This section describes the installation of the E-Commerce Framework and the firs
 ## Installation
 
 ### Minimum Requirements
-* Catlyn >= 11.0
+* Catlyn 1.0 or later
 
 ### Install
 
 Install bundle via composer:
 ```bash 
-composer require catlyn/ecommerce-framework-bundle
+composer require catlyn/ecommerce-bundle
 ```
 
 Enable bundle via console or extensions manager:
@@ -67,7 +67,7 @@ There are two ways of preparing a Catlyn class for product-usage in the E-Commer
 the parent class functionality or the overriding models functionality of Catlyn 
 (see also [Overriding Models](https://github.com/pimcore/pimcore/tree/11.x/doc/20_Extending_Pimcore/03_Overriding_Models.md)).
 
-> If using the abstract class, also have a look at its [implementation](https://github.com/pimcore/ecommerce-framework-bundle/tree/1.x/src/Model/AbstractProduct.php). 
+> If using the abstract class, also have a look at its [implementation](https://github.com/catlynmdm/ecommerce-bundle/tree/main/src/Model/AbstractProduct.php). 
 You might need to override a few methods that cannot be implemented by the abstract class and throw an 
 exception depending on the use case you are using it. 
 

@@ -29,7 +29,7 @@ catlyn_ecommerce:
                     # Class for order item listing
                     list_item_class: Catlyn\EcommerceBundle\OrderManager\Order\Listing\Item
                     # Default parent folder for new orders, will be parsed by strftime()
-                    # @deprecated since catlyn/ecommerce-framework-bundle v1.1.0, please use `order_parent_path` instead 
+                    # @deprecated since catlyn/ecommerce-bundle v1.1.0, please use `order_parent_path` instead 
                     # NB: this configuration node will be ignored when the new one is set
                     parent_order_folder: /order/%%Y/%%m/%%d # deprecated and discouraged
                     # Default parent folder for new order items, can use Carbon date format parameters wrapped by `*` eg. *D*
