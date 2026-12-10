@@ -28,11 +28,10 @@
       "php-http/discovery": false
     }
   },
-  "minimum-stability": "beta",
   "prefer-stable": true,
   "require": {
-    "catlyn/admin-ui-classic-bundle": "^1.0.0-beta.9",
-    "catlyn/catlyn": "^1.0.0-beta.9",
+    "catlyn/admin-ui-classic-bundle": "^1.0",
+    "catlyn/catlyn": "^1.0",
     "knplabs/knp-paginator-bundle": "^6.0",
     "php": "~8.4.0 || ~8.5.0 || ~8.6.0",
     "symfony/form": "^7.4",

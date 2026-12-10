@@ -3,6 +3,12 @@
 All notable changes to `catlyn/ecommerce-bundle`. The versions before 1.0.0 are those of
 `pimcore/ecommerce-framework-bundle`, see its own release notes.
 
+## 1.0.0 LTS
+
+First stable release, for Catlyn 1.0. It contains everything from the betas below.
+
+- Requires Catlyn `^1.0` (stable).
+
 ## 1.0.0-beta.3
 
 - `StripeCheckout`: `submit_message` option, a text shown above Stripe's pay button.
