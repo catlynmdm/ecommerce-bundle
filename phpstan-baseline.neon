@@ -229,12 +229,6 @@ parameters:
 			path: src/OfferTool/DefaultService.php
 
 		-
-			message: '#^PHPDoc tag @var with type Catlyn\\EcommerceBundle\\PaymentManager\\V7\\Payment\\PaymentInterface is not subtype of native type Catlyn\\Model\\DataObject\\Objectbrick\|null\.$#'
-			identifier: varTag.nativeType
-			count: 1
-			path: src/OrderManager/V7/OrderAgent.php
-
-		-
 			message: '#^Call to function is_array\(\) with array\<string\> will always evaluate to true\.$#'
 			identifier: function.alreadyNarrowedType
 			count: 1

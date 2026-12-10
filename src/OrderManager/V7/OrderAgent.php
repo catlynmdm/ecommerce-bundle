@@ -236,7 +236,7 @@ class OrderAgent implements OrderAgentInterface
             $order = $this->getOrder();
 
             // get first available provider
-            foreach ($order->getPaymentProvider()->getBrickGetters() as $method) {
+            foreach ($order->getPaymentProvider()?->getBrickGetters() ?? [] as $method) {
                 /** @var AbstractData|null $providerData */
                 $providerData = $order->getPaymentProvider()->{$method}();
                 if ($providerData) {
@@ -281,11 +281,14 @@ class OrderAgent implements OrderAgentInterface
         // save provider data
         $order = $this->getOrder();
 
-        /** @var PaymentInterface $provider */
         $provider = $order->getPaymentProvider();
 
         // load existing
         $providerDataGetter = 'getPaymentProvider' . $paymentProvider->getName();
+        // providers without a PaymentProvider<Name> brick on the order keep no data there
+        if (!$provider || !method_exists($provider, $providerDataGetter)) {
+            return $this;
+        }
         $providerData = $provider->{$providerDataGetter}();
 
         if (!$providerData) {
