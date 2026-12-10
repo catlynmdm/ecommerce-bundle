@@ -51,7 +51,7 @@ catlyn_ecommerce:
                 provider_id: Catlyn\EcommerceBundle\PaymentManager\Payment\TestPayment
                 profile: default
                 profiles:
-                    default: ~
+                    default: {}
     checkout_manager:
         tenants:
             _defaults:
