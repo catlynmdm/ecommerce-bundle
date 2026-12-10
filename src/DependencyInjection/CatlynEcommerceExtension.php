@@ -31,8 +31,6 @@ use Catlyn\EcommerceBundle\OrderManager\OrderManagerLocatorInterface;
 use Catlyn\EcommerceBundle\PriceSystem\PriceSystemLocator;
 use Catlyn\EcommerceBundle\PricingManager\PricingManagerLocator;
 use Catlyn\EcommerceBundle\PricingManager\PricingManagerLocatorInterface;
-use Catlyn\Bundle\ElasticsearchClientBundle\DependencyInjection\CatlynElasticsearchClientExtension;
-use Catlyn\Bundle\OpenSearchClientBundle\DependencyInjection\CatlynOpenSearchClientExtension;
 use Symfony\Component\Config\Definition\Exception\InvalidConfigurationException;
 use Symfony\Component\Config\FileLocator;
 use Symfony\Component\DependencyInjection\ChildDefinition;
@@ -472,14 +470,14 @@ final class CatlynEcommerceExtension extends ConfigurableExtension implements Pr
             if (!empty($tenantConfig['config_options']['es_client_name'])) {
                 $worker->addMethodCall(
                     'setElasticSearchClient',
-                    [new Reference(CatlynElasticsearchClientExtension::CLIENT_SERVICE_PREFIX . $tenantConfig['config_options']['es_client_name'])]
+                    [new Reference($tenantConfig['config_options']['es_client_name'])]
                 );
             }
 
             if (!empty($tenantConfig['config_options']['opensearch_client_name'])) {
                 $worker->addMethodCall(
                     'setOpenSearchClient',
-                    [new Reference(CatlynOpenSearchClientExtension::CLIENT_SERVICE_PREFIX . $tenantConfig['config_options']['opensearch_client_name'])]
+                    [new Reference($tenantConfig['config_options']['opensearch_client_name'])]
                 );
             }
 

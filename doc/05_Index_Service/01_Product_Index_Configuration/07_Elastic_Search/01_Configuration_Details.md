@@ -14,24 +14,20 @@ Index settings that are used when creating a new index. They are passed 1:1 as
 settings param to the body of the create index command. Details see 
 also [elasticsearch Docs](https://www.elastic.co/guide/en/elasticsearch/client/php-api/current/_index_management_operations.html). 
 
-#### `es_client_name` (for Elasticsearch 8 only)
-Elasticsearch 8 client configuration takes place via 
-[Catlyn Elasticsearch Client Bundle](https://github.com/pimcore/elasticsearch-client) and has two parts.
+#### `es_client_name`
+The service id of the `Elastic\Elasticsearch\Client` the tenant uses. Define the client as a service of your
+application, for example in `config/services.yaml`:
 
-1) Configuring an elasticsearch client in separate configuration
 ```yaml
-# Configure an elasticsearch client 
-catlyn_elasticsearch_client:
-    es_clients:
-        default:
-            hosts: ['elastic:9200']
-            username: 'elastic'
-            password: 'somethingsecret'
-            logger_channel: 'catlyn.elasticsearch'    
+services:
+    app.search_client:
+        class: Elastic\Elasticsearch\Client
+        factory: ['Elastic\Elasticsearch\ClientBuilder', 'fromConfig']
+        arguments:
+            - { hosts: ['http://elastic:9200'] }
 ```
 
-2) Define the client name to be used by an elasticsearch tenant. This will be done via the `es_client_name` configuration 
-   in the `config_options`. 
+and set `es_client_name: app.search_client` in the `config_options` of the tenant.
 
 ##### `synonym_providers`
 Specify synonym providers for synonym filters defined in filter section of index settings. 
@@ -52,7 +48,7 @@ catlyn_ecommerce:
                         indexName: 'ecommerce-demo-elasticsearch'
 
                     # elasticsearch client name, for Elasticsearch 8 only
-                    es_client_name: default
+                    es_client_name: app.search_client
 
                     index_settings:
                         number_of_shards: 5

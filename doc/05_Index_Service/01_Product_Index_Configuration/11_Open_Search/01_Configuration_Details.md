@@ -14,23 +14,19 @@ settings param to the body of the create index command. Details see
 also [OpenSearch Docs](https://opensearch.org/docs/latest/api-reference/index-apis/index/). 
 
 #### `opensearch_client_name`
-OpenSearch client configuration takes place via 
-[Catlyn OpenSearch Client Bundle](https://github.com/pimcore/opensearch-client) and has two parts.
+The service id of the `OpenSearch\Client` the tenant uses. Define the client as a service of your
+application, for example in `config/services.yaml`:
 
-1) Configuring an OpenSearch client in separate configuration
 ```yaml
-# Configure an OpenSearch client 
-catlyn_open_search_client:
-    clients:
-        default:
-            hosts: [ 'opensearch:9200' ]
-            username: 'admin'
-            password: 'somethingsecret'
-            logger_channel: 'catlyn.opensearch'    
+services:
+    app.search_client:
+        class: OpenSearch\Client
+        factory: ['OpenSearch\ClientBuilder', 'fromConfig']
+        arguments:
+            - { hosts: ['https://opensearch:9200'] }
 ```
 
-2) Define the client name to be used by an OpenSearch tenant. This will be done via the `opensearch_client_name` configuration 
-   in the `config_options`. 
+and set `opensearch_client_name: app.search_client` in the `config_options` of the tenant.
 
 ##### `synonym_providers`
 Specify synonym providers for synonym filters defined in filter section of index settings. 
@@ -49,7 +45,7 @@ catlyn_ecommerce:
                     client_config:
                         indexName: 'ecommerce-demo-opensearch'
 
-                    opensearch_client_name: default
+                    opensearch_client_name: app.search_client
 
                     index_settings:
                         number_of_shards: 5
