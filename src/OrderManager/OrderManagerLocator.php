@@ -23,7 +23,7 @@ use Catlyn\EcommerceBundle\OrderManager\V7\OrderManagerInterface;
 
 class OrderManagerLocator extends CheckoutTenantAwareServiceLocator implements OrderManagerLocatorInterface
 {
-    public function getOrderManager(string $tenant = null): OrderManagerInterface
+    public function getOrderManager(?string $tenant = null): OrderManagerInterface
     {
         return $this->locate($tenant);
     }

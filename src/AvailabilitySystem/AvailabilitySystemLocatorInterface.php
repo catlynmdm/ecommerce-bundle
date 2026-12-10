@@ -19,7 +19,7 @@ namespace Catlyn\EcommerceBundle\AvailabilitySystem;
 
 interface AvailabilitySystemLocatorInterface
 {
-    public function getAvailabilitySystem(string $name = null): AvailabilitySystemInterface;
+    public function getAvailabilitySystem(?string $name = null): AvailabilitySystemInterface;
 
     public function hasAvailabilitySystem(string $name): bool;
 }

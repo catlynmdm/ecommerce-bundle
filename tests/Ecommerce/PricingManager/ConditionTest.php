@@ -185,7 +185,7 @@ class ConditionTest extends EcommerceTestCase
         $this->assertTrue($catalogCategory->check($environment), 'check filled environment with parent category');
     }
 
-    private function mockProduct(int $id, int $parentId = null): AbstractProduct
+    private function mockProduct(int $id, ?int $parentId = null): AbstractProduct
     {
         $product = $this->getMockBuilder(AbstractProduct::class)->getMock();
         $product->method('getId')->willReturn($id);

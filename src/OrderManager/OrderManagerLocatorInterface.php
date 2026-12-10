@@ -21,7 +21,7 @@ use Catlyn\EcommerceBundle\OrderManager\V7\OrderManagerInterface;
 
 interface OrderManagerLocatorInterface
 {
-    public function getOrderManager(string $tenant = null): OrderManagerInterface;
+    public function getOrderManager(?string $tenant = null): OrderManagerInterface;
 
     public function hasOrderManager(string $tenant): bool;
 }

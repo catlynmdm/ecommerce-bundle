@@ -209,7 +209,7 @@ class Listing extends \Catlyn\Model\Listing\AbstractListing implements PaginateL
         }
     }
 
-    public static function getCountByLength(int $length, int $seriesId = null): ?int
+    public static function getCountByLength(int $length, ?int $seriesId = null): ?int
     {
         $query = 'SELECT COUNT(*) as count FROM ' . \Catlyn\EcommerceBundle\VoucherService\Token\Dao::TABLE_NAME . ' WHERE length = ?';
         $params = [$length];

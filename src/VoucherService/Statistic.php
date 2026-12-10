@@ -49,7 +49,7 @@ class Statistic extends \Catlyn\Model\AbstractModel
      *
      * @throws \Exception
      */
-    public static function getBySeriesId(int $seriesId, int $usagePeriod = null): bool|array
+    public static function getBySeriesId(int $seriesId, ?int $usagePeriod = null): bool|array
     {
         $db = \Catlyn\Db::get();
 
@@ -91,7 +91,7 @@ class Statistic extends \Catlyn\Model\AbstractModel
     /**
      * @param int $duration days
      */
-    public static function cleanUpStatistics(int $duration, int $seriesId = null): bool
+    public static function cleanUpStatistics(int $duration, ?int $seriesId = null): bool
     {
         $query = 'DELETE FROM ' . \Catlyn\EcommerceBundle\VoucherService\Statistic\Dao::TABLE_NAME . ' WHERE DAY(DATEDIFF(date, NOW())) >= ?';
         $params[] = $duration;

@@ -115,7 +115,7 @@ class AbstractRuleTest extends EcommerceTestCase
      *
      * @throws \TypeError
      */
-    protected function setUpProduct(int $id, float $grossPrice, PricingManagerInterface $pricingManager = null, array $categories = [], array $taxes = [], string $combinationType = TaxEntry::CALCULATION_MODE_COMBINE): CheckoutableInterface
+    protected function setUpProduct(int $id, float $grossPrice, ?PricingManagerInterface $pricingManager = null, array $categories = [], array $taxes = [], string $combinationType = TaxEntry::CALCULATION_MODE_COMBINE): CheckoutableInterface
     {
         $grossPrice = Decimal::create($grossPrice);
 
@@ -336,7 +336,7 @@ class AbstractRuleTest extends EcommerceTestCase
         return $rules;
     }
 
-    protected function mockProductForCondition(int $id, int $parentId = null): AbstractProduct
+    protected function mockProductForCondition(int $id, ?int $parentId = null): AbstractProduct
     {
         $product = $this->getMockBuilder(AbstractProduct::class)->getMock();
         $product->method('getId')->willReturn($id);
