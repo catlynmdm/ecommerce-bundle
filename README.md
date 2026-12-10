@@ -62,6 +62,29 @@ catlyn_ecommerce:
 `TestPayment` is a payment provider for development and demo shops: it moves no money and sends the
 customer straight back to the `return_url` of the start payment request. Use a real provider in a live shop.
 
+### Stripe
+
+`StripeCheckout` sends the customer to a payment page hosted by Stripe and reads the result back from
+Stripe's API when they return; the query string is never trusted. Keep the secret key in an environment
+variable:
+
+```yaml
+catlyn_ecommerce:
+    payment_manager:
+        providers:
+            stripe:
+                provider_id: Catlyn\EcommerceBundle\PaymentManager\Payment\StripeCheckout
+                profile: default
+                profiles:
+                    default:
+                        secret_key: '%env(STRIPE_SECRET_KEY)%'
+                        # payment_method_types: [card]   # default: what the Stripe dashboard allows
+```
+
+Start the payment with a `return_url`, as for `TestPayment`. The payment is captured right away, so the
+order is committed as paid; `executeCredit()` refunds through Stripe. Use a `sk_test_…` key and
+[Stripe's test cards](https://docs.stripe.com/testing) until the shop goes live.
+
 The full reference is in [Configuration](./doc/04_Configuration/README.md); `bin/console config:dump-reference catlyn_ecommerce`
 prints every option.
 

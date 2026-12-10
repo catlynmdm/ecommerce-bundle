@@ -9,3 +9,5 @@ services:
             - '@catlyn_ecommerce.locator.payment_manager.provider'
 
     Catlyn\EcommerceBundle\PaymentManager\Payment\TestPayment: ~
+
+    Catlyn\EcommerceBundle\PaymentManager\Payment\StripeCheckout: ~

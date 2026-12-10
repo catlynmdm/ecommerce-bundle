@@ -3,6 +3,12 @@
 All notable changes to `catlyn/ecommerce-bundle`. The versions before 1.0.0 are those of
 `pimcore/ecommerce-framework-bundle`, see its own release notes.
 
+## 1.0.0-beta.2
+
+- New: `StripeCheckout`, a payment provider for Stripe Checkout (hosted payment page, refunds).
+- Requires `symfony/http-client`.
+- Fixed: PHP 8.4 deprecation for the dynamic properties of start payment requests.
+
 ## 1.0.0-beta.1
 
 First release as the Catlyn Ecommerce Bundle, based on `pimcore/ecommerce-framework-bundle` v1.3.5.
