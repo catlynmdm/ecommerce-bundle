@@ -16,6 +16,7 @@ declare(strict_types=1);
 
 namespace Catlyn\EcommerceBundle\PaymentManager\V7\Payment\StartPaymentRequest;
 
+#[\AllowDynamicProperties]
 class AbstractRequest implements \ArrayAccess
 {
     public function __construct(array $data = [])
