@@ -13,19 +13,8 @@ services:
     # Predefined core trackers. The item builder can be overwritten via config (see extension).
     #
 
-    Catlyn\EcommerceBundle\Tracking\Tracker\Analytics\EnhancedEcommerce:
-        arguments:
-            $trackingItemBuilder: '@Catlyn\EcommerceBundle\Tracking\TrackingItemBuilder'
-
-    Catlyn\EcommerceBundle\Tracking\Tracker\Analytics\Ecommerce:
-        arguments:
-            $trackingItemBuilder: '@Catlyn\EcommerceBundle\Tracking\TrackingItemBuilder'
-
-    Catlyn\EcommerceBundle\Tracking\Tracker\Analytics\UniversalEcommerce:
-        arguments:
-            $trackingItemBuilder: '@Catlyn\EcommerceBundle\Tracking\TrackingItemBuilder'
-
     Catlyn\EcommerceBundle\Tracking\Tracker\GoogleTagManager:
         arguments:
             $trackingItemBuilder: '@Catlyn\EcommerceBundle\Tracking\TrackingItemBuilder'
 
+    Catlyn\EcommerceBundle\Twig\TrackingExtension: ~

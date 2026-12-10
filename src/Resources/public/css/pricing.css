@@ -95,10 +95,6 @@
 .bundle_ecommerce_pricing_icon_conditionTenant {
     background: url("/bundles/catlynadmin/img/flat-color-icons/department.svg") no-repeat center center !important;
 }
-.bundle_ecommerce_pricing_icon_conditionTargetGroup {
-    background: url("/bundles/catlynadmin/img/flat-color-icons/manager.svg") no-repeat center center !important;
-}
-
 /** Actions **/
 .bundle_ecommerce_pricing_icon_actionGift {
     background: url("/bundles/catlynadmin/img/flat-color-icons/gift.svg") no-repeat center center !important;
@@ -109,4 +105,31 @@
 }
 .bundle_ecommerce_pricing_icon_actionFreeShipping {
     background: url("/bundles/catlynadmin/img/flat-color-icons/in_transit.svg") no-repeat center center !important;
+}
+
+/* condition brackets, from pimcore/personalization-bundle v1.1.1 (GPLv3) */
+.catlyn_targeting_bracket {
+    position: absolute;
+    top: 64px;
+    cursor: pointer;
+
+    color: #CCCCCC;
+    font-family: sans-serif;
+    font-size: 50px;
+}
+
+.catlyn_targeting_bracket:hover {
+    color: #B4B4B4;
+}
+
+.catlyn_targeting_bracket_active {
+    color: #000 !important;
+}
+
+.catlyn_targeting_bracket_left {
+    left: 5px;
+}
+
+.catlyn_targeting_bracket_right {
+    right: 5px;
 }

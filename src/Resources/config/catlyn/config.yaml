@@ -44,7 +44,6 @@ catlyn_ecommerce:
             ClientIp: \Catlyn\EcommerceBundle\PricingManager\Condition\ClientIp
             VoucherToken: \Catlyn\EcommerceBundle\PricingManager\Condition\VoucherToken
             Tenant: \Catlyn\EcommerceBundle\PricingManager\Condition\Tenant
-            TargetGroup: \Catlyn\EcommerceBundle\PricingManager\Condition\TargetGroup
         actions:
             ProductDiscount: \Catlyn\EcommerceBundle\PricingManager\Action\ProductDiscount
             CartDiscount: \Catlyn\EcommerceBundle\PricingManager\Action\CartDiscount
@@ -79,15 +78,6 @@ catlyn_ecommerce:
 
     tracking_manager:
         trackers:
-            enhanced_ecommerce:
-                id: Catlyn\EcommerceBundle\Tracking\Tracker\Analytics\EnhancedEcommerce
-                enabled: false
-            universal_ecommerce:
-                id: Catlyn\EcommerceBundle\Tracking\Tracker\Analytics\UniversalEcommerce
-                enabled: false
-            ecommerce:
-                id: Catlyn\EcommerceBundle\Tracking\Tracker\Analytics\Ecommerce
-                enabled: false
             tag_manager:
                 id: Catlyn\EcommerceBundle\Tracking\Tracker\GoogleTagManager
                 enabled: false

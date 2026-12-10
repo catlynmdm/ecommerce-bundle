@@ -151,18 +151,6 @@ class Installer extends AbstractInstaller
         if (!$appLoggerInstaller->isInstalled()) {
             $appLoggerInstaller->install();
         }
-
-        //Install PersonalizationBundle
-        $personalizationInstaller = \Catlyn::getContainer()->get(\Catlyn\Bundle\PersonalizationBundle\Installer::class);
-        if (!$personalizationInstaller->isInstalled()) {
-            $personalizationInstaller->install();
-        }
-
-        //Install GoogleMarketingBundle
-        $googleMarketingInstaller = \Catlyn::getContainer()->get(\Catlyn\Bundle\GoogleMarketingBundle\Installer::class);
-        if (!$googleMarketingInstaller->isInstalled()) {
-            $googleMarketingInstaller->install();
-        }
     }
 
     public function install(): void

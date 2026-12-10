@@ -20,7 +20,6 @@ use Catlyn\EcommerceBundle\CartManager\CartInterface;
 use Catlyn\EcommerceBundle\CartManager\CartItemInterface;
 use Catlyn\EcommerceBundle\Model\AbstractCategory;
 use Catlyn\EcommerceBundle\Model\CheckoutableInterface;
-use Catlyn\Bundle\PersonalizationBundle\Targeting\Model\VisitorInfo;
 
 interface EnvironmentInterface
 {
@@ -48,13 +47,6 @@ interface EnvironmentInterface
     public function setProduct(?CheckoutableInterface $product): static;
 
     public function getProduct(): ?CheckoutableInterface;
-
-    /**
-     * @return $this
-     */
-    public function setVisitorInfo(VisitorInfo $visitorInfo): static;
-
-    public function getVisitorInfo(): ?VisitorInfo;
 
     /**
      * @return $this

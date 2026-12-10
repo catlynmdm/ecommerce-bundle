@@ -21,7 +21,6 @@ use Catlyn\EcommerceBundle\CartManager\CartPriceModificator\Discount;
 use Catlyn\EcommerceBundle\Exception\InvalidConfigException;
 use Catlyn\EcommerceBundle\Model\CheckoutableInterface;
 use Catlyn\EcommerceBundle\PriceSystem\PriceInfoInterface as PriceSystemPriceInfoInterface;
-use Catlyn\Bundle\PersonalizationBundle\Targeting\VisitorInfoStorageInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 
 class PricingManager implements PricingManagerInterface
@@ -42,8 +41,6 @@ class PricingManager implements PricingManagerInterface
 
     protected array $options;
 
-    protected ?VisitorInfoStorageInterface $visitorInfoStorage = null;
-
     /**
      * @var RuleInterface[]|null
      */
@@ -52,15 +49,13 @@ class PricingManager implements PricingManagerInterface
     public function __construct(
         array $conditionMapping,
         array $actionMapping,
-        array $options = [],
-        VisitorInfoStorageInterface $visitorInfoStorage = null
+        array $options = []
     ) {
         $this->conditionMapping = $conditionMapping;
         $this->actionMapping = $actionMapping;
 
         $resolver = new OptionsResolver();
         $this->configureOptions($resolver);
-        $this->visitorInfoStorage = $visitorInfoStorage;
 
         $this->options = $resolver->resolve($options);
     }
@@ -126,10 +121,6 @@ class PricingManager implements PricingManagerInterface
         $env->setCart($cart);
         $env->setExecutionMode(EnvironmentInterface::EXECUTION_MODE_CART);
         $env->setProduct(null);
-        if ($this->visitorInfoStorage && $this->visitorInfoStorage->hasVisitorInfo()) {
-            $env->setVisitorInfo($this->visitorInfoStorage->getVisitorInfo());
-        }
-
         $categories = [];
         foreach ($cart->getItems() as $item) {
             $product = $item->getProduct();
@@ -279,10 +270,6 @@ class PricingManager implements PricingManagerInterface
 
         if ($priceInfo->getProduct() && method_exists($priceInfo->getProduct(), 'getCategories')) {
             $environment->setCategories((array)$priceInfo->getProduct()->getCategories());
-        }
-
-        if ($this->visitorInfoStorage && $this->visitorInfoStorage->hasVisitorInfo()) {
-            $environment->setVisitorInfo($this->visitorInfoStorage->getVisitorInfo());
         }
 
         $priceInfoWithRules = new $class($priceInfo, $environment);

@@ -20,7 +20,6 @@ use Catlyn\EcommerceBundle\CartManager\CartInterface;
 use Catlyn\EcommerceBundle\CartManager\CartItemInterface;
 use Catlyn\EcommerceBundle\Model\AbstractCategory;
 use Catlyn\EcommerceBundle\Model\CheckoutableInterface;
-use Catlyn\Bundle\PersonalizationBundle\Targeting\Model\VisitorInfo;
 use Symfony\Component\HttpFoundation\Session\Attribute\AttributeBagInterface;
 
 class Environment implements EnvironmentInterface
@@ -30,8 +29,6 @@ class Environment implements EnvironmentInterface
     protected ?CartItemInterface $cartItem = null;
 
     protected ?CheckoutableInterface $product = null;
-
-    protected ?VisitorInfo $visitorInfo = null;
 
     protected ?RuleInterface $rule = null;
 
@@ -84,18 +81,6 @@ class Environment implements EnvironmentInterface
     public function getProduct(): ?CheckoutableInterface
     {
         return $this->product;
-    }
-
-    public function setVisitorInfo(VisitorInfo $visitorInfo): static
-    {
-        $this->visitorInfo = $visitorInfo;
-
-        return $this;
-    }
-
-    public function getVisitorInfo(): ?VisitorInfo
-    {
-        return $this->visitorInfo;
     }
 
     public function setRule(RuleInterface $rule): static

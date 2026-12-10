@@ -11,4 +11,3 @@ services:
     Catlyn\EcommerceBundle\EventListener\Frontend\TrackingCodeFlashMessageListener: ~
     Catlyn\EcommerceBundle\EventListener\SessionBagListener: ~
 
-    Catlyn\EcommerceBundle\EventListener\Frontend\TrackingCodeSubscriber: ~

@@ -20,8 +20,6 @@ use Catlyn\Bundle\ApplicationLoggerBundle\CatlynApplicationLoggerBundle;
 use Catlyn\EcommerceBundle\DependencyInjection\Compiler\RegisterConfiguredServicesPass;
 use Catlyn\EcommerceBundle\Tools\Installer;
 use Catlyn\EcommerceBundle\Type\Decimal;
-use Catlyn\Bundle\GoogleMarketingBundle\CatlynGoogleMarketingBundle;
-use Catlyn\Bundle\PersonalizationBundle\CatlynPersonalizationBundle;
 use Catlyn\Extension\Bundle\AbstractCatlynBundle;
 use Catlyn\Extension\Bundle\CatlynBundleAdminClassicInterface;
 use Catlyn\Extension\Bundle\Traits\BundleAdminClassicTrait;
@@ -66,7 +64,6 @@ class CatlynEcommerceBundle extends AbstractCatlynBundle implements DependentBun
             '/bundles/catlynecommerce/js/pricing/config/panel.js',
             '/bundles/catlynecommerce/js/pricing/config/item.js',
             '/bundles/catlynecommerce/js/pricing/config/objects.js',
-            '/bundles/catlynecommerce/js/pricing/conditions/targetGroup.js',
             '/bundles/catlynecommerce/js/voucherservice/VoucherSeriesTab.js',
             '/bundles/catlynecommerce/js/order/OrderTab.js',
             '/admin/ecommerceframework/config/js-config',
@@ -88,8 +85,6 @@ class CatlynEcommerceBundle extends AbstractCatlynBundle implements DependentBun
     public static function registerDependentBundles(BundleCollection $collection): void
     {
         $collection->addBundle(CatlynApplicationLoggerBundle::class);
-        $collection->addBundle(CatlynPersonalizationBundle::class);
-        $collection->addBundle(CatlynGoogleMarketingBundle::class);
         $collection->addBundle(new WebpackEncoreBundle());
     }
 }
