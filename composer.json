@@ -1,8 +1,23 @@
 {
-  "name": "catlyn/ecommerce-framework-bundle",
-  "license": "GPL-3.0+",
+  "name": "catlyn/ecommerce-bundle",
+  "description": "E-commerce framework for Catlyn: product index and filters, cart, pricing rules, vouchers, checkout, payment and orders",
   "type": "catlyn-bundle",
-  "description": "Catlyn Ecommerce Bundle",
+  "license": "GPL-3.0-or-later",
+  "homepage": "https://catlyn.io",
+  "keywords": [
+    "catlyn",
+    "ecommerce",
+    "e-commerce",
+    "shop",
+    "cart",
+    "checkout",
+    "pim"
+  ],
+  "support": {
+    "issues": "https://github.com/catlynmdm/ecommerce-bundle/issues",
+    "source": "https://github.com/catlynmdm/ecommerce-bundle",
+    "docs": "https://github.com/catlynmdm/ecommerce-bundle/tree/main/doc"
+  },
   "config": {
     "sort-packages": true,
     "preferred-install": {
@@ -13,34 +28,37 @@
       "php-http/discovery": false
     }
   },
+  "minimum-stability": "beta",
   "prefer-stable": true,
   "require": {
-    "php": "~8.1.0 || ~8.2.0 || ~8.3.0",
-    "catlyn/catlyn": "^11.0.7",
-    "catlyn/personalization-bundle": "^1.0",
-    "catlyn/google-marketing-bundle": "^1.0",
-    "knplabs/knp-paginator-bundle": "^6.0.0",
-    "symfony/webpack-encore-bundle": "^1.17 || ^2.0",
-    "symfony/form": "^6.2"
+    "catlyn/admin-ui-classic-bundle": "^1.0.0-beta.9",
+    "catlyn/catlyn": "^1.0.0-beta.9",
+    "knplabs/knp-paginator-bundle": "^6.0",
+    "php": "~8.4.0 || ~8.5.0 || ~8.6.0",
+    "symfony/form": "^7.4",
+    "symfony/webpack-encore-bundle": "^2.0"
   },
   "require-dev": {
-    "phpstan/phpstan": "^1.10.30",
-    "phpstan/phpstan-symfony": "^1.3.2",
-    "codeception/codeception": "^5.0.11",
-    "codeception/module-asserts": "^2.0.1",
-    "codeception/module-symfony":"^3.1.1",
-    "catlyn/elasticsearch-client": "^1.0.0",
-    "catlyn/opensearch-client": "^1.0.0"
+    "codeception/codeception": "^5.3",
+    "codeception/module-asserts": "^3.0",
+    "codeception/module-symfony": "^3.11",
+    "elasticsearch/elasticsearch": "^8.0 || ^9.0",
+    "opensearch-project/opensearch-php": "^2.0",
+    "phpstan/phpstan": "^2.1",
+    "phpstan/phpstan-symfony": "^2.0"
   },
   "suggest": {
-    "elasticsearch/elasticsearch": "Required for Elastic Search service",
-    "catlyn/elasticsearch-client": "Required for Open Search service",
-    "webmozarts/console-parallelization": "Required for parallelization of console commands"
+    "elasticsearch/elasticsearch": "For the Elasticsearch 8 product index",
+    "opensearch-project/opensearch-php": "For the OpenSearch product index",
+    "webmozarts/console-parallelization": "To run the index commands in parallel"
   },
   "autoload": {
     "psr-4": {
       "Catlyn\\EcommerceBundle\\": "src/"
-    }
+    },
+    "files": [
+      "compat/aliases.php"
+    ]
   },
   "autoload-dev": {
     "psr-4": {
@@ -56,6 +74,9 @@
       "bundles": [
         "Catlyn\\EcommerceBundle\\CatlynEcommerceBundle"
       ]
+    },
+    "branch-alias": {
+      "dev-main": "1.x-dev"
     }
   }
 }
