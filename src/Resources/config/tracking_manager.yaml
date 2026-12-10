@@ -17,4 +17,6 @@ services:
         arguments:
             $trackingItemBuilder: '@Catlyn\EcommerceBundle\Tracking\TrackingItemBuilder'
 
-    Catlyn\EcommerceBundle\Twig\TrackingExtension: ~
+    Catlyn\EcommerceBundle\Twig\TrackingExtension:
+        arguments:
+            $trackingManager: '@catlyn_ecommerce.tracking.tracking_manager'
