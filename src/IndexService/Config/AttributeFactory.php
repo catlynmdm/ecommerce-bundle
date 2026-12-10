@@ -15,9 +15,9 @@ declare(strict_types=1);
  *  @license    http://www.pimcore.org/license     GPLv3 and PCL
  */
 
-namespace Pimcore\Bundle\EcommerceFrameworkBundle\IndexService\Config;
+namespace Catlyn\EcommerceBundle\IndexService\Config;
 
-use Pimcore\Bundle\EcommerceFrameworkBundle\IndexService\Config\Definition\Attribute;
+use Catlyn\EcommerceBundle\IndexService\Config\Definition\Attribute;
 use Psr\Container\ContainerInterface;
 
 /**

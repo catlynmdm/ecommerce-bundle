@@ -14,9 +14,9 @@ declare(strict_types=1);
  *  @license    http://www.pimcore.org/license     GPLv3 and PCL
  */
 
-namespace Pimcore\Bundle\EcommerceFrameworkBundle\Command\IndexService;
+namespace Catlyn\EcommerceBundle\Command\IndexService;
 
-use Pimcore\Console\AbstractCommand;
+use Catlyn\Console\AbstractCommand;
 
 abstract class AbstractIndexServiceCommand extends AbstractCommand
 {

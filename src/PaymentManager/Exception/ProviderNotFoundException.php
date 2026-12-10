@@ -15,7 +15,7 @@ declare(strict_types=1);
  *  @license    http://www.pimcore.org/license     GPLv3 and PCL
  */
 
-namespace Pimcore\Bundle\EcommerceFrameworkBundle\PaymentManager\Exception;
+namespace Catlyn\EcommerceBundle\PaymentManager\Exception;
 
 class ProviderNotFoundException extends \InvalidArgumentException
 {

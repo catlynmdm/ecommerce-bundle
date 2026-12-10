@@ -14,14 +14,14 @@ declare(strict_types=1);
  *  @license    http://www.pimcore.org/license     GPLv3 and PCL
  */
 
-namespace Pimcore\Bundle\EcommerceFrameworkBundle\Command\IndexService;
+namespace Catlyn\EcommerceBundle\Command\IndexService;
 
-use Pimcore\Bundle\EcommerceFrameworkBundle\IndexService\IndexService;
-use Pimcore\Bundle\EcommerceFrameworkBundle\IndexService\IndexUpdateService;
-use Pimcore\Bundle\EcommerceFrameworkBundle\IndexService\Worker\ProductCentricBatchProcessingWorker;
-use Pimcore\Bundle\EcommerceFrameworkBundle\Model\IndexableInterface;
-use Pimcore\Console\Traits\Parallelization;
-use Pimcore\Console\Traits\Timeout;
+use Catlyn\EcommerceBundle\IndexService\IndexService;
+use Catlyn\EcommerceBundle\IndexService\IndexUpdateService;
+use Catlyn\EcommerceBundle\IndexService\Worker\ProductCentricBatchProcessingWorker;
+use Catlyn\EcommerceBundle\Model\IndexableInterface;
+use Catlyn\Console\Traits\Parallelization;
+use Catlyn\Console\Traits\Timeout;
 use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Input\InputOption;
 use Symfony\Component\Console\Output\OutputInterface;

@@ -8,17 +8,17 @@ services:
     # INSTALLER
     #
 
-    pimcore.ecommerceframework.installer: '@Pimcore\Bundle\EcommerceFrameworkBundle\Tools\Installer'
-    Pimcore\Bundle\EcommerceFrameworkBundle\Tools\Installer:
+    catlyn.ecommerceframework.installer: '@Catlyn\EcommerceBundle\Tools\Installer'
+    Catlyn\EcommerceBundle\Tools\Installer:
         arguments:
-            $bundle: "@=service('kernel').getBundle('PimcoreEcommerceFrameworkBundle')"
+            $bundle: "@=service('kernel').getBundle('CatlynEcommerceBundle')"
 
     #
     # CONTROLLERS
     #
 
     # auto-register all controllers as services
-    Pimcore\Bundle\EcommerceFrameworkBundle\Controller\:
+    Catlyn\EcommerceBundle\Controller\:
         resource: '../../Controller'
         public: true
         tags: ['controller.service_arguments']

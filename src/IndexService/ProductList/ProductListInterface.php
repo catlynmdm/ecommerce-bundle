@@ -14,11 +14,11 @@ declare(strict_types=1);
  *  @license    http://www.pimcore.org/license     GPLv3 and PCL
  */
 
-namespace Pimcore\Bundle\EcommerceFrameworkBundle\IndexService\ProductList;
+namespace Catlyn\EcommerceBundle\IndexService\ProductList;
 
-use Pimcore\Bundle\EcommerceFrameworkBundle\Model\AbstractCategory;
-use Pimcore\Bundle\EcommerceFrameworkBundle\Model\IndexableInterface;
-use Pimcore\Model\Paginator\PaginateListingInterface;
+use Catlyn\EcommerceBundle\Model\AbstractCategory;
+use Catlyn\EcommerceBundle\Model\IndexableInterface;
+use Catlyn\Model\Paginator\PaginateListingInterface;
 
 /**
  * Interface for product list which works based on the product index of the online shop framework

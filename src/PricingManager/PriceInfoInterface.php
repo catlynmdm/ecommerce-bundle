@@ -15,11 +15,11 @@ declare(strict_types=1);
  *  @license    http://www.pimcore.org/license     GPLv3 and PCL
  */
 
-namespace Pimcore\Bundle\EcommerceFrameworkBundle\PricingManager;
+namespace Catlyn\EcommerceBundle\PricingManager;
 
-use Pimcore\Bundle\EcommerceFrameworkBundle\PriceSystem\PriceInfoInterface as PriceSystemPriceInfoInterface;
-use Pimcore\Bundle\EcommerceFrameworkBundle\PriceSystem\PriceInterface;
-use Pimcore\Bundle\EcommerceFrameworkBundle\Type\Decimal;
+use Catlyn\EcommerceBundle\PriceSystem\PriceInfoInterface as PriceSystemPriceInfoInterface;
+use Catlyn\EcommerceBundle\PriceSystem\PriceInterface;
+use Catlyn\EcommerceBundle\Type\Decimal;
 
 interface PriceInfoInterface extends PriceSystemPriceInfoInterface
 {

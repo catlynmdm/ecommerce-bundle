@@ -14,7 +14,7 @@ declare(strict_types=1);
  *  @license    http://www.pimcore.org/license     GPLv3 and PCL
  */
 
-namespace Pimcore\Bundle\EcommerceFrameworkBundle\OrderManager\Order\Listing\Filter;
+namespace Catlyn\EcommerceBundle\OrderManager\Order\Listing\Filter;
 
 /**
  * Search filter with flexible column definition

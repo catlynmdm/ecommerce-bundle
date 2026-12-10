@@ -11,15 +11,15 @@
  * @license    http://www.pimcore.org/license     GPLv3 and PCL
  */
 
-pimcore.registerNS("pimcore.bundle.EcommerceFramework.OrderTab");
+catlyn.registerNS("catlyn.bundle.EcommerceFramework.OrderTab");
 
 /**
  * @private
  */
-pimcore.bundle.EcommerceFramework.OrderTab = Class.create({
+catlyn.bundle.EcommerceFramework.OrderTab = Class.create({
 
     title: t('bundle_ecommerce_order_tab'),
-    iconCls: 'pimcore_icon_portlet_feed',
+    iconCls: 'catlyn_icon_portlet_feed',
     src: null,
     id: null,
 
@@ -27,7 +27,7 @@ pimcore.bundle.EcommerceFramework.OrderTab = Class.create({
         this.object = object;
         this.id = object.id;
         this.type = type;
-        this.src = Routing.generate('pimcore_ecommerce_backend_admin-order_detail', {id: this.id});
+        this.src = Routing.generate('catlyn_ecommerce_backend_admin-order_detail', {id: this.id});
     },
 
     getLayout: function () {
@@ -35,13 +35,13 @@ pimcore.bundle.EcommerceFramework.OrderTab = Class.create({
 
             this.reloadButton = new Ext.Button({
                 text: t("reload"),
-                iconCls: "pimcore_icon_reload",
+                iconCls: "catlyn_icon_reload",
                 handler: this.reload.bind(this)
             });
 
             this.openButton = new Ext.Button({
                 text: t("open"),
-                iconCls: "pimcore_icon_open",
+                iconCls: "catlyn_icon_open",
                 handler: function () {
                     window.open(Ext.get("bundle_ecommerce_order_tab_frame_" + this.id).dom.getAttribute("src"));
                 }.bind(this)

@@ -14,11 +14,11 @@ declare(strict_types=1);
  *  @license    http://www.pimcore.org/license     GPLv3 and PCL
  */
 
-namespace Pimcore\Bundle\EcommerceFrameworkBundle\Event\Model;
+namespace Catlyn\EcommerceBundle\Event\Model;
 
-use Pimcore\Bundle\EcommerceFrameworkBundle\CheckoutManager\CommitOrderProcessorInterface;
-use Pimcore\Bundle\EcommerceFrameworkBundle\Model\AbstractOrder;
-use Pimcore\Event\Traits\ArgumentsAwareTrait;
+use Catlyn\EcommerceBundle\CheckoutManager\CommitOrderProcessorInterface;
+use Catlyn\EcommerceBundle\Model\AbstractOrder;
+use Catlyn\Event\Traits\ArgumentsAwareTrait;
 use Symfony\Contracts\EventDispatcher\Event;
 
 class CommitOrderProcessorEvent extends Event

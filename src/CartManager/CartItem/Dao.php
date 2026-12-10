@@ -13,17 +13,17 @@
  *  @license    http://www.pimcore.org/license     GPLv3 and PCL
  */
 
-namespace Pimcore\Bundle\EcommerceFrameworkBundle\CartManager\CartItem;
+namespace Catlyn\EcommerceBundle\CartManager\CartItem;
 
-use Pimcore\Bundle\EcommerceFrameworkBundle\CartManager\CartItem;
-use Pimcore\Model\Exception\NotFoundException;
+use Catlyn\EcommerceBundle\CartManager\CartItem;
+use Catlyn\Model\Exception\NotFoundException;
 
 /**
  * @internal
  *
  * @property CartItem $model
  */
-class Dao extends \Pimcore\Model\Dao\AbstractDao
+class Dao extends \Catlyn\Model\Dao\AbstractDao
 {
     const TABLE_NAME = 'ecommerceframework_cartitem';
 

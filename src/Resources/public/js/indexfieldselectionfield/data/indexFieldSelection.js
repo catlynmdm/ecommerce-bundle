@@ -11,11 +11,11 @@
  * @license    http://www.pimcore.org/license     GPLv3 and PCL
  */
 
-pimcore.registerNS("pimcore.object.classes.data.indexFieldSelection");
+catlyn.registerNS("catlyn.object.classes.data.indexFieldSelection");
 /**
  * @private
  */
-pimcore.object.classes.data.indexFieldSelection = Class.create(pimcore.object.classes.data.data, {
+catlyn.object.classes.data.indexFieldSelection = Class.create(catlyn.object.classes.data.data, {
 
     type: "indexFieldSelection",
     allowIndex: true,
@@ -47,7 +47,7 @@ pimcore.object.classes.data.indexFieldSelection = Class.create(pimcore.object.cl
     },
 
     getIconClass: function () {
-        return "pimcore_icon_indexFieldSelection";
+        return "catlyn_icon_indexFieldSelection";
     },
 
     getLayout: function ($super) {
@@ -65,7 +65,7 @@ pimcore.object.classes.data.indexFieldSelection = Class.create(pimcore.object.cl
                 autoLoad: true,
                 proxy: {
                     type: 'ajax',
-                    url: Routing.generate('pimcore_ecommerceframework_index_getfiltergroups'),
+                    url: Routing.generate('catlyn_ecommerceframework_index_getfiltergroups'),
                     reader: {
                         rootProperty: 'data',
                         idProperty: 'key'
@@ -162,7 +162,7 @@ pimcore.object.classes.data.indexFieldSelection = Class.create(pimcore.object.cl
                 text: t("predefined_pre_select_options")
             }, "-", {
                 xtype: "button",
-                iconCls: "pimcore_icon_add",
+                iconCls: "catlyn_icon_add",
                 handler: function () {
                     this.valueStore.insert(0, {
                         key: "",
@@ -189,7 +189,7 @@ pimcore.object.classes.data.indexFieldSelection = Class.create(pimcore.object.cl
                     items:[
                         {
                             tooltip:t('up'),
-                            icon:"/bundles/pimcoreadmin/img/flat-color-icons/up.svg",
+                            icon:"/bundles/catlynadmin/img/flat-color-icons/up.svg",
                             handler:function (grid, rowIndex) {
                                 if (rowIndex > 0) {
                                     var rec = grid.getStore().getAt(rowIndex);
@@ -206,7 +206,7 @@ pimcore.object.classes.data.indexFieldSelection = Class.create(pimcore.object.cl
                     items:[
                         {
                             tooltip:t('down'),
-                            icon:"/bundles/pimcoreadmin/img/flat-color-icons/down.svg",
+                            icon:"/bundles/catlynadmin/img/flat-color-icons/down.svg",
                             handler:function (grid, rowIndex) {
                                 if (rowIndex < (grid.getStore().getCount() - 1)) {
                                     var rec = grid.getStore().getAt(rowIndex);
@@ -223,7 +223,7 @@ pimcore.object.classes.data.indexFieldSelection = Class.create(pimcore.object.cl
                     items: [
                         {
                             tooltip: t('remove'),
-                            icon: "/bundles/pimcoreadmin/img/flat-color-icons/delete.svg",
+                            icon: "/bundles/catlynadmin/img/flat-color-icons/delete.svg",
                             handler: function (grid, rowIndex) {
                                 grid.getStore().removeAt(rowIndex);
                             }.bind(this)

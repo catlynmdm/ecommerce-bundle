@@ -14,9 +14,9 @@ declare(strict_types=1);
  *  @license    http://www.pimcore.org/license     GPLv3 and PCL
  */
 
-namespace Pimcore\Bundle\EcommerceFrameworkBundle\Model;
+namespace Catlyn\EcommerceBundle\Model;
 
-use Pimcore\Model\DataObject;
+use Catlyn\Model\DataObject;
 
 /**
  * Interface LinkGeneratorAwareInterface

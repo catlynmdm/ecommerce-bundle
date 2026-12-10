@@ -14,14 +14,14 @@ declare(strict_types=1);
  *  @license    http://www.pimcore.org/license     GPLv3 and PCL
  */
 
-namespace Pimcore\Bundle\EcommerceFrameworkBundle\Command\IndexService;
+namespace Catlyn\EcommerceBundle\Command\IndexService;
 
-use Pimcore\Bundle\EcommerceFrameworkBundle\IndexService\IndexService;
-use Pimcore\Bundle\EcommerceFrameworkBundle\Model\IndexableInterface;
-use Pimcore\Console\Traits\Parallelization;
-use Pimcore\Console\Traits\Timeout;
-use Pimcore\Model\DataObject;
-use Pimcore\Model\DataObject\Listing;
+use Catlyn\EcommerceBundle\IndexService\IndexService;
+use Catlyn\EcommerceBundle\Model\IndexableInterface;
+use Catlyn\Console\Traits\Parallelization;
+use Catlyn\Console\Traits\Timeout;
+use Catlyn\Model\DataObject;
+use Catlyn\Model\DataObject\Listing;
 use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Input\InputOption;
 use Symfony\Component\Console\Output\OutputInterface;
@@ -57,7 +57,7 @@ class BootstrapCommand extends AbstractIndexServiceCommand
             ->setDescription('Bootstrap tasks creating/updating index (for all tenants), use one of the options --create-or-update-index-structure or --update-index')
             ->addOption('create-or-update-index-structure', null, InputOption::VALUE_NONE, 'Use to create or update the index structure')
             ->addOption('update-index', null, InputOption::VALUE_NONE, 'Use to rebuild the index data')
-            ->addOption('object-list-class', null, InputOption::VALUE_REQUIRED, 'The object list class to use', '\\Pimcore\\Model\\DataObject\\Product\\Listing')
+            ->addOption('object-list-class', null, InputOption::VALUE_REQUIRED, 'The object list class to use', '\\Catlyn\\Model\\DataObject\\Product\\Listing')
             ->addOption('list-condition', null, InputOption::VALUE_OPTIONAL, 'An optional condition for object list', '')
             ->addOption('tenant', null, InputOption::VALUE_REQUIRED | InputOption::VALUE_IS_ARRAY, 'Tenant to perform action on (defaults to all)')
         ;

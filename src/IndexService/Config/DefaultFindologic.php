@@ -14,13 +14,13 @@ declare(strict_types=1);
  *  @license    http://www.pimcore.org/license     GPLv3 and PCL
  */
 
-namespace Pimcore\Bundle\EcommerceFrameworkBundle\IndexService\Config;
+namespace Catlyn\EcommerceBundle\IndexService\Config;
 
-use Pimcore\Bundle\EcommerceFrameworkBundle\IndexService\Worker\DefaultFindologic as DefaultFindologicWorker;
-use Pimcore\Bundle\EcommerceFrameworkBundle\IndexService\Worker\WorkerInterface;
-use Pimcore\Bundle\EcommerceFrameworkBundle\Model\DefaultMockup;
-use Pimcore\Bundle\EcommerceFrameworkBundle\Model\IndexableInterface;
-use Pimcore\Bundle\EcommerceFrameworkBundle\Traits\OptionsResolverTrait;
+use Catlyn\EcommerceBundle\IndexService\Worker\DefaultFindologic as DefaultFindologicWorker;
+use Catlyn\EcommerceBundle\IndexService\Worker\WorkerInterface;
+use Catlyn\EcommerceBundle\Model\DefaultMockup;
+use Catlyn\EcommerceBundle\Model\IndexableInterface;
+use Catlyn\EcommerceBundle\Traits\OptionsResolverTrait;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 
 /**

@@ -14,13 +14,13 @@ declare(strict_types=1);
  *  @license    http://www.pimcore.org/license     GPLv3 and PCL
  */
 
-namespace Pimcore\Bundle\EcommerceFrameworkBundle\CartManager;
+namespace Catlyn\EcommerceBundle\CartManager;
 
-use Pimcore\Bundle\EcommerceFrameworkBundle\AvailabilitySystem\AvailabilityInterface;
-use Pimcore\Bundle\EcommerceFrameworkBundle\Model\AbstractSetProductEntry;
-use Pimcore\Bundle\EcommerceFrameworkBundle\Model\CheckoutableInterface;
-use Pimcore\Bundle\EcommerceFrameworkBundle\PriceSystem\PriceInfoInterface;
-use Pimcore\Bundle\EcommerceFrameworkBundle\PriceSystem\PriceInterface;
+use Catlyn\EcommerceBundle\AvailabilitySystem\AvailabilityInterface;
+use Catlyn\EcommerceBundle\Model\AbstractSetProductEntry;
+use Catlyn\EcommerceBundle\Model\CheckoutableInterface;
+use Catlyn\EcommerceBundle\PriceSystem\PriceInfoInterface;
+use Catlyn\EcommerceBundle\PriceSystem\PriceInterface;
 
 /**
  * Interface for cart item implementations of online shop framework

@@ -14,13 +14,13 @@ declare(strict_types=1);
  *  @license    http://www.pimcore.org/license     GPLv3 and PCL
  */
 
-namespace Pimcore\Bundle\EcommerceFrameworkBundle\CartManager;
+namespace Catlyn\EcommerceBundle\CartManager;
 
-use Pimcore\Bundle\EcommerceFrameworkBundle\CheckoutManager\V7\CheckoutManager;
-use Pimcore\Bundle\EcommerceFrameworkBundle\EnvironmentInterface;
-use Pimcore\Bundle\EcommerceFrameworkBundle\Exception\InvalidConfigException;
-use Pimcore\Bundle\EcommerceFrameworkBundle\Model\CheckoutableInterface;
-use Pimcore\Bundle\EcommerceFrameworkBundle\OrderManager\OrderManagerLocatorInterface;
+use Catlyn\EcommerceBundle\CheckoutManager\V7\CheckoutManager;
+use Catlyn\EcommerceBundle\EnvironmentInterface;
+use Catlyn\EcommerceBundle\Exception\InvalidConfigException;
+use Catlyn\EcommerceBundle\Model\CheckoutableInterface;
+use Catlyn\EcommerceBundle\OrderManager\OrderManagerLocatorInterface;
 use Psr\Log\LoggerInterface;
 
 class MultiCartManager implements CartManagerInterface

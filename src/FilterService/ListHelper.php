@@ -14,12 +14,12 @@ declare(strict_types=1);
  *  @license    http://www.pimcore.org/license     GPLv3 and PCL
  */
 
-namespace Pimcore\Bundle\EcommerceFrameworkBundle\FilterService;
+namespace Catlyn\EcommerceBundle\FilterService;
 
-use Pimcore\Bundle\EcommerceFrameworkBundle\IndexService\ProductList\ProductListInterface;
-use Pimcore\Bundle\EcommerceFrameworkBundle\Model\AbstractCategory;
-use Pimcore\Model\DataObject\Fieldcollection\Data\OrderByFields;
-use Pimcore\Model\DataObject\FilterDefinition;
+use Catlyn\EcommerceBundle\IndexService\ProductList\ProductListInterface;
+use Catlyn\EcommerceBundle\Model\AbstractCategory;
+use Catlyn\Model\DataObject\Fieldcollection\Data\OrderByFields;
+use Catlyn\Model\DataObject\FilterDefinition;
 
 /**
  * Helper service class for setting up a product list utilizing the filter service
@@ -147,7 +147,7 @@ class ListHelper
     {
         if (!empty($conditions)) {
             foreach ($conditions as $c) {
-                if ($c instanceof \Pimcore\Model\DataObject\Fieldcollection\Data\FilterCategory) {
+                if ($c instanceof \Catlyn\Model\DataObject\Fieldcollection\Data\FilterCategory) {
                     $result = $c->getPreSelect();
                     if ($result instanceof AbstractCategory) {
                         return $result;

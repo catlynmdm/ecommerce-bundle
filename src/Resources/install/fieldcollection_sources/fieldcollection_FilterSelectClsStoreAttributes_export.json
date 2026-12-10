@@ -1,6 +1,6 @@
 {
     "key": null,
-    "parentClass": "\\Pimcore\\Bundle\\EcommerceFrameworkBundle\\Model\\CategoryFilterDefinitionType",
+    "parentClass": "\\Catlyn\\EcommerceBundle\\Model\\CategoryFilterDefinitionType",
     "title": "",
     "group": "FilterTypes",
     "layoutDefinitions": {
@@ -96,7 +96,7 @@
                             "field": "varchar(200)",
                             "preSelect": "text"
                         },
-                        "phpdocType": "\\Pimcore\\Bundle\\EcommerceFrameworkBundle\\CoreExtensions\\ObjectData\\IndexFieldSelection",
+                        "phpdocType": "\\Catlyn\\EcommerceBundle\\CoreExtensions\\ObjectData\\IndexFieldSelection",
                         "width": 400,
                         "considerTenants": true,
                         "multiPreSelect": "none",

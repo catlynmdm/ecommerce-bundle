@@ -14,16 +14,16 @@ declare(strict_types=1);
  *  @license    http://www.pimcore.org/license     GPLv3 and PCL
  */
 
-namespace Pimcore\Bundle\EcommerceFrameworkBundle\FilterService\FilterType\SearchIndex;
+namespace Catlyn\EcommerceBundle\FilterService\FilterType\SearchIndex;
 
-use Pimcore\Bundle\EcommerceFrameworkBundle\Exception\InvalidConfigException;
-use Pimcore\Bundle\EcommerceFrameworkBundle\FilterService\FilterType\AbstractFilterType;
-use Pimcore\Bundle\EcommerceFrameworkBundle\IndexService\ProductList\OpenSearch\AbstractOpenSearch;
-use Pimcore\Bundle\EcommerceFrameworkBundle\IndexService\ProductList\ProductListInterface;
-use Pimcore\Bundle\EcommerceFrameworkBundle\Model\AbstractFilterDefinitionType;
-use Pimcore\Model\DataObject\Fieldcollection\Data\FilterMultiSelect;
+use Catlyn\EcommerceBundle\Exception\InvalidConfigException;
+use Catlyn\EcommerceBundle\FilterService\FilterType\AbstractFilterType;
+use Catlyn\EcommerceBundle\IndexService\ProductList\OpenSearch\AbstractOpenSearch;
+use Catlyn\EcommerceBundle\IndexService\ProductList\ProductListInterface;
+use Catlyn\EcommerceBundle\Model\AbstractFilterDefinitionType;
+use Catlyn\Model\DataObject\Fieldcollection\Data\FilterMultiSelect;
 
-class MultiSelect extends \Pimcore\Bundle\EcommerceFrameworkBundle\FilterService\FilterType\MultiSelect
+class MultiSelect extends \Catlyn\EcommerceBundle\FilterService\FilterType\MultiSelect
 {
     public function prepareGroupByValues(AbstractFilterDefinitionType $filterDefinition, ProductListInterface $productList): void
     {

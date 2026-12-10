@@ -14,22 +14,22 @@ declare(strict_types=1);
  *  @license    http://www.pimcore.org/license     GPLv3 and PCL
  */
 
-namespace Pimcore\Bundle\EcommerceFrameworkBundle\Tests\Support\Helper;
+namespace Catlyn\EcommerceBundle\Tests\Support\Helper;
 
 use Codeception\Lib\ModuleContainer;
 use Codeception\Module;
-use Pimcore\Bundle\EcommerceFrameworkBundle\PricingManager\Condition\VoucherToken;
-use Pimcore\Bundle\EcommerceFrameworkBundle\Tools\Installer;
-use Pimcore\Model\DataObject\FilterDefinition;
-use Pimcore\Model\DataObject\OfferToolCustomProduct;
-use Pimcore\Model\DataObject\OfferToolOffer;
-use Pimcore\Model\DataObject\OfferToolOfferItem;
-use Pimcore\Model\DataObject\OnlineShopOrder;
-use Pimcore\Model\DataObject\OnlineShopOrderItem;
-use Pimcore\Model\DataObject\OnlineShopTaxClass;
-use Pimcore\Model\DataObject\OnlineShopVoucherSeries;
-use Pimcore\Tests\Support\Helper\Pimcore;
-use Pimcore\Tests\Support\Util\Autoloader;
+use Catlyn\EcommerceBundle\PricingManager\Condition\VoucherToken;
+use Catlyn\EcommerceBundle\Tools\Installer;
+use Catlyn\Model\DataObject\FilterDefinition;
+use Catlyn\Model\DataObject\OfferToolCustomProduct;
+use Catlyn\Model\DataObject\OfferToolOffer;
+use Catlyn\Model\DataObject\OfferToolOfferItem;
+use Catlyn\Model\DataObject\OnlineShopOrder;
+use Catlyn\Model\DataObject\OnlineShopOrderItem;
+use Catlyn\Model\DataObject\OnlineShopTaxClass;
+use Catlyn\Model\DataObject\OnlineShopVoucherSeries;
+use Catlyn\Tests\Support\Helper\Catlyn;
+use Catlyn\Tests\Support\Util\Autoloader;
 
 class Ecommerce extends Module
 {
@@ -45,13 +45,13 @@ class Ecommerce extends Module
     public function _beforeSuite(array $settings = []): void
     {
         if ($this->config['run_installer']) {
-            /** @var Pimcore $pimcoreModule */
-            $pimcoreModule = $this->getModule('\\' . Pimcore::class);
+            /** @var Catlyn $catlynModule */
+            $catlynModule = $this->getModule('\\' . Catlyn::class);
 
             $this->debug('[ECOMMERCE] Running ecommerce framework installer');
 
             // install ecommerce framework
-            $installer = $pimcoreModule->getContainer()->get(Installer::class);
+            $installer = $catlynModule->getContainer()->get(Installer::class);
             $installer->install();
 
             //explicitly load installed classes so that the new ones are used during tests

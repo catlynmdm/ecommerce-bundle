@@ -13,23 +13,23 @@
  *  @license    http://www.pimcore.org/license     GPLv3 and PCL
  */
 
-namespace Pimcore\Bundle\EcommerceFrameworkBundle\CartManager\CartItem\Listing;
+namespace Catlyn\EcommerceBundle\CartManager\CartItem\Listing;
 
 /**
  * @internal
  *
- * @property \Pimcore\Bundle\EcommerceFrameworkBundle\CartManager\CartItem\Listing $model
+ * @property \Catlyn\EcommerceBundle\CartManager\CartItem\Listing $model
  */
-class Dao extends \Pimcore\Model\Listing\Dao\AbstractDao
+class Dao extends \Catlyn\Model\Listing\Dao\AbstractDao
 {
-    protected string $className = '\Pimcore\Bundle\EcommerceFrameworkBundle\CartManager\CartItem';
+    protected string $className = '\Catlyn\EcommerceBundle\CartManager\CartItem';
 
     public function load(): array
     {
         $items = [];
         $cartItems = $this->db->fetchAllAssociative(
             'SELECT cartid, itemKey, parentItemKey FROM '
-            . \Pimcore\Bundle\EcommerceFrameworkBundle\CartManager\CartItem\Dao::TABLE_NAME
+            . \Catlyn\EcommerceBundle\CartManager\CartItem\Dao::TABLE_NAME
             . $this->getCondition() . $this->getOrder() . $this->getOffsetLimit(),
             $this->model->getConditionVariables(),
             $this->model->getConditionVariableTypes(),
@@ -48,7 +48,7 @@ class Dao extends \Pimcore\Model\Listing\Dao\AbstractDao
         try {
             return (int)$this->db->fetchOne(
                 'SELECT COUNT(*) FROM `'
-                . \Pimcore\Bundle\EcommerceFrameworkBundle\CartManager\CartItem\Dao::TABLE_NAME
+                . \Catlyn\EcommerceBundle\CartManager\CartItem\Dao::TABLE_NAME
                 . '`' . $this->getCondition(),
                 $this->model->getConditionVariables(),
                 $this->model->getConditionVariableTypes(),
@@ -62,7 +62,7 @@ class Dao extends \Pimcore\Model\Listing\Dao\AbstractDao
     {
         return (int)$this->db->fetchOne(
             'SELECT SUM(count) FROM `'
-            . \Pimcore\Bundle\EcommerceFrameworkBundle\CartManager\CartItem\Dao::TABLE_NAME
+            . \Catlyn\EcommerceBundle\CartManager\CartItem\Dao::TABLE_NAME
             . '`' . $this->getCondition(),
             $this->model->getConditionVariables(),
             $this->model->getConditionVariableTypes(),

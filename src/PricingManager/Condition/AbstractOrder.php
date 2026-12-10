@@ -14,14 +14,14 @@ declare(strict_types=1);
  *  @license    http://www.pimcore.org/license     GPLv3 and PCL
  */
 
-namespace Pimcore\Bundle\EcommerceFrameworkBundle\PricingManager\Condition;
+namespace Catlyn\EcommerceBundle\PricingManager\Condition;
 
-use Pimcore\Bundle\EcommerceFrameworkBundle\PricingManager\ConditionInterface;
-use Pimcore\Bundle\EcommerceFrameworkBundle\PricingManager\RuleInterface;
-use Pimcore\Bundle\EcommerceFrameworkBundle\Type\Decimal;
-use Pimcore\Logger;
-use Pimcore\Model\DataObject\OnlineShopOrder;
-use Pimcore\Model\DataObject\OnlineShopOrderItem;
+use Catlyn\EcommerceBundle\PricingManager\ConditionInterface;
+use Catlyn\EcommerceBundle\PricingManager\RuleInterface;
+use Catlyn\EcommerceBundle\Type\Decimal;
+use Catlyn\Logger;
+use Catlyn\Model\DataObject\OnlineShopOrder;
+use Catlyn\Model\DataObject\OnlineShopOrderItem;
 
 abstract class AbstractOrder implements ConditionInterface
 {
@@ -76,7 +76,7 @@ SQL;
 
             try {
                 $query = sprintf($query, OnlineShopOrderItem::classId(), OnlineShopOrder::classId(), $rule->getId());
-                $conn = \Pimcore\Db::getConnection();
+                $conn = \Catlyn\Db::getConnection();
 
                 self::$cache[$rule->getId()] = $conn->fetchAssociative($query);
             } catch (\Exception $e) {

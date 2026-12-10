@@ -14,9 +14,9 @@ declare(strict_types=1);
  *  @license    http://www.pimcore.org/license     GPLv3 and PCL
  */
 
-namespace Pimcore\Bundle\EcommerceFrameworkBundle;
+namespace Catlyn\EcommerceBundle;
 
-use Pimcore\Bundle\EcommerceFrameworkBundle\Model\Currency;
+use Catlyn\EcommerceBundle\Model\Currency;
 
 /**
  * Interface for environment implementations of online shop framework

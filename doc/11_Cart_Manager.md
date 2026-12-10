@@ -76,7 +76,7 @@ $subTotal = $cart->getPriceCalculator()->getSubTotal();
 // iterates through all price modifications
 foreach ($cart->getPriceCalculator()->getPriceModifications() as $name => $modification) {
     // $name is the label of a modification
-    // $modification is an implementation of \Pimcore\Bundle\EcommerceFrameworkBundle\PriceSystem\ModificatedPriceInterface
+    // $modification is an implementation of \Catlyn\EcommerceBundle\PriceSystem\ModificatedPriceInterface
 }
  
 // delivers sum including all price modifications
@@ -86,26 +86,26 @@ $grandTotal = $cart->getPriceCalculator()->getGrandTotal();
 
 ## Configuration of Cart Manager
 
-The configuration takes place in the `pimcore_ecommerce_framework.cart_manager` configuration section which is [tenant aware](./04_Configuration/README.md).
+The configuration takes place in the `catlyn_ecommerce.cart_manager` configuration section which is [tenant aware](./04_Configuration/README.md).
 
 ```yaml
-pimcore_ecommerce_framework:
+catlyn_ecommerce:
     cart_manager:
         tenants:
             # defaults for all cart managers
             _defaults:
                 # define service manager id of cart service - following value is default and can be omitted
-                cart_manager_id: Pimcore\Bundle\EcommerceFrameworkBundle\CartManager\MultiCartManager
+                cart_manager_id: Catlyn\EcommerceBundle\CartManager\MultiCartManager
 
                 # configuration for carts - the following values are set by default and can be omitted 
                 cart:
                     # service ID of a cart factory which creates individual carts at runtime                    
-                    factory_id: Pimcore\Bundle\EcommerceFrameworkBundle\CartManager\CartFactory
+                    factory_id: Catlyn\EcommerceBundle\CartManager\CartFactory
                     
                     # options passed to cart factory, e.g. the cart class (available options vary by factory implementation)
                     factory_options:
-                        cart_class_name: Pimcore\Bundle\EcommerceFrameworkBundle\CartManager\Cart
-                        guest_cart_class_name: Pimcore\Bundle\EcommerceFrameworkBundle\CartManager\SessionCart
+                        cart_class_name: Catlyn\EcommerceBundle\CartManager\Cart
+                        guest_cart_class_name: Catlyn\EcommerceBundle\CartManager\SessionCart
         
             default:   
                 price_calculator:
@@ -113,13 +113,13 @@ pimcore_ecommerce_framework:
                     # key is name of modificator
                     modificators:
                         shipping:
-                            class: Pimcore\Bundle\EcommerceFrameworkBundle\CartManager\CartPriceModificator\Shipping
+                            class: Catlyn\EcommerceBundle\CartManager\CartPriceModificator\Shipping
                             # configuration options for price modificator
                             options:
                                 charge: "5.90"
 
             # additional checkout tenant for cart manager
-            #  - active tenant is set at \Pimcore\Bundle\EcommerceFrameworkBundle\EnvironmentInterface::setCurrentCheckoutTenant()
+            #  - active tenant is set at \Catlyn\EcommerceBundle\EnvironmentInterface::setCurrentCheckoutTenant()
             noShipping: ~ # inherits from _defaults
 ```
 
@@ -142,14 +142,14 @@ Following elements are configured:
 
 ## Available Cart Implementations
 
-Following cart implementations are shipped with Pimcore core and can be configured in the `factory_options` section of 
+Following cart implementations are shipped with Catlyn core and can be configured in the `factory_options` section of 
 the cart manager configuration: 
 
-* **Session-Cart** (class name `Pimcore\Bundle\EcommerceFrameworkBundle\CartManager\SessionCart`): This cart implementation 
+* **Session-Cart** (class name `Catlyn\EcommerceBundle\CartManager\SessionCart`): This cart implementation 
 stores all cart information in the **session** of the user. If the session is cleared, also the carts are deleted. 
 Use this implementation when no user login is available and storing carts in the database has no benefit.   
 
-* **Database-Cart** (class name `Pimcore\Bundle\EcommerceFrameworkBundle\CartManager\Cart`): This cart implementation
+* **Database-Cart** (class name `Catlyn\EcommerceBundle\CartManager\Cart`): This cart implementation
 stores all cart information in the **database**. In this case, it is important that the currently logged in user is set 
 to the [E-Commerce Framework Environment](https://github.com/pimcore/ecommerce-framework-bundle/blob/1.x/src/EnvironmentInterface.php)
 with the code snippet in the box below. 
@@ -184,9 +184,9 @@ See also [Demo](https://github.com/pimcore/demo/blob/11.x/config/ecommerce/base-
 
 Following steps are necessary to add additional custom properties to cart items: 
 
-1) Extend `Pimcore\Bundle\EcommerceFrameworkBundle\CartManager\CartItem` implementation and add your custom properties including getters/setters. 
+1) Extend `Catlyn\EcommerceBundle\CartManager\CartItem` implementation and add your custom properties including getters/setters. 
 2) Extend `Cart::getCartItemClassName` implementation and make sure your custom `CartItem` implementation gets returned.
 3) Provide the custom properties as key-value pairs in `$params` parameter in the following methods:
-   1) `Pimcore\Bundle\EcommerceFrameworkBundle\CartManager\AbstractCart::addItem`
-   2) `Pimcore\Bundle\EcommerceFrameworkBundle\CartManager\AbstractCart::updateItem`
-   3) `Pimcore\Bundle\EcommerceFrameworkBundle\CartManager\CartManagerInterface::addToCart`
+   1) `Catlyn\EcommerceBundle\CartManager\AbstractCart::addItem`
+   2) `Catlyn\EcommerceBundle\CartManager\AbstractCart::updateItem`
+   3) `Catlyn\EcommerceBundle\CartManager\CartManagerInterface::addToCart`

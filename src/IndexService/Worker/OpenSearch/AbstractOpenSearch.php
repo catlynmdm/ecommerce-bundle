@@ -14,20 +14,20 @@ declare(strict_types=1);
  *  @license    http://www.pimcore.org/license     GPLv3 and PCL
  */
 
-namespace Pimcore\Bundle\EcommerceFrameworkBundle\IndexService\Worker\OpenSearch;
+namespace Catlyn\EcommerceBundle\IndexService\Worker\OpenSearch;
 
 use Doctrine\DBAL\Connection;
 use Exception;
 use OpenSearch\Client;
-use Pimcore\Bundle\EcommerceFrameworkBundle\IndexService\Config\OpenSearch;
-use Pimcore\Bundle\EcommerceFrameworkBundle\IndexService\Config\SearchConfigInterface;
-use Pimcore\Bundle\EcommerceFrameworkBundle\IndexService\Interpreter\RelationInterpreterInterface;
-use Pimcore\Bundle\EcommerceFrameworkBundle\IndexService\ProductList\ProductListInterface;
-use Pimcore\Bundle\EcommerceFrameworkBundle\IndexService\Worker\ProductCentricBatchProcessingWorker;
-use Pimcore\Bundle\EcommerceFrameworkBundle\Model\IndexableInterface;
-use Pimcore\Db;
-use Pimcore\Logger;
-use Pimcore\Model\Tool\TmpStore;
+use Catlyn\EcommerceBundle\IndexService\Config\OpenSearch;
+use Catlyn\EcommerceBundle\IndexService\Config\SearchConfigInterface;
+use Catlyn\EcommerceBundle\IndexService\Interpreter\RelationInterpreterInterface;
+use Catlyn\EcommerceBundle\IndexService\ProductList\ProductListInterface;
+use Catlyn\EcommerceBundle\IndexService\Worker\ProductCentricBatchProcessingWorker;
+use Catlyn\EcommerceBundle\Model\IndexableInterface;
+use Catlyn\Db;
+use Catlyn\Logger;
+use Catlyn\Model\Tool\TmpStore;
 use Psr\Log\LoggerInterface;
 use Symfony\Component\EventDispatcher\EventDispatcherInterface;
 
@@ -77,10 +77,10 @@ abstract class AbstractOpenSearch extends ProductCentricBatchProcessingWorker
 
     protected LoggerInterface $logger;
 
-    public function __construct(SearchConfigInterface $tenantConfig, Connection $db, EventDispatcherInterface $eventDispatcher, LoggerInterface $pimcoreEcommerceOsLogger)
+    public function __construct(SearchConfigInterface $tenantConfig, Connection $db, EventDispatcherInterface $eventDispatcher, LoggerInterface $catlynEcommerceOsLogger)
     {
         parent::__construct($tenantConfig, $db, $eventDispatcher);
-        $this->logger = $pimcoreEcommerceOsLogger;
+        $this->logger = $catlynEcommerceOsLogger;
         $this->indexName = strtolower(($tenantConfig->getClientConfig('indexName')) ?: $this->name);
     }
 

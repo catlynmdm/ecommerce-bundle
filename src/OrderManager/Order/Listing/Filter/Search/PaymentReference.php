@@ -14,10 +14,10 @@ declare(strict_types=1);
  *  @license    http://www.pimcore.org/license     GPLv3 and PCL
  */
 
-namespace Pimcore\Bundle\EcommerceFrameworkBundle\OrderManager\Order\Listing\Filter\Search;
+namespace Catlyn\EcommerceBundle\OrderManager\Order\Listing\Filter\Search;
 
-use Pimcore\Bundle\EcommerceFrameworkBundle\OrderManager\Order\Listing\Filter\AbstractSearch;
-use Pimcore\Bundle\EcommerceFrameworkBundle\OrderManager\OrderListInterface;
+use Catlyn\EcommerceBundle\OrderManager\Order\Listing\Filter\AbstractSearch;
+use Catlyn\EcommerceBundle\OrderManager\OrderListInterface;
 
 class PaymentReference extends AbstractSearch
 {

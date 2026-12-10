@@ -14,12 +14,12 @@ declare(strict_types=1);
  *  @license    http://www.pimcore.org/license     GPLv3 and PCL
  */
 
-namespace Pimcore\Bundle\EcommerceFrameworkBundle\EventListener\Frontend;
+namespace Catlyn\EcommerceBundle\EventListener\Frontend;
 
-use Pimcore\Bundle\CoreBundle\EventListener\Traits\PimcoreContextAwareTrait;
-use Pimcore\Bundle\EcommerceFrameworkBundle\Tracking\TrackingCodeAwareInterface;
-use Pimcore\Bundle\EcommerceFrameworkBundle\Tracking\TrackingManager;
-use Pimcore\Http\Request\Resolver\PimcoreContextResolver;
+use Catlyn\Bundle\CoreBundle\EventListener\Traits\CatlynContextAwareTrait;
+use Catlyn\EcommerceBundle\Tracking\TrackingCodeAwareInterface;
+use Catlyn\EcommerceBundle\Tracking\TrackingManager;
+use Catlyn\Http\Request\Resolver\CatlynContextResolver;
 use Symfony\Component\EventDispatcher\EventSubscriberInterface;
 use Symfony\Component\HttpFoundation\Cookie;
 use Symfony\Component\HttpFoundation\Exception\SessionNotFoundException;
@@ -35,7 +35,7 @@ use Symfony\Component\HttpKernel\KernelEvents;
  */
 class TrackingCodeFlashMessageListener implements EventSubscriberInterface
 {
-    use PimcoreContextAwareTrait;
+    use CatlynContextAwareTrait;
 
     const FLASH_MESSAGE_BAG_KEY = 'ecommerceframework_trackingcode_flashmessagelistener';
 
@@ -61,7 +61,7 @@ class TrackingCodeFlashMessageListener implements EventSubscriberInterface
     {
         $request = $event->getRequest();
 
-        if (!$this->matchesPimcoreContext($request, PimcoreContextResolver::CONTEXT_DEFAULT)) {
+        if (!$this->matchesCatlynContext($request, CatlynContextResolver::CONTEXT_DEFAULT)) {
             return;
         }
 
@@ -114,7 +114,7 @@ class TrackingCodeFlashMessageListener implements EventSubscriberInterface
             $session->getFlashBag()->has(self::FLASH_MESSAGE_BAG_KEY)
         ) {
             $response->headers->setCookie(new Cookie(self::FLASH_MESSAGE_BAG_KEY, '1'));
-            $response->headers->set('X-Pimcore-Output-Cache-Disable-Reason', 'Tracking Codes Passed');
+            $response->headers->set('X-Catlyn-Output-Cache-Disable-Reason', 'Tracking Codes Passed');
         } elseif ($request->cookies->has(self::FLASH_MESSAGE_BAG_KEY)) {
             $response->headers->clearCookie(self::FLASH_MESSAGE_BAG_KEY);
         }

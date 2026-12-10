@@ -15,7 +15,7 @@ declare(strict_types=1);
  *  @license    http://www.pimcore.org/license     GPLv3 and PCL
  */
 
-namespace Pimcore\Bundle\EcommerceFrameworkBundle\DependencyInjection\Config\Processor;
+namespace Catlyn\EcommerceBundle\DependencyInjection\Config\Processor;
 
 use Symfony\Component\Config\Definition\Exception\InvalidConfigurationException;
 

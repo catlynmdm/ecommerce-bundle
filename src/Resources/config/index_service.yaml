@@ -13,19 +13,19 @@ services:
     #
 
     # workers will be injected by compiler pass
-    Pimcore\Bundle\EcommerceFrameworkBundle\IndexService\IndexService:
+    Catlyn\EcommerceBundle\IndexService\IndexService:
         arguments:
-            - '@pimcore_ecommerce.environment'
+            - '@catlyn_ecommerce.environment'
             - []
-            - '%pimcore_ecommerce.index_service.default_tenant%'
+            - '%catlyn_ecommerce.index_service.default_tenant%'
 
     # index update service
-    Pimcore\Bundle\EcommerceFrameworkBundle\IndexService\IndexUpdateService: ~
+    Catlyn\EcommerceBundle\IndexService\IndexUpdateService: ~
 
     # auto-register all core getters as service
-    Pimcore\Bundle\EcommerceFrameworkBundle\IndexService\Getter\:
+    Catlyn\EcommerceBundle\IndexService\Getter\:
         resource: '../../IndexService/Getter'
 
     # auto-register all core interpreters as service
-    Pimcore\Bundle\EcommerceFrameworkBundle\IndexService\Interpreter\:
+    Catlyn\EcommerceBundle\IndexService\Interpreter\:
         resource: '../../IndexService/Interpreter'

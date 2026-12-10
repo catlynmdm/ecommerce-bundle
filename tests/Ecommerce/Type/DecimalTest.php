@@ -15,13 +15,13 @@ declare(strict_types=1);
  *  @license    http://www.pimcore.org/license     GPLv3 and PCL
  */
 
-namespace Pimcore\Bundle\EcommerceFrameworkBundle\Tests\Ecommerce\Type;
+namespace Catlyn\EcommerceBundle\Tests\Ecommerce\Type;
 
-use Pimcore\Bundle\EcommerceFrameworkBundle\Type\Decimal;
-use Pimcore\Tests\Support\Test\TestCase;
+use Catlyn\EcommerceBundle\Type\Decimal;
+use Catlyn\Tests\Support\Test\TestCase;
 
 /**
- * @covers \Pimcore\Bundle\EcommerceFrameworkBundle\Type\Decimal
+ * @covers \Catlyn\EcommerceBundle\Type\Decimal
  */
 class DecimalTest extends TestCase
 {

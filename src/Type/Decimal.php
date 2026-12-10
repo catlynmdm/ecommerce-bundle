@@ -15,7 +15,7 @@ declare(strict_types=1);
  *  @license    http://www.pimcore.org/license     GPLv3 and PCL
  */
 
-namespace Pimcore\Bundle\EcommerceFrameworkBundle\Type;
+namespace Catlyn\EcommerceBundle\Type;
 
 /**
  * This value object is used throughout the ecommerce framework to represent a price value.

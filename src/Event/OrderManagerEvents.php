@@ -14,42 +14,42 @@ declare(strict_types=1);
  *  @license    http://www.pimcore.org/license     GPLv3 and PCL
  */
 
-namespace Pimcore\Bundle\EcommerceFrameworkBundle\Event;
+namespace Catlyn\EcommerceBundle\Event;
 
 final class OrderManagerEvents
 {
     /**
-     * @Event("Pimcore\Bundle\EcommerceFrameworkBundle\Event\Model\OrderManagerEvent")
+     * @Event("Catlyn\EcommerceBundle\Event\Model\OrderManagerEvent")
      *
      * @var string
      */
-    const PRE_GET_OR_CREATE_ORDER_FROM_CART = 'pimcore.ecommerce.ordermanager.preGetOrCreateOrderFromCart';
+    const PRE_GET_OR_CREATE_ORDER_FROM_CART = 'catlyn.ecommerce.ordermanager.preGetOrCreateOrderFromCart';
 
     /**
-     * @Event("Pimcore\Bundle\EcommerceFrameworkBundle\Event\Model\OrderManagerEvent")
+     * @Event("Catlyn\EcommerceBundle\Event\Model\OrderManagerEvent")
      *
      * @var string
      */
-    const PRE_UPDATE_ORDER = 'pimcore.ecommerce.ordermanager.preUpdateOrder';
+    const PRE_UPDATE_ORDER = 'catlyn.ecommerce.ordermanager.preUpdateOrder';
 
     /**
-     * @Event("Pimcore\Bundle\EcommerceFrameworkBundle\Event\Model\OrderManagerEvent")
+     * @Event("Catlyn\EcommerceBundle\Event\Model\OrderManagerEvent")
      *
      * @var string
      */
-    const POST_UPDATE_ORDER = 'pimcore.ecommerce.ordermanager.postUpdateOrder';
+    const POST_UPDATE_ORDER = 'catlyn.ecommerce.ordermanager.postUpdateOrder';
 
     /**
-     * @Event("Pimcore\Bundle\EcommerceFrameworkBundle\Event\Model\OrderManagerItemEvent")
+     * @Event("Catlyn\EcommerceBundle\Event\Model\OrderManagerItemEvent")
      *
      * @var string
      */
-    const POST_CREATE_ORDER_ITEM = 'pimcore.ecommerce.ordermanager.postCreateOrderItem';
+    const POST_CREATE_ORDER_ITEM = 'catlyn.ecommerce.ordermanager.postCreateOrderItem';
 
     /**
-     * @Event("Pimcore\Bundle\EcommerceFrameworkBundle\Event\Model\OrderManagerItemEvent")
+     * @Event("Catlyn\EcommerceBundle\Event\Model\OrderManagerItemEvent")
      *
      * @var string
      */
-    const BUILD_ORDER_ITEM_KEY = 'pimcore.ecommerce.ordermanager.buildOrderItemKey';
+    const BUILD_ORDER_ITEM_KEY = 'catlyn.ecommerce.ordermanager.buildOrderItemKey';
 }

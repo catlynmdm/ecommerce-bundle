@@ -13,26 +13,26 @@
  *  @license    http://www.pimcore.org/license     GPLv3 and PCL
  */
 
-namespace Pimcore\Bundle\EcommerceFrameworkBundle\VoucherService\Reservation;
+namespace Catlyn\EcommerceBundle\VoucherService\Reservation;
 
 // TODO - Log Exceptions
 
-use Pimcore\Bundle\EcommerceFrameworkBundle\CartManager\CartInterface;
-use Pimcore\Bundle\EcommerceFrameworkBundle\VoucherService\Reservation;
-use Pimcore\Model\Exception\NotFoundException;
+use Catlyn\EcommerceBundle\CartManager\CartInterface;
+use Catlyn\EcommerceBundle\VoucherService\Reservation;
+use Catlyn\Model\Exception\NotFoundException;
 
 /**
  * @internal
  *
  * @property Reservation $model
  */
-class Dao extends \Pimcore\Model\Dao\AbstractDao
+class Dao extends \Catlyn\Model\Dao\AbstractDao
 {
     const TABLE_NAME = 'ecommerceframework_vouchertoolkit_reservations';
 
     public function __construct()
     {
-        $this->db = \Pimcore\Db::get();
+        $this->db = \Catlyn\Db::get();
     }
 
     /**
@@ -76,7 +76,7 @@ class Dao extends \Pimcore\Model\Dao\AbstractDao
 
     public static function getReservedTokenCount(int $seriesId = null): bool|int
     {
-        $db = \Pimcore\Db::get();
+        $db = \Catlyn\Db::get();
 
         $query = 'SELECT COUNT(*) FROM ' . self::TABLE_NAME;
         $params = [];
@@ -100,7 +100,7 @@ class Dao extends \Pimcore\Model\Dao\AbstractDao
 
     public static function isReservedToken(string $token): bool
     {
-        $db = \Pimcore\Db::get();
+        $db = \Catlyn\Db::get();
 
         $query = 'SELECT isReserved FROM ' . self::TABLE_NAME . ' WHERE token = ? ';
         $params[] = $token;

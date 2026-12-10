@@ -13,15 +13,15 @@
  *  @license    http://www.pimcore.org/license     GPLv3 and PCL
  */
 
-namespace Pimcore\Bundle\EcommerceFrameworkBundle\IndexService\Worker\ElasticSearch;
+namespace Catlyn\EcommerceBundle\IndexService\Worker\ElasticSearch;
 
 /**
  *  Use this for ES Version = 8
  */
 class DefaultElasticSearch8 extends AbstractElasticSearch
 {
-    public function getProductList(): \Pimcore\Bundle\EcommerceFrameworkBundle\IndexService\ProductList\ElasticSearch\DefaultElasticSearch8
+    public function getProductList(): \Catlyn\EcommerceBundle\IndexService\ProductList\ElasticSearch\DefaultElasticSearch8
     {
-        return new \Pimcore\Bundle\EcommerceFrameworkBundle\IndexService\ProductList\ElasticSearch\DefaultElasticSearch8($this->tenantConfig);
+        return new \Catlyn\EcommerceBundle\IndexService\ProductList\ElasticSearch\DefaultElasticSearch8($this->tenantConfig);
     }
 }

@@ -14,12 +14,12 @@ declare(strict_types=1);
  *  @license    http://www.pimcore.org/license     GPLv3 and PCL
  */
 
-namespace Pimcore\Bundle\EcommerceFrameworkBundle\Model;
+namespace Catlyn\EcommerceBundle\Model;
 
 /**
  * Abstract base class for voucher token type field collections
  */
-abstract class AbstractVoucherTokenType extends \Pimcore\Model\DataObject\Fieldcollection\Data\AbstractData
+abstract class AbstractVoucherTokenType extends \Catlyn\Model\DataObject\Fieldcollection\Data\AbstractData
 {
     public function getOnlyTokenPerCart(): ?bool
     {

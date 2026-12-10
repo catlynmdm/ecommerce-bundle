@@ -14,13 +14,13 @@ declare(strict_types=1);
  *  @license    http://www.pimcore.org/license     GPLv3 and PCL
  */
 
-namespace Pimcore\Bundle\EcommerceFrameworkBundle\PricingManager\Condition;
+namespace Catlyn\EcommerceBundle\PricingManager\Condition;
 
-use Pimcore\Bundle\EcommerceFrameworkBundle\Model\AbstractProduct;
-use Pimcore\Bundle\EcommerceFrameworkBundle\Model\CheckoutableInterface;
-use Pimcore\Bundle\EcommerceFrameworkBundle\PricingManager\ConditionInterface;
-use Pimcore\Bundle\EcommerceFrameworkBundle\PricingManager\EnvironmentInterface;
-use Pimcore\Model\DataObject\Concrete;
+use Catlyn\EcommerceBundle\Model\AbstractProduct;
+use Catlyn\EcommerceBundle\Model\CheckoutableInterface;
+use Catlyn\EcommerceBundle\PricingManager\ConditionInterface;
+use Catlyn\EcommerceBundle\PricingManager\EnvironmentInterface;
+use Catlyn\Model\DataObject\Concrete;
 
 class CatalogProduct extends AbstractObjectListCondition implements CatalogProductInterface
 {

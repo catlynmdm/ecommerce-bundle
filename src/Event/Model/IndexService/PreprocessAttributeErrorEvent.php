@@ -14,9 +14,9 @@ declare(strict_types=1);
  *  @license    http://www.pimcore.org/license     GPLv3 and PCL
  */
 
-namespace Pimcore\Bundle\EcommerceFrameworkBundle\Event\Model\IndexService;
+namespace Catlyn\EcommerceBundle\Event\Model\IndexService;
 
-use Pimcore\Bundle\EcommerceFrameworkBundle\IndexService\Config\Definition\Attribute;
+use Catlyn\EcommerceBundle\IndexService\Config\Definition\Attribute;
 
 class PreprocessAttributeErrorEvent extends PreprocessErrorEvent
 {

@@ -14,10 +14,10 @@ declare(strict_types=1);
  *  @license    http://www.pimcore.org/license     GPLv3 and PCL
  */
 
-namespace Pimcore\Bundle\EcommerceFrameworkBundle\OrderManager;
+namespace Catlyn\EcommerceBundle\OrderManager;
 
-use Pimcore\Bundle\EcommerceFrameworkBundle\Model\AbstractOrder as Order;
-use Pimcore\Bundle\EcommerceFrameworkBundle\Model\AbstractOrderItem as OrderItem;
+use Catlyn\EcommerceBundle\Model\AbstractOrder as Order;
+use Catlyn\EcommerceBundle\Model\AbstractOrderItem as OrderItem;
 
 interface OrderListItemInterface
 {

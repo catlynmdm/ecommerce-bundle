@@ -2,7 +2,7 @@
     <ul class="pagination justify-content-center">
         {%  if(paginationVariables.previous is defined) %}
             <li class="page-item">
-                <a class="page-link" href="{{  pimcore_url({'page': paginationVariables.previous}) }}" aria-label="Previous">
+                <a class="page-link" href="{{  catlyn_url({'page': paginationVariables.previous}) }}" aria-label="Previous">
                     <span class="fas fa-chevron-left" aria-hidden="true"></span>
                 </a>
             </li>
@@ -20,14 +20,14 @@
                 </li>
 
             {%  else %}
-                <li class="page-item"><a class="page-link" href="{{  pimcore_url({'page': page}) }}">{{ page }}</a></li>
+                <li class="page-item"><a class="page-link" href="{{  catlyn_url({'page': page}) }}">{{ page }}</a></li>
             {%  endif %}
 
         {% endfor %}
 
         {%  if(paginationVariables.next is defined) %}
             <li class="page-item">
-                <a class="page-link next flip" href="{{  pimcore_url({'page': paginationVariables.next}) }}" aria-label="Next">
+                <a class="page-link next flip" href="{{  catlyn_url({'page': paginationVariables.next}) }}" aria-label="Next">
                     <span class="fas fa-chevron-right" aria-hidden="true"></span>
                 </a>
             </li>

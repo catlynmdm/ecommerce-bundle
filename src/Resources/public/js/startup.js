@@ -13,26 +13,26 @@
 
 
 
-pimcore.registerNS("pimcore.bundle.ecommerce.startup");
+catlyn.registerNS("catlyn.bundle.ecommerce.startup");
 
 /**
  * @private
  */
-pimcore.bundle.ecommerce.startup = Class.create({
+catlyn.bundle.ecommerce.startup = Class.create({
 
     useOrderDetailTab : true,
 
     initialize: function () {
-        document.addEventListener(pimcore.events.preMenuBuild, this.preMenuBuild.bind(this));
-        document.addEventListener(pimcore.events.postOpenObject, this.postOpenObject.bind(this));
+        document.addEventListener(catlyn.events.preMenuBuild, this.preMenuBuild.bind(this));
+        document.addEventListener(catlyn.events.postOpenObject, this.postOpenObject.bind(this));
     },
 
     preMenuBuild: function (e) {
-        const perspectiveCfg = pimcore.globalmanager.get("perspective");
+        const perspectiveCfg = catlyn.globalmanager.get("perspective");
         if (!perspectiveCfg.inToolbar("ecommerce")) {
             return
         }
-        const user = pimcore.globalmanager.get("user");
+        const user = catlyn.globalmanager.get("user");
         let menu = e.detail.menu;
 
         let items = [];
@@ -43,10 +43,10 @@ pimcore.bundle.ecommerce.startup = Class.create({
             priority: 42,
             items: items,
             shadow: false,
-            cls: "pimcore_navigation_flyout"
+            cls: "catlyn_navigation_flyout"
         };
 
-        let config = pimcore.bundle.EcommerceFramework.config;
+        let config = catlyn.bundle.EcommerceFramework.config;
 
         // pricing rules
         if (perspectiveCfg.inToolbar("ecommerce.rules")
@@ -56,14 +56,14 @@ pimcore.bundle.ecommerce.startup = Class.create({
             const pricingPanelId = "bundle_ecommerce_pricing_config";
             const item = {
                 text: t("bundle_ecommerce_pricing_rules"),
-                iconCls: "pimcore_nav_icon_commerce_pricing_rules",
+                iconCls: "catlyn_nav_icon_commerce_pricing_rules",
                 priority: 10,
                 handler: function () {
                     try {
-                        pimcore.globalmanager.get(pricingPanelId).activate();
+                        catlyn.globalmanager.get(pricingPanelId).activate();
                     }
                     catch (e) {
-                        pimcore.globalmanager.add(pricingPanelId, new pimcore.bundle.EcommerceFramework.pricing.config.panel(pricingPanelId));
+                        catlyn.globalmanager.add(pricingPanelId, new catlyn.bundle.EcommerceFramework.pricing.config.panel(pricingPanelId));
                     }
                 }
             };
@@ -78,14 +78,14 @@ pimcore.bundle.ecommerce.startup = Class.create({
             const orderPanelId = "bundle_ecommerce_back-office_order";
             const item = {
                 text: t("bundle_ecommerce_back-office_order"),
-                iconCls: "pimcore_nav_icon_commerce_backoffice",
+                iconCls: "catlyn_nav_icon_commerce_backoffice",
                 priority: 20,
                 handler: function () {
                     try {
-                        pimcore.globalmanager.get(orderPanelId).activate();
+                        catlyn.globalmanager.get(orderPanelId).activate();
                     }
                     catch (e) {
-                        pimcore.globalmanager.add(orderPanelId, new pimcore.tool.genericiframewindow(orderPanelId, config.menu.order_list.route, "bundle_ecommerce_back-office_order", t('bundle_ecommerce_back-office_order')));
+                        catlyn.globalmanager.add(orderPanelId, new catlyn.tool.genericiframewindow(orderPanelId, config.menu.order_list.route, "bundle_ecommerce_back-office_order", t('bundle_ecommerce_back-office_order')));
                     }
                 }
             };
@@ -96,28 +96,28 @@ pimcore.bundle.ecommerce.startup = Class.create({
     },
 
     postOpenObject: function (e) {
-        if (pimcore.globalmanager.get("user").isAllowed("bundle_ecommerce_pricing_rules")) {
+        if (catlyn.globalmanager.get("user").isAllowed("bundle_ecommerce_pricing_rules")) {
 
             if (e.detail.type == "object" && e.detail.object.data.general.className == "OnlineShopVoucherSeries") {
-                const tab = new pimcore.bundle.EcommerceFramework.VoucherSeriesTab(e.detail.object, e.detail.type);
+                const tab = new catlyn.bundle.EcommerceFramework.VoucherSeriesTab(e.detail.object, e.detail.type);
 
                 e.detail.object.tab.items.items[1].insert(1, tab.getLayout());
                 e.detail.object.tab.items.items[1].updateLayout();
-                pimcore.layout.refresh();
+                catlyn.layout.refresh();
             }
         }
 
-        if (pimcore.globalmanager.get("user").isAllowed("bundle_ecommerce_back-office_order")) {
+        if (catlyn.globalmanager.get("user").isAllowed("bundle_ecommerce_back-office_order")) {
 
             if (e.detail.type == "object" && e.detail.object.data.general.className == "OnlineShopOrder"  && this.useOrderDetailTab) {
-                const tab = new pimcore.bundle.EcommerceFramework.OrderTab(e.detail.object, e.detail.type);
+                const tab = new catlyn.bundle.EcommerceFramework.OrderTab(e.detail.object, e.detail.type);
                 e.detail.object.tab.items.items[1].insert(0, tab.getLayout());
                 e.detail.object.tab.items.items[1].updateLayout();
                 e.detail.object.tab.items.items[1].setActiveTab(0);
-                pimcore.layout.refresh();
+                catlyn.layout.refresh();
             }
         }
     }
 });
 
-const pimcoreBundleEcommerce = new pimcore.bundle.ecommerce.startup();
+const catlynBundleEcommerce = new catlyn.bundle.ecommerce.startup();

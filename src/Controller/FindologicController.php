@@ -14,10 +14,10 @@ declare(strict_types=1);
  *  @license    http://www.pimcore.org/license     GPLv3 and PCL
  */
 
-namespace Pimcore\Bundle\EcommerceFrameworkBundle\Controller;
+namespace Catlyn\EcommerceBundle\Controller;
 
-use Pimcore\Controller\KernelControllerEventInterface;
-use Pimcore\Controller\UserAwareController;
+use Catlyn\Controller\KernelControllerEventInterface;
+use Catlyn\Controller\UserAwareController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Event\ControllerEvent;
@@ -46,7 +46,7 @@ class FindologicController extends UserAwareController implements KernelControll
         $count = (int)$request->get('count', 200);
         $shopKey = $request->get('shopkey');
 
-        $db = \Pimcore\Db::getConnection();
+        $db = \Catlyn\Db::getConnection();
 
         if ($request->get('id')) {
             $query = "SELECT SQL_CALC_FOUND_ROWS id, data FROM {$this->getExportTableName()} WHERE shop_key = :shop_key and id = :id LIMIT {$start}, {$count}";
@@ -92,7 +92,7 @@ XML;
             $doc->loadXML($xml);
 
             $response = new Response();
-            var_dump($doc->schemaValidate('bundles/pimcoreecommerceframework/vendor/findologic/export.xsd'));
+            var_dump($doc->schemaValidate('bundles/catlynecommerce/vendor/findologic/export.xsd'));
         } else {
             $response = new Response($xml);
             $response->headers->set('Content-Type', 'text/xml');

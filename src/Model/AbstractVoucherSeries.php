@@ -14,14 +14,14 @@ declare(strict_types=1);
  *  @license    http://www.pimcore.org/license     GPLv3 and PCL
  */
 
-namespace Pimcore\Bundle\EcommerceFrameworkBundle\Model;
+namespace Catlyn\EcommerceBundle\Model;
 
-use Pimcore\Bundle\EcommerceFrameworkBundle\Factory;
-use Pimcore\Bundle\EcommerceFrameworkBundle\VoucherService\TokenManager\TokenManagerInterface;
+use Catlyn\EcommerceBundle\Factory;
+use Catlyn\EcommerceBundle\VoucherService\TokenManager\TokenManagerInterface;
 
-abstract class AbstractVoucherSeries extends \Pimcore\Model\DataObject\Concrete
+abstract class AbstractVoucherSeries extends \Catlyn\Model\DataObject\Concrete
 {
-    abstract public function getTokenSettings(): ?\Pimcore\Model\DataObject\Fieldcollection;
+    abstract public function getTokenSettings(): ?\Catlyn\Model\DataObject\Fieldcollection;
 
     public function getTokenManager(): ?TokenManagerInterface
     {
@@ -40,10 +40,10 @@ abstract class AbstractVoucherSeries extends \Pimcore\Model\DataObject\Concrete
 
     public function getExistingLengths(): bool|array
     {
-        $db = \Pimcore\Db::get();
+        $db = \Catlyn\Db::get();
 
         $query = '
-            SELECT length, COUNT(*) AS count FROM ' . \Pimcore\Bundle\EcommerceFrameworkBundle\VoucherService\Token\Dao::TABLE_NAME . '
+            SELECT length, COUNT(*) AS count FROM ' . \Catlyn\EcommerceBundle\VoucherService\Token\Dao::TABLE_NAME . '
             WHERE voucherSeriesId = ?
             GROUP BY length';
 

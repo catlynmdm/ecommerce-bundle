@@ -1,6 +1,6 @@
 {
   "key": null,
-  "parentClass": "\\Pimcore\\Bundle\\EcommerceFrameworkBundle\\Model\\AbstractVoucherTokenType",
+  "parentClass": "\\Catlyn\\EcommerceBundle\\Model\\AbstractVoucherTokenType",
   "implementsInterfaces": null,
   "title": "",
   "group": "Voucher",

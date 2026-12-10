@@ -14,13 +14,13 @@ declare(strict_types=1);
  *  @license    http://www.pimcore.org/license     GPLv3 and PCL
  */
 
-namespace Pimcore\Bundle\EcommerceFrameworkBundle\IndexService\ProductList;
+namespace Catlyn\EcommerceBundle\IndexService\ProductList;
 
-use Pimcore\Bundle\EcommerceFrameworkBundle\Exception\InvalidConfigException;
-use Pimcore\Bundle\EcommerceFrameworkBundle\FilterService\FilterType\Findologic\SelectCategory;
-use Pimcore\Bundle\EcommerceFrameworkBundle\IndexService\Config\FindologicConfigInterface;
-use Pimcore\Bundle\EcommerceFrameworkBundle\Model\AbstractCategory;
-use Pimcore\Bundle\EcommerceFrameworkBundle\Model\IndexableInterface;
+use Catlyn\EcommerceBundle\Exception\InvalidConfigException;
+use Catlyn\EcommerceBundle\FilterService\FilterType\Findologic\SelectCategory;
+use Catlyn\EcommerceBundle\IndexService\Config\FindologicConfigInterface;
+use Catlyn\EcommerceBundle\Model\AbstractCategory;
+use Catlyn\EcommerceBundle\Model\IndexableInterface;
 use Psr\Log\LoggerInterface;
 
 class DefaultFindologic implements ProductListInterface
@@ -87,13 +87,13 @@ class DefaultFindologic implements ProductListInterface
 
     protected int $timeout = 3;
 
-    public function __construct(FindologicConfigInterface $tenantConfig, LoggerInterface $pimcoreEcommerceFindologicLogger)
+    public function __construct(FindologicConfigInterface $tenantConfig, LoggerInterface $catlynEcommerceFindologicLogger)
     {
         $this->tenantName = $tenantConfig->getTenantName();
         $this->tenantConfig = $tenantConfig;
 
         // init logger
-        $this->logger = $pimcoreEcommerceFindologicLogger;
+        $this->logger = $catlynEcommerceFindologicLogger;
 
         // set defaults for required params
         $this->userIp = $_SERVER['HTTP_X_FORWARDED_FOR'] ?: $_SERVER['REMOTE_ADDR'];
@@ -650,7 +650,7 @@ class DefaultFindologic implements ProductListInterface
 
         // start request
         $start = microtime(true);
-        $client = \Pimcore::getContainer()->get('pimcore.http_client');
+        $client = \Catlyn::getContainer()->get('catlyn.http_client');
         $response = $client->request('GET', $url, [
             'timeout' => $this->timeout,
         ]);

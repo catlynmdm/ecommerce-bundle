@@ -15,9 +15,9 @@ declare(strict_types=1);
  *  @license    http://www.pimcore.org/license     GPLv3 and PCL
  */
 
-namespace Pimcore\Bundle\EcommerceFrameworkBundle\DependencyInjection\ServiceLocator;
+namespace Catlyn\EcommerceBundle\DependencyInjection\ServiceLocator;
 
-use Pimcore\Bundle\EcommerceFrameworkBundle\Exception\UnsupportedException;
+use Catlyn\EcommerceBundle\Exception\UnsupportedException;
 use Psr\Container\ContainerInterface as PsrContainerInterface;
 
 abstract class NameServiceLocator

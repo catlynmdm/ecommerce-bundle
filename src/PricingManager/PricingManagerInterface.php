@@ -14,11 +14,11 @@ declare(strict_types=1);
  *  @license    http://www.pimcore.org/license     GPLv3 and PCL
  */
 
-namespace Pimcore\Bundle\EcommerceFrameworkBundle\PricingManager;
+namespace Catlyn\EcommerceBundle\PricingManager;
 
-use Pimcore\Bundle\EcommerceFrameworkBundle\CartManager\CartInterface;
-use Pimcore\Bundle\EcommerceFrameworkBundle\Exception\InvalidConfigException;
-use Pimcore\Bundle\EcommerceFrameworkBundle\PriceSystem\PriceInfoInterface as PriceSystemPriceInfoInterface;
+use Catlyn\EcommerceBundle\CartManager\CartInterface;
+use Catlyn\EcommerceBundle\Exception\InvalidConfigException;
+use Catlyn\EcommerceBundle\PriceSystem\PriceInfoInterface as PriceSystemPriceInfoInterface;
 
 interface PricingManagerInterface
 {

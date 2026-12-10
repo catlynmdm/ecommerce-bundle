@@ -15,7 +15,7 @@ declare(strict_types=1);
  *  @license    http://www.pimcore.org/license     GPLv3 and PCL
  */
 
-namespace Pimcore\Bundle\EcommerceFrameworkBundle\PriceSystem;
+namespace Catlyn\EcommerceBundle\PriceSystem;
 
 /**
  * Base implementation for a lazy loading price info
@@ -43,7 +43,7 @@ class LazyLoadingPriceInfo extends AbstractPriceInfo implements PriceInfoInterfa
                 $method = $name;
                 $priceInfo = $this->getPriceSystem()->$method($this->getProduct(), $this->getQuantity(), $this->getProducts());
             } else {
-                throw new \Pimcore\Bundle\EcommerceFrameworkBundle\Exception\UnsupportedException($name . ' is not supported for ' . get_class($this));
+                throw new \Catlyn\EcommerceBundle\Exception\UnsupportedException($name . ' is not supported for ' . get_class($this));
             }
             if ($priceInfo != null && method_exists($priceInfo, 'setPriceSystem')) {
                 $priceInfo->setPriceSystem($this->getPriceSystem());

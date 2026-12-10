@@ -14,7 +14,7 @@ declare(strict_types=1);
  *  @license    http://www.pimcore.org/license     GPLv3 and PCL
  */
 
-namespace Pimcore\Bundle\EcommerceFrameworkBundle\PricingManager\Action;
+namespace Catlyn\EcommerceBundle\PricingManager\Action;
 
 /**
  * Interface to identify product discount actions

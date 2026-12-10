@@ -14,11 +14,11 @@ declare(strict_types=1);
  *  @license    http://www.pimcore.org/license     GPLv3 and PCL
  */
 
-namespace Pimcore\Bundle\EcommerceFrameworkBundle\IndexService\Config;
+namespace Catlyn\EcommerceBundle\IndexService\Config;
 
-use Pimcore\Bundle\EcommerceFrameworkBundle\IndexService\Worker\DefaultMysql as DefaultMysqlWorker;
-use Pimcore\Bundle\EcommerceFrameworkBundle\IndexService\Worker\WorkerInterface;
-use Pimcore\Bundle\EcommerceFrameworkBundle\Model\IndexableInterface;
+use Catlyn\EcommerceBundle\IndexService\Worker\DefaultMysql as DefaultMysqlWorker;
+use Catlyn\EcommerceBundle\IndexService\Worker\WorkerInterface;
+use Catlyn\EcommerceBundle\Model\IndexableInterface;
 
 /**
  * Tenant configuration for a simple mysql product index implementation. It is used by the default tenant.

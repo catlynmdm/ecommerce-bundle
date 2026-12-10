@@ -13,7 +13,7 @@
  *  @license    http://www.pimcore.org/license     GPLv3 and PCL
  */
 
-namespace Pimcore\Bundle\EcommerceFrameworkBundle\IndexService\ProductList\OpenSearch;
+namespace Catlyn\EcommerceBundle\IndexService\ProductList\OpenSearch;
 
 class DefaultOpenSearch extends AbstractOpenSearch
 {

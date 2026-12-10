@@ -8,24 +8,24 @@
 
         <title>{% block ecommerce_title %}Ecommerce Framework Back Office{% endblock %}</title>
 
-        {{ encore_entry_script_tags('bootstrap', null, 'pimcoreEcommerceFramework') }}
-        {{ encore_entry_link_tags('bootstrap', null, 'pimcoreEcommerceFramework') }}
+        {{ encore_entry_script_tags('bootstrap', null, 'catlynEcommerceFramework') }}
+        {{ encore_entry_link_tags('bootstrap', null, 'catlynEcommerceFramework') }}
 
-        {{ encore_entry_script_tags('flatpickr', null, 'pimcoreEcommerceFramework') }}
-        {{ encore_entry_link_tags('flatpickr', null, 'pimcoreEcommerceFramework') }}
+        {{ encore_entry_script_tags('flatpickr', null, 'catlynEcommerceFramework') }}
+        {{ encore_entry_link_tags('flatpickr', null, 'catlynEcommerceFramework') }}
 
-        {{ encore_entry_script_tags('leaflet', null, 'pimcoreEcommerceFramework') }}
-        {{ encore_entry_link_tags('leaflet', null, 'pimcoreEcommerceFramework') }}
+        {{ encore_entry_script_tags('leaflet', null, 'catlynEcommerceFramework') }}
+        {{ encore_entry_link_tags('leaflet', null, 'catlynEcommerceFramework') }}
 
         {% apply spaceless %}
-            {% do pimcore_head_link().appendStylesheet(asset('/bundles/pimcoreecommerceframework/vendor/bootstrap4/css/bootstrap.css')) %}
-            {% do pimcore_head_link().appendStylesheet('/bundles/pimcoreecommerceframework/vendor/fontawesome/css/fontawesome-all.min.css') %}
-            {% do pimcore_head_link().appendStylesheet(asset('/bundles/pimcoreecommerceframework/css/back-office.css')) %}
-            {% do pimcore_head_script().prependFile(asset('/bundles/pimcoreecommerceframework/vendor/bootstrap4/js/bootstrap-native-v4.min.js')) %}
+            {% do catlyn_head_link().appendStylesheet(asset('/bundles/catlynecommerce/vendor/bootstrap4/css/bootstrap.css')) %}
+            {% do catlyn_head_link().appendStylesheet('/bundles/catlynecommerce/vendor/fontawesome/css/fontawesome-all.min.css') %}
+            {% do catlyn_head_link().appendStylesheet(asset('/bundles/catlynecommerce/css/back-office.css')) %}
+            {% do catlyn_head_script().prependFile(asset('/bundles/catlynecommerce/vendor/bootstrap4/js/bootstrap-native-v4.min.js')) %}
         {% endapply %}
 
         {% block head_stylesheets %}
-            {{ pimcore_head_link() }}
+            {{ catlyn_head_link() }}
         {% endblock %}
 
         {% block head_ie_stylesheets %}
@@ -36,7 +36,7 @@
             <![endif]-->
         {% endblock %}
 
-        <link rel="icon" type="image/png" href="/bundles/pimcoreadmin/img/favicon/favicon-32x32.png"/>
+        <link rel="icon" type="image/png" href="/bundles/catlynadmin/img/favicon/favicon-32x32.png"/>
     </head>
     <body>
     {% block body %}
@@ -46,7 +46,7 @@
 
                 <div class="collapse navbar-collapse">
                     <ul class="navbar-nav ms-auto">
-                        {% set user = pimcoreUser %}
+                        {% set user = catlynUser %}
                         {% set currentRouteName = app.request.get('_route') %}
                         {% set arrActions = [] %}
 
@@ -55,7 +55,7 @@
                         {% endif %}
                         {% for controller,actions in arrActions %}
                             {% for action in actions %}
-                                {% set route = "pimcore_ecommerce_backend_admin-" ~ controller ~ "_" ~ action %}
+                                {% set route = "catlyn_ecommerce_backend_admin-" ~ controller ~ "_" ~ action %}
                                 <li class="nav-item {{ (currentRouteName == route ? 'active' : '') }}">
                                     <a class="nav-link" href="{{ path(route) }}">{{ ('bundle_ecommerce.back-office.' ~ controller ~ '-' ~ action)|trans([],'admin') }}</a>
                                 </li>
@@ -80,11 +80,11 @@
 
     {# output scripts added before #}
     {% block scripts %}
-        {{ pimcore_head_script() }}
+        {{ catlyn_head_script() }}
     {% endblock %}
 
-    <script {{ pimcore_csp.getNonceHtmlAttribute()|raw }}>
-        const pimcore = parent.pimcore;
+    <script {{ catlyn_csp.getNonceHtmlAttribute()|raw }}>
+        const catlyn = parent.catlyn;
         const popups = document.getElementsByClassName('popup-modal');
         for (let i = 0; i < popups.length; i++) {
             const element = popups[i];
@@ -112,7 +112,7 @@
             };
 
         }
-        L.Icon.Default.imagePath = '/bundles/pimcoreecommerceframework/build/ecommerceFramework/images/';
+        L.Icon.Default.imagePath = '/bundles/catlynecommerce/build/ecommerceFramework/images/';
     </script>
 
     </body>

@@ -14,15 +14,15 @@ declare(strict_types=1);
  *  @license    http://www.pimcore.org/license     GPLv3 and PCL
  */
 
-namespace Pimcore\Bundle\EcommerceFrameworkBundle\Model;
+namespace Catlyn\EcommerceBundle\Model;
 
 use Carbon\Carbon;
-use Pimcore\Model\DataObject\Concrete;
-use Pimcore\Model\DataObject\Fieldcollection;
-use Pimcore\Model\Element\AbstractElement;
+use Catlyn\Model\DataObject\Concrete;
+use Catlyn\Model\DataObject\Fieldcollection;
+use Catlyn\Model\Element\AbstractElement;
 
 /**
- * Abstract base class for order pimcore objects
+ * Abstract base class for order catlyn objects
  */
 abstract class AbstractOrder extends Concrete
 {
@@ -146,9 +146,9 @@ abstract class AbstractOrder extends Concrete
     /**
      * @return $this
      */
-    abstract public function setPaymentInfo(?\Pimcore\Model\DataObject\Fieldcollection $paymentInfo): static;
+    abstract public function setPaymentInfo(?\Catlyn\Model\DataObject\Fieldcollection $paymentInfo): static;
 
-    abstract public function getPaymentProvider(): ?\Pimcore\Model\DataObject\Objectbrick;
+    abstract public function getPaymentProvider(): ?\Catlyn\Model\DataObject\Objectbrick;
 
     /**
      * returns latest payment info entry
@@ -301,14 +301,14 @@ abstract class AbstractOrder extends Concrete
     /**
      * Get voucherTokens - Voucher Tokens
      *
-     * @return \Pimcore\Model\DataObject\OnlineShopVoucherToken[]
+     * @return \Catlyn\Model\DataObject\OnlineShopVoucherToken[]
      */
     abstract public function getVoucherTokens(): array;
 
     /**
      * Set voucherTokens - Voucher Tokens
      *
-     * @param \Pimcore\Model\DataObject\OnlineShopVoucherToken[]|null $voucherTokens
+     * @param \Catlyn\Model\DataObject\OnlineShopVoucherToken[]|null $voucherTokens
      *
      * @return $this
      */
@@ -335,5 +335,5 @@ abstract class AbstractOrder extends Concrete
      *
      * @return $this
      */
-    abstract public function setSuccessorOrder(?\Pimcore\Model\Element\AbstractElement $successorOrder): static;
+    abstract public function setSuccessorOrder(?\Catlyn\Model\Element\AbstractElement $successorOrder): static;
 }

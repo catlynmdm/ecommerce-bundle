@@ -14,15 +14,15 @@ declare(strict_types=1);
  *  @license    http://www.pimcore.org/license     GPLv3 and PCL
  */
 
-namespace Pimcore\Bundle\EcommerceFrameworkBundle\Controller;
+namespace Catlyn\EcommerceBundle\Controller;
 
 use Exception;
 
-use Pimcore\Bundle\EcommerceFrameworkBundle\Factory;
-use Pimcore\Bundle\EcommerceFrameworkBundle\PricingManager\Rule;
-use Pimcore\Controller\KernelControllerEventInterface;
-use Pimcore\Controller\Traits\JsonHelperTrait;
-use Pimcore\Controller\UserAwareController;
+use Catlyn\EcommerceBundle\Factory;
+use Catlyn\EcommerceBundle\PricingManager\Rule;
+use Catlyn\Controller\KernelControllerEventInterface;
+use Catlyn\Controller\Traits\JsonHelperTrait;
+use Catlyn\Controller\UserAwareController;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpKernel\Event\ControllerEvent;
@@ -47,7 +47,7 @@ class PricingController extends UserAwareController implements KernelControllerE
     }
 
     /**
-     * @Route("/list", name="pimcore_ecommerceframework_pricing_list", methods={"GET"})
+     * @Route("/list", name="catlyn_ecommerceframework_pricing_list", methods={"GET"})
      */
     public function listAction(): JsonResponse
     {
@@ -83,7 +83,7 @@ class PricingController extends UserAwareController implements KernelControllerE
     /**
      * get priceing rule details as json
      *
-     * @Route("/get", name="pimcore_ecommerceframework_pricing_get", methods={"GET"})
+     * @Route("/get", name="catlyn_ecommerceframework_pricing_get", methods={"GET"})
      *
      * @throws NotFoundHttpException
      */
@@ -96,7 +96,7 @@ class PricingController extends UserAwareController implements KernelControllerE
             $localizedLabel = [];
             $localizedDescription = [];
 
-            foreach (\Pimcore\Tool::getValidLanguages() as $lang) {
+            foreach (\Catlyn\Tool::getValidLanguages() as $lang) {
                 $localizedLabel[$lang] = $rule->getLabel($lang);
                 $localizedDescription[$lang] = $rule->getDescription($lang);
             }
@@ -126,7 +126,7 @@ class PricingController extends UserAwareController implements KernelControllerE
     /**
      * add new rule
      *
-     * @Route("/add", name="pimcore_ecommerceframework_pricing_add", methods={"POST"})
+     * @Route("/add", name="catlyn_ecommerceframework_pricing_add", methods={"POST"})
      *
      *
      */
@@ -157,7 +157,7 @@ class PricingController extends UserAwareController implements KernelControllerE
     /**
      * delete exiting rule
      *
-     * @Route("/delete", name="pimcore_ecommerceframework_pricing_delete", methods={"DELETE"})
+     * @Route("/delete", name="catlyn_ecommerceframework_pricing_delete", methods={"DELETE"})
      *
      *
      */
@@ -183,7 +183,7 @@ class PricingController extends UserAwareController implements KernelControllerE
     }
 
     /**
-     * @Route("/copy", name="pimcore_ecommerceframework_pricing_copy", methods={"POST"})
+     * @Route("/copy", name="catlyn_ecommerceframework_pricing_copy", methods={"POST"})
      *
      * @return JsonResponse
      * copy existing rule
@@ -234,7 +234,7 @@ class PricingController extends UserAwareController implements KernelControllerE
     }
 
     /**
-     * @Route("/rename", name="pimcore_ecommerceframework_pricing_rename", methods={"PUT"})
+     * @Route("/rename", name="catlyn_ecommerceframework_pricing_rename", methods={"PUT"})
      *
      * @return JsonResponse
      * rename exiting rule
@@ -281,7 +281,7 @@ class PricingController extends UserAwareController implements KernelControllerE
     /**
      * save rule config
      *
-     * @Route("/save", name="pimcore_ecommerceframework_pricing_save", methods={"PUT"})
+     * @Route("/save", name="catlyn_ecommerceframework_pricing_save", methods={"PUT"})
      *
      *
      */
@@ -303,7 +303,7 @@ class PricingController extends UserAwareController implements KernelControllerE
                 ->setActive((bool)$data->settings->active);
 
             // apply lang fields
-            foreach (\Pimcore\Tool::getValidLanguages() as $lang) {
+            foreach (\Catlyn\Tool::getValidLanguages() as $lang) {
                 $rule->setLabel($data->settings->{'label.' . $lang}, $lang);
                 $rule->setDescription($data->settings->{'description.' . $lang}, $lang);
             }
@@ -371,7 +371,7 @@ class PricingController extends UserAwareController implements KernelControllerE
     }
 
     /**
-     * @Route("/save-order", name="pimcore_ecommerceframework_pricing_save-order", methods={"PUT"})
+     * @Route("/save-order", name="catlyn_ecommerceframework_pricing_save-order", methods={"PUT"})
      *
      *
      */
@@ -398,7 +398,7 @@ class PricingController extends UserAwareController implements KernelControllerE
     }
 
     /**
-     * @Route("/get-config", name="pimcore_ecommerceframework_pricing_get-config", methods={"GET"})
+     * @Route("/get-config", name="catlyn_ecommerceframework_pricing_get-config", methods={"GET"})
      *
      */
     public function getConfigAction(): JsonResponse

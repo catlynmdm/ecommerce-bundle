@@ -14,17 +14,17 @@ declare(strict_types=1);
  *  @license    http://www.pimcore.org/license     GPLv3 and PCL
  */
 
-namespace Pimcore\Bundle\EcommerceFrameworkBundle\PricingManager\Rule;
+namespace Catlyn\EcommerceBundle\PricingManager\Rule;
 
-use Pimcore\Bundle\EcommerceFrameworkBundle\PricingManager\Rule;
-use Pimcore\Bundle\EcommerceFrameworkBundle\PricingManager\RuleInterface;
+use Catlyn\EcommerceBundle\PricingManager\Rule;
+use Catlyn\EcommerceBundle\PricingManager\RuleInterface;
 
 /**
  * @method Rule[] load()
  * @method Rule|false current()
- * @method \Pimcore\Bundle\EcommerceFrameworkBundle\PricingManager\Rule\Listing\Dao getDao()
+ * @method \Catlyn\EcommerceBundle\PricingManager\Rule\Listing\Dao getDao()
  */
-class Listing extends \Pimcore\Model\Listing\AbstractListing
+class Listing extends \Catlyn\Model\Listing\AbstractListing
 {
     protected bool $validate = false;
 

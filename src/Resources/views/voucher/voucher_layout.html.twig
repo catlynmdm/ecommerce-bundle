@@ -1,32 +1,32 @@
 <head>
-    {{ encore_entry_script_tags('bootstrap', null, 'pimcoreEcommerceFramework') }}
-    {{ encore_entry_link_tags('bootstrap', null, 'pimcoreEcommerceFramework') }}
+    {{ encore_entry_script_tags('bootstrap', null, 'catlynEcommerceFramework') }}
+    {{ encore_entry_link_tags('bootstrap', null, 'catlynEcommerceFramework') }}
 
-    {{ encore_entry_script_tags('flatpickr', null, 'pimcoreEcommerceFramework') }}
-    {{ encore_entry_link_tags('flatpickr', null, 'pimcoreEcommerceFramework') }}
+    {{ encore_entry_script_tags('flatpickr', null, 'catlynEcommerceFramework') }}
+    {{ encore_entry_link_tags('flatpickr', null, 'catlynEcommerceFramework') }}
 
-    {{ encore_entry_script_tags('voucher', null, 'pimcoreEcommerceFramework') }}
-    {{ encore_entry_link_tags('voucher', null, 'pimcoreEcommerceFramework') }}
+    {{ encore_entry_script_tags('voucher', null, 'catlynEcommerceFramework') }}
+    {{ encore_entry_link_tags('voucher', null, 'catlynEcommerceFramework') }}
 
     {% apply spaceless %}
-        {% do pimcore_head_link().appendStylesheet(asset('/bundles/pimcoreecommerceframework/vendor/bootstrap4/css/bootstrap.css')) %}
-        {% do pimcore_head_link().appendStylesheet(asset('/bundles/pimcoreecommerceframework/vendor/flatpickr.min.css')) %}
-        {% do pimcore_head_link().appendStylesheet('/bundles/pimcoreecommerceframework/vendor/fontawesome/css/fontawesome-all.min.css') %}
-        {% do pimcore_head_link().appendStylesheet(asset('/bundles/pimcoreecommerceframework/css/voucherservice/style.css')) %}
-        {% do pimcore_head_script().prependFile(asset('/bundles/pimcoreecommerceframework/vendor/bootstrap4/js/bootstrap-native-v4.min.js')) %}
-        {% do pimcore_head_script().appendFile(asset('/bundles/pimcoreecommerceframework/vendor/chart.min.js')) %}
-        {% do pimcore_head_script().appendFile(asset('/bundles/pimcoreecommerceframework/vendor/flatpickr.min.js')) %}
-        {% do pimcore_head_script().appendFile(asset('/bundles/pimcoreecommerceframework/js/voucherservice/voucherSeriesTabScript.js')) %}
+        {% do catlyn_head_link().appendStylesheet(asset('/bundles/catlynecommerce/vendor/bootstrap4/css/bootstrap.css')) %}
+        {% do catlyn_head_link().appendStylesheet(asset('/bundles/catlynecommerce/vendor/flatpickr.min.css')) %}
+        {% do catlyn_head_link().appendStylesheet('/bundles/catlynecommerce/vendor/fontawesome/css/fontawesome-all.min.css') %}
+        {% do catlyn_head_link().appendStylesheet(asset('/bundles/catlynecommerce/css/voucherservice/style.css')) %}
+        {% do catlyn_head_script().prependFile(asset('/bundles/catlynecommerce/vendor/bootstrap4/js/bootstrap-native-v4.min.js')) %}
+        {% do catlyn_head_script().appendFile(asset('/bundles/catlynecommerce/vendor/chart.min.js')) %}
+        {% do catlyn_head_script().appendFile(asset('/bundles/catlynecommerce/vendor/flatpickr.min.js')) %}
+        {% do catlyn_head_script().appendFile(asset('/bundles/catlynecommerce/js/voucherservice/voucherSeriesTabScript.js')) %}
     {% endapply %}
 
     {% block head_stylesheets %}
-        {{ pimcore_head_link() }}
+        {{ catlyn_head_link() }}
     {% endblock %}
 </head>
 <body>
     {# output scripts added before #}
     {% block scripts %}
-        {{ pimcore_head_script() }}
+        {{ catlyn_head_script() }}
     {% endblock %}
     {% set colors = {
         'used': "#F7355B",

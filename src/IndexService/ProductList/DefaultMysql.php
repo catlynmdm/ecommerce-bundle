@@ -14,13 +14,13 @@ declare(strict_types=1);
  *  @license    http://www.pimcore.org/license     GPLv3 and PCL
  */
 
-namespace Pimcore\Bundle\EcommerceFrameworkBundle\IndexService\ProductList;
+namespace Catlyn\EcommerceBundle\IndexService\ProductList;
 
-use Pimcore\Bundle\EcommerceFrameworkBundle\CoreExtensions\ObjectData\IndexFieldSelection;
-use Pimcore\Bundle\EcommerceFrameworkBundle\Factory;
-use Pimcore\Bundle\EcommerceFrameworkBundle\IndexService\Config\MysqlConfigInterface;
-use Pimcore\Bundle\EcommerceFrameworkBundle\Model\AbstractCategory;
-use Pimcore\Bundle\EcommerceFrameworkBundle\Model\IndexableInterface;
+use Catlyn\EcommerceBundle\CoreExtensions\ObjectData\IndexFieldSelection;
+use Catlyn\EcommerceBundle\Factory;
+use Catlyn\EcommerceBundle\IndexService\Config\MysqlConfigInterface;
+use Catlyn\EcommerceBundle\Model\AbstractCategory;
+use Catlyn\EcommerceBundle\Model\IndexableInterface;
 use Psr\Log\LoggerInterface;
 
 /**
@@ -53,12 +53,12 @@ class DefaultMysql implements ProductListInterface
 
     protected LoggerInterface $logger;
 
-    public function __construct(MysqlConfigInterface $tenantConfig, LoggerInterface $pimcoreEcommerceSqlLogger)
+    public function __construct(MysqlConfigInterface $tenantConfig, LoggerInterface $catlynEcommerceSqlLogger)
     {
         $this->tenantName = $tenantConfig->getTenantName();
         $this->tenantConfig = $tenantConfig;
 
-        $this->logger = $pimcoreEcommerceSqlLogger;
+        $this->logger = $catlynEcommerceSqlLogger;
         $this->resource = new DefaultMysql\Dao($this, $this->logger);
     }
 

@@ -14,11 +14,11 @@ declare(strict_types=1);
  *  @license    http://www.pimcore.org/license     GPLv3 and PCL
  */
 
-namespace Pimcore\Bundle\EcommerceFrameworkBundle\PriceSystem\TaxManagement;
+namespace Catlyn\EcommerceBundle\PriceSystem\TaxManagement;
 
-use Pimcore\Bundle\EcommerceFrameworkBundle\Type\Decimal;
-use Pimcore\Model\DataObject\Fieldcollection\Data\TaxEntry as TaxEntryFieldcollection;
-use Pimcore\Model\DataObject\OnlineShopTaxClass;
+use Catlyn\EcommerceBundle\Type\Decimal;
+use Catlyn\Model\DataObject\Fieldcollection\Data\TaxEntry as TaxEntryFieldcollection;
+use Catlyn\Model\DataObject\OnlineShopTaxClass;
 
 class TaxEntry
 {

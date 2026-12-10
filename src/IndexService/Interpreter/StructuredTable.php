@@ -14,9 +14,9 @@ declare(strict_types=1);
  *  @license    http://www.pimcore.org/license     GPLv3 and PCL
  */
 
-namespace Pimcore\Bundle\EcommerceFrameworkBundle\IndexService\Interpreter;
+namespace Catlyn\EcommerceBundle\IndexService\Interpreter;
 
-use Pimcore\Bundle\EcommerceFrameworkBundle\Traits\OptionsResolverTrait;
+use Catlyn\EcommerceBundle\Traits\OptionsResolverTrait;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 
 class StructuredTable implements InterpreterInterface
@@ -29,7 +29,7 @@ class StructuredTable implements InterpreterInterface
 
         $getter = 'get' . ucfirst($config['tablerow']) . '__' . ucfirst($config['tablecolumn']);
 
-        if ($value && $value instanceof \Pimcore\Model\DataObject\Data\StructuredTable) {
+        if ($value && $value instanceof \Catlyn\Model\DataObject\Data\StructuredTable) {
             if (isset($config['defaultUnit'])) {
                 return $value->$getter() . ' ' . $config['defaultUnit'];
             } else {

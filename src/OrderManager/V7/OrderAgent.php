@@ -14,33 +14,33 @@ declare(strict_types=1);
  *  @license    http://www.pimcore.org/license     GPLv3 and PCL
  */
 
-namespace Pimcore\Bundle\EcommerceFrameworkBundle\OrderManager\V7;
+namespace Catlyn\EcommerceBundle\OrderManager\V7;
 
 use Carbon\Carbon;
 use Exception;
-use Pimcore\Bundle\EcommerceFrameworkBundle\EnvironmentInterface;
-use Pimcore\Bundle\EcommerceFrameworkBundle\Event\Model\OrderAgentEvent;
-use Pimcore\Bundle\EcommerceFrameworkBundle\Event\OrderAgentEvents;
-use Pimcore\Bundle\EcommerceFrameworkBundle\Exception\PaymentNotAllowedException;
-use Pimcore\Bundle\EcommerceFrameworkBundle\Exception\ResponseWithAbortedPaymentStateException;
-use Pimcore\Bundle\EcommerceFrameworkBundle\Exception\UnsupportedException;
-use Pimcore\Bundle\EcommerceFrameworkBundle\Model\AbstractOrder;
-use Pimcore\Bundle\EcommerceFrameworkBundle\Model\AbstractOrderItem;
-use Pimcore\Bundle\EcommerceFrameworkBundle\Model\AbstractPaymentInformation;
-use Pimcore\Bundle\EcommerceFrameworkBundle\Model\Currency;
-use Pimcore\Bundle\EcommerceFrameworkBundle\OrderManager\OrderAgentInterface;
-use Pimcore\Bundle\EcommerceFrameworkBundle\PaymentManager\PaymentManagerInterface;
-use Pimcore\Bundle\EcommerceFrameworkBundle\PaymentManager\StatusInterface;
-use Pimcore\Bundle\EcommerceFrameworkBundle\PaymentManager\V7\Payment\PaymentInterface;
-use Pimcore\Bundle\EcommerceFrameworkBundle\PaymentManager\V7\Payment\RecurringPaymentInterface;
-use Pimcore\Bundle\EcommerceFrameworkBundle\Type\Decimal;
-use Pimcore\Logger;
-use Pimcore\Model\DataObject\Concrete;
-use Pimcore\Model\DataObject\Fieldcollection;
-use Pimcore\Model\DataObject\Fieldcollection\Data\PaymentInfo;
-use Pimcore\Model\DataObject\Objectbrick\Data\AbstractData;
-use Pimcore\Model\Element\Note;
-use Pimcore\Model\Element\Note\Listing as NoteListing;
+use Catlyn\EcommerceBundle\EnvironmentInterface;
+use Catlyn\EcommerceBundle\Event\Model\OrderAgentEvent;
+use Catlyn\EcommerceBundle\Event\OrderAgentEvents;
+use Catlyn\EcommerceBundle\Exception\PaymentNotAllowedException;
+use Catlyn\EcommerceBundle\Exception\ResponseWithAbortedPaymentStateException;
+use Catlyn\EcommerceBundle\Exception\UnsupportedException;
+use Catlyn\EcommerceBundle\Model\AbstractOrder;
+use Catlyn\EcommerceBundle\Model\AbstractOrderItem;
+use Catlyn\EcommerceBundle\Model\AbstractPaymentInformation;
+use Catlyn\EcommerceBundle\Model\Currency;
+use Catlyn\EcommerceBundle\OrderManager\OrderAgentInterface;
+use Catlyn\EcommerceBundle\PaymentManager\PaymentManagerInterface;
+use Catlyn\EcommerceBundle\PaymentManager\StatusInterface;
+use Catlyn\EcommerceBundle\PaymentManager\V7\Payment\PaymentInterface;
+use Catlyn\EcommerceBundle\PaymentManager\V7\Payment\RecurringPaymentInterface;
+use Catlyn\EcommerceBundle\Type\Decimal;
+use Catlyn\Logger;
+use Catlyn\Model\DataObject\Concrete;
+use Catlyn\Model\DataObject\Fieldcollection;
+use Catlyn\Model\DataObject\Fieldcollection\Data\PaymentInfo;
+use Catlyn\Model\DataObject\Objectbrick\Data\AbstractData;
+use Catlyn\Model\Element\Note;
+use Catlyn\Model\Element\Note\Listing as NoteListing;
 use Psr\Log\LoggerAwareTrait;
 use Symfony\Contracts\EventDispatcher\EventDispatcherInterface;
 
@@ -290,7 +290,7 @@ class OrderAgent implements OrderAgentInterface
 
         if (!$providerData) {
             // create new
-            $class = '\Pimcore\Model\DataObject\Objectbrick\Data\PaymentProvider' . $paymentProvider->getName();
+            $class = '\Catlyn\Model\DataObject\Objectbrick\Data\PaymentProvider' . $paymentProvider->getName();
             $providerData = new $class($order);
             $provider->{'setPaymentProvider' . $paymentProvider->getName()}($providerData);
         }

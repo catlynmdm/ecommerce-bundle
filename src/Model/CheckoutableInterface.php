@@ -14,13 +14,13 @@ declare(strict_types=1);
  *  @license    http://www.pimcore.org/license     GPLv3 and PCL
  */
 
-namespace Pimcore\Bundle\EcommerceFrameworkBundle\Model;
+namespace Catlyn\EcommerceBundle\Model;
 
-use Pimcore\Bundle\EcommerceFrameworkBundle\AvailabilitySystem\AvailabilityInterface;
-use Pimcore\Bundle\EcommerceFrameworkBundle\AvailabilitySystem\AvailabilitySystemInterface;
-use Pimcore\Bundle\EcommerceFrameworkBundle\PriceSystem\PriceInfoInterface;
-use Pimcore\Bundle\EcommerceFrameworkBundle\PriceSystem\PriceInterface;
-use Pimcore\Bundle\EcommerceFrameworkBundle\PriceSystem\PriceSystemInterface;
+use Catlyn\EcommerceBundle\AvailabilitySystem\AvailabilityInterface;
+use Catlyn\EcommerceBundle\AvailabilitySystem\AvailabilitySystemInterface;
+use Catlyn\EcommerceBundle\PriceSystem\PriceInfoInterface;
+use Catlyn\EcommerceBundle\PriceSystem\PriceInterface;
+use Catlyn\EcommerceBundle\PriceSystem\PriceSystemInterface;
 
 /**
  * Interface CheckoutableInterface

@@ -14,14 +14,14 @@ declare(strict_types=1);
  *  @license    http://www.pimcore.org/license     GPLv3 and PCL
  */
 
-namespace Pimcore\Bundle\EcommerceFrameworkBundle\Model;
+namespace Catlyn\EcommerceBundle\Model;
 
-use Pimcore\Model\DataObject;
-use Pimcore\Model\DataObject\Exception\InheritanceParentNotFoundException;
-use Pimcore\Model\DataObject\Fieldcollection;
+use Catlyn\Model\DataObject;
+use Catlyn\Model\DataObject\Exception\InheritanceParentNotFoundException;
+use Catlyn\Model\DataObject\Fieldcollection;
 
 /**
- * Abstract base class for filter definition pimcore objects
+ * Abstract base class for filter definition catlyn objects
  */
 abstract class AbstractFilterDefinition extends DataObject\Concrete implements DataObject\PreGetValueHookInterface
 {

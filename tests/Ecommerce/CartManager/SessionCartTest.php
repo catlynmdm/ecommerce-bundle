@@ -14,15 +14,15 @@ declare(strict_types=1);
  *  @license    http://www.pimcore.org/license     GPLv3 and PCL
  */
 
-namespace Pimcore\Bundle\EcommerceFrameworkBundle\Tests\Ecommerce\CartManager;
+namespace Catlyn\EcommerceBundle\Tests\Ecommerce\CartManager;
 
 use Codeception\Stub;
-use Pimcore\Bundle\EcommerceFrameworkBundle\CartManager\CartInterface;
-use Pimcore\Bundle\EcommerceFrameworkBundle\CartManager\SessionCart;
-use Pimcore\Bundle\EcommerceFrameworkBundle\Model\AbstractProduct;
-use Pimcore\Bundle\EcommerceFrameworkBundle\Model\AbstractSetProductEntry;
-use Pimcore\Bundle\EcommerceFrameworkBundle\Tests\Support\EcommerceTester;
-use Pimcore\Tests\Support\Test\TestCase;
+use Catlyn\EcommerceBundle\CartManager\CartInterface;
+use Catlyn\EcommerceBundle\CartManager\SessionCart;
+use Catlyn\EcommerceBundle\Model\AbstractProduct;
+use Catlyn\EcommerceBundle\Model\AbstractSetProductEntry;
+use Catlyn\EcommerceBundle\Tests\Support\EcommerceTester;
+use Catlyn\Tests\Support\Test\TestCase;
 
 class SessionCartTest extends TestCase
 {
@@ -32,7 +32,7 @@ class SessionCartTest extends TestCase
 
     protected function buildCart(): SessionCart
     {
-        $cart = Stub::construct('\\Pimcore\\Bundle\\EcommerceFrameworkBundle\\CartManager\\SessionCart', [], [
+        $cart = Stub::construct('\\Catlyn\\EcommerceBundle\\CartManager\\SessionCart', [], [
             'getSession' => function () {
                 return [];
             },

@@ -14,17 +14,17 @@ declare(strict_types=1);
  *  @license    http://www.pimcore.org/license     GPLv3 and PCL
  */
 
-namespace Pimcore\Bundle\EcommerceFrameworkBundle\IndexService\ProductList\OpenSearch;
+namespace Catlyn\EcommerceBundle\IndexService\ProductList\OpenSearch;
 
 use OpenSearch\Client;
-use Pimcore\Bundle\EcommerceFrameworkBundle\Exception\InvalidConfigException;
-use Pimcore\Bundle\EcommerceFrameworkBundle\Factory;
-use Pimcore\Bundle\EcommerceFrameworkBundle\IndexService\Config\OpenSearch;
-use Pimcore\Bundle\EcommerceFrameworkBundle\IndexService\Config\SearchConfigInterface;
-use Pimcore\Bundle\EcommerceFrameworkBundle\IndexService\ProductList\ProductListInterface;
-use Pimcore\Bundle\EcommerceFrameworkBundle\IndexService\Worker\OpenSearch\AbstractOpenSearch as Worker;
-use Pimcore\Bundle\EcommerceFrameworkBundle\Model\AbstractCategory;
-use Pimcore\Bundle\EcommerceFrameworkBundle\Model\IndexableInterface;
+use Catlyn\EcommerceBundle\Exception\InvalidConfigException;
+use Catlyn\EcommerceBundle\Factory;
+use Catlyn\EcommerceBundle\IndexService\Config\OpenSearch;
+use Catlyn\EcommerceBundle\IndexService\Config\SearchConfigInterface;
+use Catlyn\EcommerceBundle\IndexService\ProductList\ProductListInterface;
+use Catlyn\EcommerceBundle\IndexService\Worker\OpenSearch\AbstractOpenSearch as Worker;
+use Catlyn\EcommerceBundle\Model\AbstractCategory;
+use Catlyn\EcommerceBundle\Model\IndexableInterface;
 
 abstract class AbstractOpenSearch implements ProductListInterface
 {
@@ -713,7 +713,7 @@ abstract class AbstractOpenSearch implements ProductListInterface
      *
      *
      */
-    protected function loadElementById(int $elementId): ?\Pimcore\Bundle\EcommerceFrameworkBundle\Model\DefaultMockup
+    protected function loadElementById(int $elementId): ?\Catlyn\EcommerceBundle\Model\DefaultMockup
     {
         /** @var OpenSearch $tenantConfig */
         $tenantConfig = $this->getTenantConfig();
@@ -723,12 +723,12 @@ abstract class AbstractOpenSearch implements ProductListInterface
             $sourceData = $hitData['_source'];
 
             //mapping of relations
-            $relationFormatPimcore = [];
+            $relationFormatCatlyn = [];
             foreach ($sourceData['relations'] ?? [] as $name => $relation) {
-                $relationFormatPimcore[] = ['fieldname' => $name, 'dest' => $relation[0], 'type' => 'object'];
+                $relationFormatCatlyn[] = ['fieldname' => $name, 'dest' => $relation[0], 'type' => 'object'];
             }
             $mergedAttributes = array_merge($sourceData['system'], $sourceData['attributes']);
-            $mockup = $tenantConfig->createMockupObject($elementId, $mergedAttributes, $relationFormatPimcore);
+            $mockup = $tenantConfig->createMockupObject($elementId, $mergedAttributes, $relationFormatCatlyn);
         }
 
         return $mockup;
@@ -1208,9 +1208,9 @@ abstract class AbstractOpenSearch implements ProductListInterface
     }
 
     /**
-     * Get the score from a loaded product list based on a (Pimcore) product Id.
+     * Get the score from a loaded product list based on a (Catlyn) product Id.
      *
-     * @param int $productId the Pimcore product Id.
+     * @param int $productId the Catlyn product Id.
      *
      * @return float the score returned by OpenSearch.
      *

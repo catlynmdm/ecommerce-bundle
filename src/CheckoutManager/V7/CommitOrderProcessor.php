@@ -14,23 +14,23 @@ declare(strict_types=1);
  *  @license    http://www.pimcore.org/license     GPLv3 and PCL
  */
 
-namespace Pimcore\Bundle\EcommerceFrameworkBundle\CheckoutManager\V7;
+namespace Catlyn\EcommerceBundle\CheckoutManager\V7;
 
-use Pimcore\Bundle\ApplicationLoggerBundle\ApplicationLogger;
-use Pimcore\Bundle\ApplicationLoggerBundle\FileObject;
-use Pimcore\Bundle\EcommerceFrameworkBundle\CheckoutManager\CommitOrderProcessorInterface;
-use Pimcore\Bundle\EcommerceFrameworkBundle\Event\CommitOrderProcessorEvents;
-use Pimcore\Bundle\EcommerceFrameworkBundle\Event\Model\CommitOrderProcessorEvent;
-use Pimcore\Bundle\EcommerceFrameworkBundle\Event\Model\SendConfirmationMailEvent;
-use Pimcore\Bundle\EcommerceFrameworkBundle\Exception\PaymentNotSuccessfulException;
-use Pimcore\Bundle\EcommerceFrameworkBundle\Exception\UnsupportedException;
-use Pimcore\Bundle\EcommerceFrameworkBundle\Model\AbstractOrder;
-use Pimcore\Bundle\EcommerceFrameworkBundle\Model\AbstractPaymentInformation;
-use Pimcore\Bundle\EcommerceFrameworkBundle\OrderManager\OrderManagerLocatorInterface;
-use Pimcore\Bundle\EcommerceFrameworkBundle\PaymentManager\Status;
-use Pimcore\Bundle\EcommerceFrameworkBundle\PaymentManager\StatusInterface;
-use Pimcore\Bundle\EcommerceFrameworkBundle\PaymentManager\V7\Payment\PaymentInterface;
-use Pimcore\Logger;
+use Catlyn\Bundle\ApplicationLoggerBundle\ApplicationLogger;
+use Catlyn\Bundle\ApplicationLoggerBundle\FileObject;
+use Catlyn\EcommerceBundle\CheckoutManager\CommitOrderProcessorInterface;
+use Catlyn\EcommerceBundle\Event\CommitOrderProcessorEvents;
+use Catlyn\EcommerceBundle\Event\Model\CommitOrderProcessorEvent;
+use Catlyn\EcommerceBundle\Event\Model\SendConfirmationMailEvent;
+use Catlyn\EcommerceBundle\Exception\PaymentNotSuccessfulException;
+use Catlyn\EcommerceBundle\Exception\UnsupportedException;
+use Catlyn\EcommerceBundle\Model\AbstractOrder;
+use Catlyn\EcommerceBundle\Model\AbstractPaymentInformation;
+use Catlyn\EcommerceBundle\OrderManager\OrderManagerLocatorInterface;
+use Catlyn\EcommerceBundle\PaymentManager\Status;
+use Catlyn\EcommerceBundle\PaymentManager\StatusInterface;
+use Catlyn\EcommerceBundle\PaymentManager\V7\Payment\PaymentInterface;
+use Catlyn\Logger;
 use Psr\Log\LoggerAwareInterface;
 use Psr\Log\LoggerAwareTrait;
 use Symfony\Component\EventDispatcher\EventDispatcherInterface;
@@ -297,7 +297,7 @@ class CommitOrderProcessor implements CommitOrderProcessorInterface, LoggerAware
             $params['customer'] = $customer;
             $params['ordernumber'] = $order->getOrdernumber();
 
-            $mail = new \Pimcore\Mail(['document' => $event->getConfirmationMailConfig(), 'params' => $params]);
+            $mail = new \Catlyn\Mail(['document' => $event->getConfirmationMailConfig(), 'params' => $params]);
             if ($customer && method_exists($customer, 'getEmail')) {
                 $mail->addTo($customer->getEmail());
                 $mail->send();

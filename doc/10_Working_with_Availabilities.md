@@ -9,8 +9,8 @@ Each product can have its own Availability System.
 
 ## Configuration of Availability Systems
 
-An availability system is a class implementing `Pimcore\Bundle\EcommerceFrameworkBundle\AvailabilitySystem\AvailabilitySystemInterface` which 
-is defined as service and registered with a name in the `pimcore_ecommerce_framework.availability_systems` configuration tree. 
+An availability system is a class implementing `Catlyn\EcommerceBundle\AvailabilitySystem\AvailabilitySystemInterface` which 
+is defined as service and registered with a name in the `catlyn_ecommerce.availability_systems` configuration tree. 
 
 Currently, the framework ships only with a [sample implementation](https://github.com/pimcore/ecommerce-framework-bundle/blob/1.x/src/AvailabilitySystem/AvailabilitySystem.php#L21)
 which you can use as starting point.
@@ -28,7 +28,7 @@ The product class returns the name of an Availability System:
 ```php
 <?php
 
-class MyProduct implements \Pimcore\Bundle\EcommerceFrameworkBundle\Model\CheckoutableInterface
+class MyProduct implements \Catlyn\EcommerceBundle\Model\CheckoutableInterface
 {
     public function getAvailabilitySystemName(): string
     {
@@ -49,19 +49,19 @@ Each Availability System must be defined as service (either a service defined by
     #
     # AVAILABILITY SYSTEMS
     #
-    Pimcore\Bundle\EcommerceFrameworkBundle\AvailabilitySystem\AvailabilitySystem: ~
+    Catlyn\EcommerceBundle\AvailabilitySystem\AvailabilitySystem: ~
 ```
 
 
 The `availability_systems` configuration maps names to service IDs:
 
 ```
-pimcore_ecommerce_framework:
+catlyn_ecommerce:
     # defines 3 availability systems
     availability_systems:
         # the availability system is already defined in core availability_systems.yaml service definition
         default:
-            id: Pimcore\Bundle\EcommerceFrameworkBundle\AvailabilitySystem\AvailabilitySystem
+            id: Catlyn\EcommerceBundle\AvailabilitySystem\AvailabilitySystem
        
         foo:
             id: App\Ecommerce\AvailabilitySystem\CustomAvailabilitySystem

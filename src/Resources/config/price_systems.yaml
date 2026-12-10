@@ -8,7 +8,7 @@ services:
     # PRICE SYSTEMS
     #
 
-    Pimcore\Bundle\EcommerceFrameworkBundle\PriceSystem\AttributePriceSystem:
+    Catlyn\EcommerceBundle\PriceSystem\AttributePriceSystem:
         arguments:
-            - '@pimcore_ecommerce.locator.pricing_manager'
-            - '@pimcore_ecommerce.environment'
+            - '@catlyn_ecommerce.locator.pricing_manager'
+            - '@catlyn_ecommerce.environment'

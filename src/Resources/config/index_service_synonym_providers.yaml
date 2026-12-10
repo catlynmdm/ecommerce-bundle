@@ -4,4 +4,4 @@ services:
         autowire: true
         autoconfigure: true
 
-    Pimcore\Bundle\EcommerceFrameworkBundle\IndexService\SynonymProvider\FileSynonymProvider: ~
+    Catlyn\EcommerceBundle\IndexService\SynonymProvider\FileSynonymProvider: ~

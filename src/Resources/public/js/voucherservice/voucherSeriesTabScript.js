@@ -76,7 +76,7 @@ document.addEventListener("DOMContentLoaded", function(event) {
             newChild.setAttribute('class', 'text-left row');
             newChild.innerHTML = "<div class='text-left row'> <div class='col col-sm-12'> <span>"
                 + text +
-                "</span>&nbsp;<img class='pull-right' src='/bundles/pimcoreadmin/img/video-loading.gif' alt='loading' style='margin-right: 40px;'><div><div>";
+                "</span>&nbsp;<img class='pull-right' src='/bundles/catlynadmin/img/video-loading.gif' alt='loading' style='margin-right: 40px;'><div><div>";
             document.querySelector('.modal-footer').appendChild(newChild);
             return true;
         });

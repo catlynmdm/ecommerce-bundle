@@ -14,11 +14,11 @@ declare(strict_types=1);
  *  @license    http://www.pimcore.org/license     GPLv3 and PCL
  */
 
-namespace Pimcore\Bundle\EcommerceFrameworkBundle\OrderManager;
+namespace Catlyn\EcommerceBundle\OrderManager;
 
 use ArrayAccess;
 use Doctrine\DBAL\Query\QueryBuilder as DoctrineQueryBuilder;
-use Pimcore\Model\Paginator\PaginateListingInterface;
+use Catlyn\Model\Paginator\PaginateListingInterface;
 use SeekableIterator;
 
 /**

@@ -14,10 +14,10 @@ declare(strict_types=1);
  *  @license    http://www.pimcore.org/license     GPLv3 and PCL
  */
 
-namespace Pimcore\Bundle\EcommerceFrameworkBundle\Maintenance;
+namespace Catlyn\EcommerceBundle\Maintenance;
 
-use Pimcore\Bundle\EcommerceFrameworkBundle\Factory;
-use Pimcore\Maintenance\TaskInterface;
+use Catlyn\EcommerceBundle\Factory;
+use Catlyn\Maintenance\TaskInterface;
 
 /**
  * @internal

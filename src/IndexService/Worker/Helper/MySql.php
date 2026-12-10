@@ -14,14 +14,14 @@ declare(strict_types=1);
  *  @license    http://www.pimcore.org/license     GPLv3 and PCL
  */
 
-namespace Pimcore\Bundle\EcommerceFrameworkBundle\IndexService\Worker\Helper;
+namespace Catlyn\EcommerceBundle\IndexService\Worker\Helper;
 
 use Doctrine\DBAL\Connection;
-use Pimcore\Bundle\EcommerceFrameworkBundle\IndexService\Config\MysqlConfigInterface;
-use Pimcore\Bundle\EcommerceFrameworkBundle\IndexService\Interpreter\RelationInterpreterInterface;
-use Pimcore\Cache;
-use Pimcore\Db\Helper;
-use Pimcore\Logger;
+use Catlyn\EcommerceBundle\IndexService\Config\MysqlConfigInterface;
+use Catlyn\EcommerceBundle\IndexService\Interpreter\RelationInterpreterInterface;
+use Catlyn\Cache;
+use Catlyn\Db\Helper;
+use Catlyn\Logger;
 
 class MySql
 {
@@ -212,9 +212,9 @@ class MySql
             $log = implode("\n\n\n", $this->_sqlChangeLog);
 
             $filename = 'db-change-log_'.time().'_productindex.sql';
-            $file = PIMCORE_SYSTEM_TEMP_DIRECTORY.'/'.$filename;
-            if (defined('PIMCORE_DB_CHANGELOG_DIRECTORY')) {
-                $file = PIMCORE_DB_CHANGELOG_DIRECTORY.'/'.$filename;
+            $file = CATLYN_SYSTEM_TEMP_DIRECTORY.'/'.$filename;
+            if (defined('CATLYN_DB_CHANGELOG_DIRECTORY')) {
+                $file = CATLYN_DB_CHANGELOG_DIRECTORY.'/'.$filename;
             }
 
             file_put_contents($file, $log);

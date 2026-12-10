@@ -14,13 +14,13 @@ declare(strict_types=1);
  *  @license    http://www.pimcore.org/license     GPLv3 and PCL
  */
 
-namespace Pimcore\Bundle\EcommerceFrameworkBundle\VoucherService;
+namespace Catlyn\EcommerceBundle\VoucherService;
 
-use Pimcore\Bundle\EcommerceFrameworkBundle\CartManager\CartInterface;
-use Pimcore\Bundle\EcommerceFrameworkBundle\VoucherService\Token\Dao;
-use Pimcore\Db;
-use Pimcore\Model\AbstractModel;
-use Pimcore\Model\Exception\NotFoundException;
+use Catlyn\EcommerceBundle\CartManager\CartInterface;
+use Catlyn\EcommerceBundle\VoucherService\Token\Dao;
+use Catlyn\Db;
+use Catlyn\Model\AbstractModel;
+use Catlyn\Model\Exception\NotFoundException;
 
 /**
  * @method Dao getDao()

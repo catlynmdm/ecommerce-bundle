@@ -11,29 +11,29 @@ services:
     # options, payment manager, ...) will be set from config.
     #
 
-    Pimcore\Bundle\EcommerceFrameworkBundle\CheckoutManager\CheckoutManagerFactory:
+    Catlyn\EcommerceBundle\CheckoutManager\CheckoutManagerFactory:
         arguments:
-            - '@pimcore_ecommerce.environment'
-            - '@pimcore_ecommerce.locator.order_manager'
-            - '@pimcore_ecommerce.locator.checkout_manager.commit_order_processor'
+            - '@catlyn_ecommerce.environment'
+            - '@catlyn_ecommerce.locator.order_manager'
+            - '@catlyn_ecommerce.locator.checkout_manager.commit_order_processor'
             - [] # checkout steps
             - '@?' # payment provider
             - [] # options
             - '@?'
             - '@event_dispatcher'
 
-    Pimcore\Bundle\EcommerceFrameworkBundle\CheckoutManager\V7\CommitOrderProcessor:
+    Catlyn\EcommerceBundle\CheckoutManager\V7\CommitOrderProcessor:
         arguments:
             - '@Symfony\Component\Lock\LockFactory'
-            - '@pimcore_ecommerce.locator.order_manager'
+            - '@catlyn_ecommerce.locator.order_manager'
             - '@event_dispatcher'
-            - '@Pimcore\Log\ApplicationLogger'
+            - '@Catlyn\Log\ApplicationLogger'
             - [] # options
         calls:
             - [setLogger, ['@logger']]
         tags:
-            - { name: monolog.logger, channel: pimcore_ecommerce }
+            - { name: monolog.logger, channel: catlyn_ecommerce }
 
-    Pimcore\Bundle\EcommerceFrameworkBundle\CheckoutManager\V7\HandlePendingPayments\ThrowExceptionStrategy:
-    Pimcore\Bundle\EcommerceFrameworkBundle\CheckoutManager\V7\HandlePendingPayments\CancelPaymentOrRecreateOrderStrategy: ~
-    Pimcore\Bundle\EcommerceFrameworkBundle\CheckoutManager\V7\HandlePendingPayments\AlwaysRecreateOrderStrategy: ~
+    Catlyn\EcommerceBundle\CheckoutManager\V7\HandlePendingPayments\ThrowExceptionStrategy:
+    Catlyn\EcommerceBundle\CheckoutManager\V7\HandlePendingPayments\CancelPaymentOrRecreateOrderStrategy: ~
+    Catlyn\EcommerceBundle\CheckoutManager\V7\HandlePendingPayments\AlwaysRecreateOrderStrategy: ~

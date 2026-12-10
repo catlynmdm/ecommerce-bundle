@@ -15,15 +15,15 @@ declare(strict_types=1);
  *  @license    http://www.pimcore.org/license     GPLv3 and PCL
  */
 
-namespace Pimcore\Bundle\EcommerceFrameworkBundle\IndexService;
+namespace Catlyn\EcommerceBundle\IndexService;
 
-use Pimcore\Bundle\EcommerceFrameworkBundle\EnvironmentInterface;
-use Pimcore\Bundle\EcommerceFrameworkBundle\IndexService\Config\ConfigInterface;
-use Pimcore\Bundle\EcommerceFrameworkBundle\IndexService\Exception\DefaultWorkerNotFoundException;
-use Pimcore\Bundle\EcommerceFrameworkBundle\IndexService\Exception\WorkerNotFoundException;
-use Pimcore\Bundle\EcommerceFrameworkBundle\IndexService\ProductList\ProductListInterface;
-use Pimcore\Bundle\EcommerceFrameworkBundle\IndexService\Worker\WorkerInterface;
-use Pimcore\Bundle\EcommerceFrameworkBundle\Model\IndexableInterface;
+use Catlyn\EcommerceBundle\EnvironmentInterface;
+use Catlyn\EcommerceBundle\IndexService\Config\ConfigInterface;
+use Catlyn\EcommerceBundle\IndexService\Exception\DefaultWorkerNotFoundException;
+use Catlyn\EcommerceBundle\IndexService\Exception\WorkerNotFoundException;
+use Catlyn\EcommerceBundle\IndexService\ProductList\ProductListInterface;
+use Catlyn\EcommerceBundle\IndexService\Worker\WorkerInterface;
+use Catlyn\EcommerceBundle\Model\IndexableInterface;
 
 class IndexService
 {

@@ -14,15 +14,15 @@ declare(strict_types=1);
  *  @license    http://www.pimcore.org/license     GPLv3 and PCL
  */
 
-namespace Pimcore\Bundle\EcommerceFrameworkBundle\VoucherService\TokenManager;
+namespace Catlyn\EcommerceBundle\VoucherService\TokenManager;
 
-use Pimcore\Bundle\EcommerceFrameworkBundle\CartManager\CartInterface;
-use Pimcore\Bundle\EcommerceFrameworkBundle\Exception\VoucherServiceException;
-use Pimcore\Bundle\EcommerceFrameworkBundle\Model\AbstractVoucherSeries;
-use Pimcore\Bundle\EcommerceFrameworkBundle\Model\AbstractVoucherTokenType;
-use Pimcore\Bundle\EcommerceFrameworkBundle\VoucherService\Token;
-use Pimcore\Model\DataObject\OnlineShopVoucherSeries;
-use Pimcore\Model\DataObject\OnlineShopVoucherToken;
+use Catlyn\EcommerceBundle\CartManager\CartInterface;
+use Catlyn\EcommerceBundle\Exception\VoucherServiceException;
+use Catlyn\EcommerceBundle\Model\AbstractVoucherSeries;
+use Catlyn\EcommerceBundle\Model\AbstractVoucherTokenType;
+use Catlyn\EcommerceBundle\VoucherService\Token;
+use Catlyn\Model\DataObject\OnlineShopVoucherSeries;
+use Catlyn\Model\DataObject\OnlineShopVoucherToken;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
 abstract class AbstractTokenManager implements TokenManagerInterface, ExportableTokenManagerInterface
@@ -135,7 +135,7 @@ abstract class AbstractTokenManager implements TokenManagerInterface, Exportable
      */
     public function exportCsv(array $params): string
     {
-        $translator = \Pimcore::getContainer()->get(TranslatorInterface::class);
+        $translator = \Catlyn::getContainer()->get(TranslatorInterface::class);
 
         $stream = fopen('php://temp', 'w+');
         fputcsv($stream, [
@@ -215,7 +215,7 @@ abstract class AbstractTokenManager implements TokenManagerInterface, Exportable
 
     abstract public function reserveToken(string $code, CartInterface $cart): bool;
 
-    abstract public function applyToken(string $code, CartInterface $cart, \Pimcore\Bundle\EcommerceFrameworkBundle\Model\AbstractOrder $order): OnlineShopVoucherToken|bool;
+    abstract public function applyToken(string $code, CartInterface $cart, \Catlyn\EcommerceBundle\Model\AbstractOrder $order): OnlineShopVoucherToken|bool;
 
     abstract public function releaseToken(string $code, CartInterface $cart): bool;
 

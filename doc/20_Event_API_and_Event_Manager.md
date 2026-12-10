@@ -4,7 +4,7 @@
 
 This bundle provides additional Events.
 
-It's recommended to have a look into the Pimcore [Events and Event Listeners documentation](https://pimcore.com/docs/pimcore/current/Development_Documentation/Extending_Pimcore/Event_API_and_Event_Manager.html)
+It's recommended to have a look into the Catlyn [Events and Event Listeners documentation](https://pimcore.com/docs/pimcore/current/Development_Documentation/Extending_Pimcore/Event_API_and_Event_Manager.html)
 
 ## Available Events
 

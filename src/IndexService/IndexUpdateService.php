@@ -15,12 +15,12 @@ declare(strict_types=1);
  *  @license    http://www.pimcore.org/license     GPLv3 and PCL
  */
 
-namespace Pimcore\Bundle\EcommerceFrameworkBundle\IndexService;
+namespace Catlyn\EcommerceBundle\IndexService;
 
 use Doctrine\DBAL\Query\QueryBuilder;
-use Pimcore\Bundle\EcommerceFrameworkBundle\IndexService\Worker\ProductCentricBatchProcessingWorker;
-use Pimcore\Db;
-use Pimcore\Logger;
+use Catlyn\EcommerceBundle\IndexService\Worker\ProductCentricBatchProcessingWorker;
+use Catlyn\Db;
+use Catlyn\Logger;
 
 class IndexUpdateService
 {

@@ -15,14 +15,14 @@ declare(strict_types=1);
  *  @license    http://www.pimcore.org/license     GPLv3 and PCL
  */
 
-namespace Pimcore\Bundle\EcommerceFrameworkBundle\CartManager;
+namespace Catlyn\EcommerceBundle\CartManager;
 
-use Pimcore\Bundle\EcommerceFrameworkBundle\CartManager\CartPriceModificator\CartPriceModificatorInterface;
-use Pimcore\Bundle\EcommerceFrameworkBundle\EnvironmentInterface;
-use Pimcore\Bundle\EcommerceFrameworkBundle\Exception\UnsupportedException;
-use Pimcore\Bundle\EcommerceFrameworkBundle\PriceSystem\ModificatedPriceInterface;
-use Pimcore\Bundle\EcommerceFrameworkBundle\PriceSystem\PriceInterface;
-use Pimcore\Bundle\EcommerceFrameworkBundle\PricingManager\RuleInterface;
+use Catlyn\EcommerceBundle\CartManager\CartPriceModificator\CartPriceModificatorInterface;
+use Catlyn\EcommerceBundle\EnvironmentInterface;
+use Catlyn\EcommerceBundle\Exception\UnsupportedException;
+use Catlyn\EcommerceBundle\PriceSystem\ModificatedPriceInterface;
+use Catlyn\EcommerceBundle\PriceSystem\PriceInterface;
+use Catlyn\EcommerceBundle\PricingManager\RuleInterface;
 
 interface CartPriceCalculatorInterface
 {

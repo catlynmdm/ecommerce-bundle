@@ -15,10 +15,10 @@ declare(strict_types=1);
  *  @license    http://www.pimcore.org/license     GPLv3 and PCL
  */
 
-namespace Pimcore\Bundle\EcommerceFrameworkBundle;
+namespace Catlyn\EcommerceBundle;
 
-use Pimcore\Bundle\EcommerceFrameworkBundle\EventListener\SessionBagListener;
-use Pimcore\Localization\LocaleServiceInterface;
+use Catlyn\EcommerceBundle\EventListener\SessionBagListener;
+use Catlyn\Localization\LocaleServiceInterface;
 use Symfony\Component\HttpFoundation\RequestStack;
 use Symfony\Component\HttpFoundation\Session\Attribute\AttributeBagInterface;
 use Symfony\Component\HttpFoundation\Session\SessionInterface;

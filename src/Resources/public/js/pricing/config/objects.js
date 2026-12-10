@@ -11,11 +11,11 @@
  * @license    http://www.pimcore.org/license     GPLv3 and PCL
  */
 
-pimcore.registerNS("pimcore.bundle.EcommerceFramework.pricing.config.objects");
+catlyn.registerNS("catlyn.bundle.EcommerceFramework.pricing.config.objects");
 /**
  * @private
  */
-pimcore.bundle.EcommerceFramework.pricing.config.objects = Class.create(pimcore.object.tags.manyToManyObjectRelation, {
+catlyn.bundle.EcommerceFramework.pricing.config.objects = Class.create(catlyn.object.tags.manyToManyObjectRelation, {
 
     type: "objects",
     dataChanged: false,
@@ -156,10 +156,10 @@ pimcore.bundle.EcommerceFramework.pricing.config.objects = Class.create(pimcore.
             items: [
                 {
                     tooltip: t('open'),
-                    icon: "/bundles/pimcoreadmin/img/flat-color-icons/open_file.svg",
+                    icon: "/bundles/catlynadmin/img/flat-color-icons/open_file.svg",
                     handler: function (grid, rowIndex) {
                         var data = grid.getStore().getAt(rowIndex);
-                        pimcore.helpers.openObject(data.data.id, "object");
+                        catlyn.helpers.openObject(data.data.id, "object");
                     }.bind(this)
                 }
             ]
@@ -173,7 +173,7 @@ pimcore.bundle.EcommerceFramework.pricing.config.objects = Class.create(pimcore.
                 items: [
                     {
                         tooltip: t('remove'),
-                        icon: "/bundles/pimcoreadmin/img/flat-color-icons/delete.svg",
+                        icon: "/bundles/catlynadmin/img/flat-color-icons/delete.svg",
                         handler: function (grid, rowIndex) {
                             grid.getStore().removeAt(rowIndex);
                         }.bind(this)
@@ -201,10 +201,10 @@ pimcore.bundle.EcommerceFramework.pricing.config.objects = Class.create(pimcore.
                     items: [
                         {
                             tooltip: t('open'),
-                            icon: "/bundles/pimcoreadmin/img/flat-color-icons/open_file.svg",
+                            icon: "/bundles/catlynadmin/img/flat-color-icons/open_file.svg",
                             handler: function (grid, rowIndex) {
                                 var data = grid.getStore().getAt(rowIndex);
-                                pimcore.helpers.openObject(data.data.id, "object");
+                                catlyn.helpers.openObject(data.data.id, "object");
                             }.bind(this)
                         }
                     ]
@@ -216,7 +216,7 @@ pimcore.bundle.EcommerceFramework.pricing.config.objects = Class.create(pimcore.
                     items: [
                         {
                             tooltip: t('remove'),
-                            icon: "/bundles/pimcoreadmin/img/flat-color-icons/delete.svg",
+                            icon: "/bundles/catlynadmin/img/flat-color-icons/delete.svg",
                             handler: function (grid, rowIndex) {
                                 grid.getStore().removeAt(rowIndex);
                             }.bind(this)
@@ -235,7 +235,7 @@ pimcore.bundle.EcommerceFramework.pricing.config.objects = Class.create(pimcore.
                         xtype: "tbspacer",
                         width: 20,
                         height: 16,
-                        cls: "pimcore_icon_droptarget"
+                        cls: "catlyn_icon_droptarget"
                     },
                     {
                         xtype: "tbtext",
@@ -244,20 +244,20 @@ pimcore.bundle.EcommerceFramework.pricing.config.objects = Class.create(pimcore.
                     "->",
                     {
                         xtype: "button",
-                        iconCls: "pimcore_icon_search",
+                        iconCls: "catlyn_icon_search",
                         handler: this.openSearchEditor.bind(this)
                     },
                     {
                         xtype: "button",
-                        iconCls: "pimcore_icon_delete",
+                        iconCls: "catlyn_icon_delete",
                         handler: this.empty.bind(this)
                     }
                 ],
-                ctCls: "pimcore_force_auto_width",
-                cls: "pimcore_force_auto_width"
+                ctCls: "catlyn_force_auto_width",
+                cls: "catlyn_force_auto_width"
             },
             autoHeight: autoHeight,
-            bodyCssClass: "pimcore_object_tag_objects"
+            bodyCssClass: "catlyn_object_tag_objects"
         });
 
         this.component.on("rowcontextmenu", this.onRowContextmenu);
@@ -340,7 +340,7 @@ pimcore.bundle.EcommerceFramework.pricing.config.objects = Class.create(pimcore.
             }
         }
 
-        pimcore.helpers.itemselector(true, this.addDataFromSelector.bind(this), {
+        catlyn.helpers.itemselector(true, this.addDataFromSelector.bind(this), {
             type: ["object"],
             subtype: {
                 object: ["object", "folder","variant"]

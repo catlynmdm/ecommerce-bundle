@@ -1,6 +1,6 @@
 {
     "description": "",
-    "parentClass": "\\Pimcore\\Bundle\\EcommerceFrameworkBundle\\OfferTool\\AbstractOfferItem",
+    "parentClass": "\\Catlyn\\EcommerceBundle\\OfferTool\\AbstractOfferItem",
     "implementsInterfaces": "",
     "listingParentClass": "",
     "useTraits": "",
@@ -12,7 +12,7 @@
         "fieldtype": "panel",
         "layout": null,
         "border": false,
-        "name": "pimcore_root",
+        "name": "catlyn_root",
         "type": null,
         "region": null,
         "title": null,

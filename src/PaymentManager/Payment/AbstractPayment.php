@@ -14,11 +14,11 @@ declare(strict_types=1);
  *  @license    http://www.pimcore.org/license     GPLv3 and PCL
  */
 
-namespace Pimcore\Bundle\EcommerceFrameworkBundle\PaymentManager\Payment;
+namespace Catlyn\EcommerceBundle\PaymentManager\Payment;
 
-use Pimcore\Bundle\EcommerceFrameworkBundle\Model\AbstractOrder;
-use Pimcore\Bundle\EcommerceFrameworkBundle\PaymentManager\V7\Payment\PaymentInterface;
-use Pimcore\Model\DataObject\Listing\Concrete;
+use Catlyn\EcommerceBundle\Model\AbstractOrder;
+use Catlyn\EcommerceBundle\PaymentManager\V7\Payment\PaymentInterface;
+use Catlyn\Model\DataObject\Listing\Concrete;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 
 abstract class AbstractPayment implements PaymentInterface

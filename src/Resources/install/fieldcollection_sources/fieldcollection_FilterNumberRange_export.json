@@ -1,6 +1,6 @@
 {
   "key": null,
-  "parentClass": "\\Pimcore\\Bundle\\EcommerceFrameworkBundle\\Model\\AbstractFilterDefinitionType",
+  "parentClass": "\\Catlyn\\EcommerceBundle\\Model\\AbstractFilterDefinitionType",
   "implementsInterfaces": "",
   "title": "",
   "group": "FilterTypes",

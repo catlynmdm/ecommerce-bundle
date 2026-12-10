@@ -14,16 +14,16 @@ declare(strict_types=1);
  *  @license    http://www.pimcore.org/license     GPLv3 and PCL
  */
 
-namespace Pimcore\Bundle\EcommerceFrameworkBundle\CartManager\CartPriceModificator;
+namespace Catlyn\EcommerceBundle\CartManager\CartPriceModificator;
 
-use Pimcore\Bundle\EcommerceFrameworkBundle\CartManager\CartInterface;
-use Pimcore\Bundle\EcommerceFrameworkBundle\Factory;
-use Pimcore\Bundle\EcommerceFrameworkBundle\PriceSystem\ModificatedPrice;
-use Pimcore\Bundle\EcommerceFrameworkBundle\PriceSystem\ModificatedPriceInterface;
-use Pimcore\Bundle\EcommerceFrameworkBundle\PriceSystem\PriceInterface;
-use Pimcore\Bundle\EcommerceFrameworkBundle\PriceSystem\TaxManagement\TaxEntry;
-use Pimcore\Bundle\EcommerceFrameworkBundle\Type\Decimal;
-use Pimcore\Model\DataObject\OnlineShopTaxClass;
+use Catlyn\EcommerceBundle\CartManager\CartInterface;
+use Catlyn\EcommerceBundle\Factory;
+use Catlyn\EcommerceBundle\PriceSystem\ModificatedPrice;
+use Catlyn\EcommerceBundle\PriceSystem\ModificatedPriceInterface;
+use Catlyn\EcommerceBundle\PriceSystem\PriceInterface;
+use Catlyn\EcommerceBundle\PriceSystem\TaxManagement\TaxEntry;
+use Catlyn\EcommerceBundle\Type\Decimal;
+use Catlyn\Model\DataObject\OnlineShopTaxClass;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 
 class Shipping implements ShippingInterface

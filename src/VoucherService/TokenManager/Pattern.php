@@ -14,26 +14,26 @@ declare(strict_types=1);
  *  @license    http://www.pimcore.org/license     GPLv3 and PCL
  */
 
-namespace Pimcore\Bundle\EcommerceFrameworkBundle\VoucherService\TokenManager;
+namespace Catlyn\EcommerceBundle\VoucherService\TokenManager;
 
 use Knp\Component\Pager\PaginatorInterface;
-use Pimcore\Bundle\EcommerceFrameworkBundle\CartManager\CartInterface;
-use Pimcore\Bundle\EcommerceFrameworkBundle\Exception\InvalidConfigException;
-use Pimcore\Bundle\EcommerceFrameworkBundle\Exception\VoucherServiceException;
-use Pimcore\Bundle\EcommerceFrameworkBundle\Model\AbstractOrder;
-use Pimcore\Bundle\EcommerceFrameworkBundle\Model\AbstractVoucherTokenType;
-use Pimcore\Bundle\EcommerceFrameworkBundle\VoucherService\Reservation;
-use Pimcore\Bundle\EcommerceFrameworkBundle\VoucherService\Statistic;
-use Pimcore\Bundle\EcommerceFrameworkBundle\VoucherService\Token;
-use Pimcore\Bundle\EcommerceFrameworkBundle\VoucherService\Token\Listing;
-use Pimcore\File;
-use Pimcore\Logger;
-use Pimcore\Model\DataObject\Fieldcollection\Data\VoucherTokenTypePattern;
-use Pimcore\Model\DataObject\OnlineShopVoucherSeries;
-use Pimcore\Model\DataObject\OnlineShopVoucherToken;
+use Catlyn\EcommerceBundle\CartManager\CartInterface;
+use Catlyn\EcommerceBundle\Exception\InvalidConfigException;
+use Catlyn\EcommerceBundle\Exception\VoucherServiceException;
+use Catlyn\EcommerceBundle\Model\AbstractOrder;
+use Catlyn\EcommerceBundle\Model\AbstractVoucherTokenType;
+use Catlyn\EcommerceBundle\VoucherService\Reservation;
+use Catlyn\EcommerceBundle\VoucherService\Statistic;
+use Catlyn\EcommerceBundle\VoucherService\Token;
+use Catlyn\EcommerceBundle\VoucherService\Token\Listing;
+use Catlyn\File;
+use Catlyn\Logger;
+use Catlyn\Model\DataObject\Fieldcollection\Data\VoucherTokenTypePattern;
+use Catlyn\Model\DataObject\OnlineShopVoucherSeries;
+use Catlyn\Model\DataObject\OnlineShopVoucherToken;
 
 /**
- * @property \Pimcore\Model\DataObject\Fieldcollection\Data\VoucherTokenTypePattern $configuration
+ * @property \Catlyn\Model\DataObject\Fieldcollection\Data\VoucherTokenTypePattern $configuration
  */
 class Pattern extends AbstractTokenManager implements ExportableTokenManagerInterface
 {
@@ -57,7 +57,7 @@ class Pattern extends AbstractTokenManager implements ExportableTokenManagerInte
     {
         parent::__construct($configuration);
         if ($configuration instanceof VoucherTokenTypePattern) {
-            $this->template = '@PimcoreEcommerceFramework/voucher/voucher_code_tab_pattern.html.twig';
+            $this->template = '@CatlynEcommerce/voucher/voucher_code_tab_pattern.html.twig';
         } else {
             throw new InvalidConfigException('Invalid Configuration Class for Type VoucherTokenTypePattern.');
         }
@@ -205,7 +205,7 @@ class Pattern extends AbstractTokenManager implements ExportableTokenManagerInte
      */
     public function insertOrUpdateVoucherSeries(): bool|string|array
     {
-        $db = \Pimcore\Db::get();
+        $db = \Catlyn\Db::get();
 
         try {
             $codeSets = $this->generateCodes();
@@ -495,7 +495,7 @@ class Pattern extends AbstractTokenManager implements ExportableTokenManagerInte
         try {
             $tokens->setFilterConditions((int) $params['id'], $params);
         } catch (\Exception $e) {
-            $this->template = '@PimcoreEcommerceFramework/voucher/voucher_code_tab_error.html.twig';
+            $this->template = '@CatlynEcommerce/voucher/voucher_code_tab_error.html.twig';
             $viewParamsBag['errors'][] = $e->getMessage() . ' | Error-Code: ' . $e->getCode();
         }
 

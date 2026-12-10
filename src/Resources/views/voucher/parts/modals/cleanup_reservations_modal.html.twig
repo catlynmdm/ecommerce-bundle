@@ -7,10 +7,10 @@
                 </div>
                 <h3>{{ ('bundle_ecommerce_voucherservice_modal_cleanup-reservations-headline')|trans([],'admin') }}</h3>
                 <form class="form-horizontal js-cleanup-reservations-modal-form"
-                      action="{{ path('pimcore_ecommerce_backend_voucher_cleanup-reservations', urlParams) }}" method="post">
+                      action="{{ path('catlyn_ecommerce_backend_voucher_cleanup-reservations', urlParams) }}" method="post">
                     <div class="row">
                         <div class="col col-sm-6">
-                            <input type="hidden" name="csrfToken" value="{{ pimcore_csrf.getCsrfToken(app.request.session) }}">
+                            <input type="hidden" name="csrfToken" value="{{ catlyn_csrf.getCsrfToken(app.request.session) }}">
 
                             <div class="mb-3" style="margin-top: 20px">
                                 <div class="col col-sm-12">

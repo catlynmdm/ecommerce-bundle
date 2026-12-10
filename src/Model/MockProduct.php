@@ -14,18 +14,18 @@ declare(strict_types=1);
  *  @license    http://www.pimcore.org/license     GPLv3 and PCL
  */
 
-namespace Pimcore\Bundle\EcommerceFrameworkBundle\Model;
+namespace Catlyn\EcommerceBundle\Model;
 
-use Pimcore\Bundle\EcommerceFrameworkBundle\AvailabilitySystem\AvailabilityInterface;
-use Pimcore\Bundle\EcommerceFrameworkBundle\AvailabilitySystem\AvailabilitySystemInterface;
-use Pimcore\Bundle\EcommerceFrameworkBundle\EnvironmentInterface;
-use Pimcore\Bundle\EcommerceFrameworkBundle\Factory;
-use Pimcore\Bundle\EcommerceFrameworkBundle\PriceSystem\Price;
-use Pimcore\Bundle\EcommerceFrameworkBundle\PriceSystem\PriceInfoInterface;
-use Pimcore\Bundle\EcommerceFrameworkBundle\PriceSystem\PriceInterface;
-use Pimcore\Bundle\EcommerceFrameworkBundle\PriceSystem\PriceSystemInterface;
-use Pimcore\Bundle\EcommerceFrameworkBundle\Type\Decimal;
-use Pimcore\Model\DataObject\Concrete;
+use Catlyn\EcommerceBundle\AvailabilitySystem\AvailabilityInterface;
+use Catlyn\EcommerceBundle\AvailabilitySystem\AvailabilitySystemInterface;
+use Catlyn\EcommerceBundle\EnvironmentInterface;
+use Catlyn\EcommerceBundle\Factory;
+use Catlyn\EcommerceBundle\PriceSystem\Price;
+use Catlyn\EcommerceBundle\PriceSystem\PriceInfoInterface;
+use Catlyn\EcommerceBundle\PriceSystem\PriceInterface;
+use Catlyn\EcommerceBundle\PriceSystem\PriceSystemInterface;
+use Catlyn\EcommerceBundle\Type\Decimal;
+use Catlyn\Model\DataObject\Concrete;
 
 /**
  * Mock Product class which should be used as a product when actual product is not available in the System.
@@ -55,7 +55,7 @@ class MockProduct extends Concrete implements ProductInterface, IndexableInterfa
     public function getOSPrice(int $quantityScale = 1): PriceInterface
     {
         /** @var EnvironmentInterface $environment */
-        $environment = \Pimcore::getKernel()->getContainer()->get(EnvironmentInterface::class);
+        $environment = \Catlyn::getKernel()->getContainer()->get(EnvironmentInterface::class);
 
         return new Price(Decimal::create(0), $environment->getDefaultCurrency());
     }

@@ -14,11 +14,11 @@ declare(strict_types=1);
  *  @license    http://www.pimcore.org/license     GPLv3 and PCL
  */
 
-namespace Pimcore\Bundle\EcommerceFrameworkBundle\Tests\Support\Helper;
+namespace Catlyn\EcommerceBundle\Tests\Support\Helper;
 
-use Pimcore\Model\DataObject\ClassDefinition;
-use Pimcore\Model\DataObject\ClassDefinition\Data;
-use Pimcore\Tests\Support\Helper\Model;
+use Catlyn\Model\DataObject\ClassDefinition;
+use Catlyn\Model\DataObject\ClassDefinition\Data;
+use Catlyn\Tests\Support\Helper\Model;
 
 class EcommerceModel extends Model
 {
@@ -42,9 +42,9 @@ class EcommerceModel extends Model
         }
 
         if (strpos($type, 'indexField') === 0) {
-            $classname = 'Pimcore\\Bundle\\EcommerceFrameworkBundle\\CoreExtensions\\ClassDefinition\\' . ucfirst($type);
+            $classname = 'Catlyn\\EcommerceBundle\\CoreExtensions\\ClassDefinition\\' . ucfirst($type);
         } else {
-            $classname = 'Pimcore\\Model\\DataObject\\ClassDefinition\Data\\' . ucfirst($type);
+            $classname = 'Catlyn\\Model\\DataObject\\ClassDefinition\Data\\' . ucfirst($type);
         }
         /** @var Data $child */
         $child = new $classname();

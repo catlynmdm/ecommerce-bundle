@@ -14,33 +14,33 @@ declare(strict_types=1);
  *  @license    http://www.pimcore.org/license     GPLv3 and PCL
  */
 
-namespace Pimcore\Bundle\EcommerceFrameworkBundle;
+namespace Catlyn\EcommerceBundle;
 
-use Pimcore\Bundle\EcommerceFrameworkBundle\AvailabilitySystem\AvailabilitySystemInterface;
-use Pimcore\Bundle\EcommerceFrameworkBundle\AvailabilitySystem\AvailabilitySystemLocatorInterface;
-use Pimcore\Bundle\EcommerceFrameworkBundle\CartManager\CartInterface;
-use Pimcore\Bundle\EcommerceFrameworkBundle\CartManager\CartManagerInterface;
-use Pimcore\Bundle\EcommerceFrameworkBundle\CartManager\CartManagerLocatorInterface;
-use Pimcore\Bundle\EcommerceFrameworkBundle\CheckoutManager\CheckoutManagerFactoryLocatorInterface;
-use Pimcore\Bundle\EcommerceFrameworkBundle\CheckoutManager\CommitOrderProcessorInterface;
-use Pimcore\Bundle\EcommerceFrameworkBundle\CheckoutManager\CommitOrderProcessorLocatorInterface;
-use Pimcore\Bundle\EcommerceFrameworkBundle\CheckoutManager\V7\CheckoutManagerInterface;
-use Pimcore\Bundle\EcommerceFrameworkBundle\DependencyInjection\PimcoreEcommerceFrameworkExtension;
-use Pimcore\Bundle\EcommerceFrameworkBundle\FilterService\FilterService;
-use Pimcore\Bundle\EcommerceFrameworkBundle\FilterService\FilterServiceLocatorInterface;
-use Pimcore\Bundle\EcommerceFrameworkBundle\IndexService\IndexService;
-use Pimcore\Bundle\EcommerceFrameworkBundle\Model\AbstractVoucherTokenType;
-use Pimcore\Bundle\EcommerceFrameworkBundle\OfferTool\ServiceInterface;
-use Pimcore\Bundle\EcommerceFrameworkBundle\OrderManager\OrderManagerLocatorInterface;
-use Pimcore\Bundle\EcommerceFrameworkBundle\OrderManager\V7\OrderManagerInterface;
-use Pimcore\Bundle\EcommerceFrameworkBundle\PaymentManager\PaymentManagerInterface;
-use Pimcore\Bundle\EcommerceFrameworkBundle\PriceSystem\PriceSystemInterface;
-use Pimcore\Bundle\EcommerceFrameworkBundle\PriceSystem\PriceSystemLocatorInterface;
-use Pimcore\Bundle\EcommerceFrameworkBundle\PricingManager\PricingManagerInterface;
-use Pimcore\Bundle\EcommerceFrameworkBundle\PricingManager\PricingManagerLocatorInterface;
-use Pimcore\Bundle\EcommerceFrameworkBundle\Tracking\TrackingManagerInterface;
-use Pimcore\Bundle\EcommerceFrameworkBundle\VoucherService\TokenManager\TokenManagerInterface;
-use Pimcore\Bundle\EcommerceFrameworkBundle\VoucherService\VoucherServiceInterface;
+use Catlyn\EcommerceBundle\AvailabilitySystem\AvailabilitySystemInterface;
+use Catlyn\EcommerceBundle\AvailabilitySystem\AvailabilitySystemLocatorInterface;
+use Catlyn\EcommerceBundle\CartManager\CartInterface;
+use Catlyn\EcommerceBundle\CartManager\CartManagerInterface;
+use Catlyn\EcommerceBundle\CartManager\CartManagerLocatorInterface;
+use Catlyn\EcommerceBundle\CheckoutManager\CheckoutManagerFactoryLocatorInterface;
+use Catlyn\EcommerceBundle\CheckoutManager\CommitOrderProcessorInterface;
+use Catlyn\EcommerceBundle\CheckoutManager\CommitOrderProcessorLocatorInterface;
+use Catlyn\EcommerceBundle\CheckoutManager\V7\CheckoutManagerInterface;
+use Catlyn\EcommerceBundle\DependencyInjection\CatlynEcommerceExtension;
+use Catlyn\EcommerceBundle\FilterService\FilterService;
+use Catlyn\EcommerceBundle\FilterService\FilterServiceLocatorInterface;
+use Catlyn\EcommerceBundle\IndexService\IndexService;
+use Catlyn\EcommerceBundle\Model\AbstractVoucherTokenType;
+use Catlyn\EcommerceBundle\OfferTool\ServiceInterface;
+use Catlyn\EcommerceBundle\OrderManager\OrderManagerLocatorInterface;
+use Catlyn\EcommerceBundle\OrderManager\V7\OrderManagerInterface;
+use Catlyn\EcommerceBundle\PaymentManager\PaymentManagerInterface;
+use Catlyn\EcommerceBundle\PriceSystem\PriceSystemInterface;
+use Catlyn\EcommerceBundle\PriceSystem\PriceSystemLocatorInterface;
+use Catlyn\EcommerceBundle\PricingManager\PricingManagerInterface;
+use Catlyn\EcommerceBundle\PricingManager\PricingManagerLocatorInterface;
+use Catlyn\EcommerceBundle\Tracking\TrackingManagerInterface;
+use Catlyn\EcommerceBundle\VoucherService\TokenManager\TokenManagerInterface;
+use Catlyn\EcommerceBundle\VoucherService\VoucherServiceInterface;
 use Symfony\Component\DependencyInjection\ContainerInterface;
 
 class Factory
@@ -125,12 +125,12 @@ class Factory
 
     public static function getInstance(): self
     {
-        return \Pimcore::getContainer()->get(PimcoreEcommerceFrameworkExtension::SERVICE_ID_FACTORY);
+        return \Catlyn::getContainer()->get(CatlynEcommerceExtension::SERVICE_ID_FACTORY);
     }
 
     public function getEnvironment(): EnvironmentInterface
     {
-        return $this->container->get(PimcoreEcommerceFrameworkExtension::SERVICE_ID_ENVIRONMENT);
+        return $this->container->get(CatlynEcommerceExtension::SERVICE_ID_ENVIRONMENT);
     }
 
     /**
@@ -211,7 +211,7 @@ class Factory
 
     public function getPaymentManager(): PaymentManagerInterface
     {
-        return $this->container->get(PimcoreEcommerceFrameworkExtension::SERVICE_ID_PAYMENT_MANAGER);
+        return $this->container->get(CatlynEcommerceExtension::SERVICE_ID_PAYMENT_MANAGER);
     }
 
     /**
@@ -220,7 +220,7 @@ class Factory
      */
     public function getIndexService(): IndexService
     {
-        return $this->container->get(PimcoreEcommerceFrameworkExtension::SERVICE_ID_INDEX_SERVICE);
+        return $this->container->get(CatlynEcommerceExtension::SERVICE_ID_INDEX_SERVICE);
     }
 
     /**
@@ -241,12 +241,12 @@ class Factory
 
     public function getOfferToolService(): ServiceInterface
     {
-        return $this->container->get(PimcoreEcommerceFrameworkExtension::SERVICE_ID_OFFER_TOOL);
+        return $this->container->get(CatlynEcommerceExtension::SERVICE_ID_OFFER_TOOL);
     }
 
     public function getVoucherService(): VoucherServiceInterface
     {
-        return $this->container->get(PimcoreEcommerceFrameworkExtension::SERVICE_ID_VOUCHER_SERVICE);
+        return $this->container->get(CatlynEcommerceExtension::SERVICE_ID_VOUCHER_SERVICE);
     }
 
     /**
@@ -256,14 +256,14 @@ class Factory
      */
     public function getTokenManager(AbstractVoucherTokenType $configuration): TokenManagerInterface
     {
-        $tokenManagerFactory = $this->container->get(PimcoreEcommerceFrameworkExtension::SERVICE_ID_TOKEN_MANAGER_FACTORY);
+        $tokenManagerFactory = $this->container->get(CatlynEcommerceExtension::SERVICE_ID_TOKEN_MANAGER_FACTORY);
 
         return $tokenManagerFactory->getTokenManager($configuration);
     }
 
     public function getTrackingManager(): TrackingManagerInterface
     {
-        return $this->container->get(PimcoreEcommerceFrameworkExtension::SERVICE_ID_TRACKING_MANAGER);
+        return $this->container->get(CatlynEcommerceExtension::SERVICE_ID_TRACKING_MANAGER);
     }
 
     public function saveState(): void

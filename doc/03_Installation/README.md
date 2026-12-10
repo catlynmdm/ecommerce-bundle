@@ -5,27 +5,27 @@ This section describes the installation of the E-Commerce Framework and the firs
 ## Installation
 
 ### Minimum Requirements
-* Pimcore >= 11.0
+* Catlyn >= 11.0
 
 ### Install
 
 Install bundle via composer:
 ```bash 
-composer require pimcore/ecommerce-framework-bundle
+composer require catlyn/ecommerce-framework-bundle
 ```
 
 Enable bundle via console or extensions manager:
 ```bash
-php bin/console pimcore:bundle:install PimcoreEcommerceFrameworkBundle
+php bin/console catlyn:bundle:install CatlynEcommerceBundle
 ```
 
 Check if the bundle has been installed:
 ```bash
-php bin/console pimcore:bundle:list
+php bin/console catlyn:bundle:list
 +---------------------------------+---------+-----------+----+-----+-----+
 | Bundle                          | Enabled | Installed | I? | UI? | UP? |
 +---------------------------------+---------+-----------+----+-----+-----+
-| PimcoreEcommerceFrameworkBundle  | ✔     | ✔        | ❌  | ✔ | ❌ |
+| CatlynEcommerceBundle  | ✔     | ✔        | ❌  | ✔ | ❌ |
 +---------------------------------+---------+-----------+----+-----+-----+
 ```
 
@@ -34,7 +34,7 @@ The installer does following tasks:
 - Install several object classes. 
 - Install several object bricks. 
 - Create additional tables for carts, pricing rules, vouchers, etc. 
-- Import translations for Pimcore Admin UI and Order Backend. 
+- Import translations for Catlyn Admin UI and Order Backend. 
 - Add additional permissions. 
 
 If either classes, field collections, object bricks or tables already exist, the installation cannot be started. 
@@ -51,20 +51,20 @@ category class, and it is also possible to have several product classes (if nece
 The only requirement is, that the classes have to be 'prepared' for being products or product categories. 
 
 ### Product
-There are two ways of preparing a Pimcore class for product-usage in the E-Commerce Framework
+There are two ways of preparing a Catlyn class for product-usage in the E-Commerce Framework
 
-1. The Pimcore class needs to extend the abstract class `\Pimcore\Bundle\EcommerceFrameworkBundle\Model\AbstractProduct`
+1. The Catlyn class needs to extend the abstract class `\Catlyn\EcommerceBundle\Model\AbstractProduct`
    * This is useful, when both product index and checkout functionality are based on the E-Commerce Framework.    
    
    
-2. Make sure that the Pimcore class implements either `\Pimcore\Bundle\EcommerceFrameworkBundle\Model\IndexableInterface` or 
-`\Pimcore\Bundle\EcommerceFrameworkBundle\Model\CheckoutableInterface` - or both, depending on the use case it is used for.
+2. Make sure that the Catlyn class implements either `\Catlyn\EcommerceBundle\Model\IndexableInterface` or 
+`\Catlyn\EcommerceBundle\Model\CheckoutableInterface` - or both, depending on the use case it is used for.
    * This is useful, when e.g. only checkout functionality is based on the E-Commerce Framework, but not the product 
    presentation. 
    * The interfaces define methods that are needed for the two use cases and need to be implemented. 
 
-> For the abstract class use the parent class functionality of Pimcore. For implementing the interfaces use either 
-the parent class functionality or the overriding models functionality of Pimcore 
+> For the abstract class use the parent class functionality of Catlyn. For implementing the interfaces use either 
+the parent class functionality or the overriding models functionality of Catlyn 
 (see also [Overriding Models](https://github.com/pimcore/pimcore/tree/11.x/doc/20_Extending_Pimcore/03_Overriding_Models.md)).
 
 > If using the abstract class, also have a look at its [implementation](https://github.com/pimcore/ecommerce-framework-bundle/tree/1.x/src/Model/AbstractProduct.php). 
@@ -74,18 +74,18 @@ exception depending on the use case you are using it.
 
 ### Product Category
 When a product category class is used, this class needs to extend the abstract class 
-`\Pimcore\Bundle\EcommerceFrameworkBundle\Model\AbstractCategory`. 
+`\Catlyn\EcommerceBundle\Model\AbstractCategory`. 
 
-> For product categories only one Pimcore class should be used. For products, several Pimcore classes can be used. 
+> For product categories only one Catlyn class should be used. For products, several Catlyn classes can be used. 
 Possibly the index update scripts need to be adapted.
 
 
-## Configuring Pimcore Ecommerce Framework
+## Configuring Catlyn Ecommerce Framework
 
 The E-Commerce Framework is split up into multiple components which can be configured individually. For further reading please see:
 
 - [Configuration](../04_Configuration/README.md) describes configuration features valid for the whole framework configuration
-- [PimcoreEcommerceFrameworkBundle Configuration Reference](../04_Configuration/01_PimcoreEcommerceFrameworkBundle_Configuration_Reference.md)
+- [CatlynEcommerceBundle Configuration Reference](../04_Configuration/01_CatlynEcommerceBundle_Configuration_Reference.md)
   contains a reference of the whole configuration tree
   
 Please see the following sections for a description of each component and a configuration reference describing

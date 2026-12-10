@@ -4,14 +4,14 @@ services:
         autowire: true
         autoconfigure: true
 
-    Pimcore\Bundle\EcommerceFrameworkBundle\Factory:
+    Catlyn\EcommerceBundle\Factory:
         arguments:
             - '@service_container'
-            - '@pimcore_ecommerce.locator.cart_manager'
-            - '@pimcore_ecommerce.locator.order_manager'
-            - '@pimcore_ecommerce.locator.pricing_manager'
-            - '@pimcore_ecommerce.locator.price_system'
-            - '@pimcore_ecommerce.locator.availability_system'
-            - '@pimcore_ecommerce.locator.checkout_manager.factory'
-            - '@pimcore_ecommerce.locator.checkout_manager.commit_order_processor'
-            - '@pimcore_ecommerce.locator.filter_service'
+            - '@catlyn_ecommerce.locator.cart_manager'
+            - '@catlyn_ecommerce.locator.order_manager'
+            - '@catlyn_ecommerce.locator.pricing_manager'
+            - '@catlyn_ecommerce.locator.price_system'
+            - '@catlyn_ecommerce.locator.availability_system'
+            - '@catlyn_ecommerce.locator.checkout_manager.factory'
+            - '@catlyn_ecommerce.locator.checkout_manager.commit_order_processor'
+            - '@catlyn_ecommerce.locator.filter_service'

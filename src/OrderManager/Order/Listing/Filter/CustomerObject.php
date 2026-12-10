@@ -14,11 +14,11 @@ declare(strict_types=1);
  *  @license    http://www.pimcore.org/license     GPLv3 and PCL
  */
 
-namespace Pimcore\Bundle\EcommerceFrameworkBundle\OrderManager\Order\Listing\Filter;
+namespace Catlyn\EcommerceBundle\OrderManager\Order\Listing\Filter;
 
-use Pimcore\Bundle\EcommerceFrameworkBundle\OrderManager\OrderListFilterInterface;
-use Pimcore\Bundle\EcommerceFrameworkBundle\OrderManager\OrderListInterface;
-use Pimcore\Model\Element\ElementInterface;
+use Catlyn\EcommerceBundle\OrderManager\OrderListFilterInterface;
+use Catlyn\EcommerceBundle\OrderManager\OrderListInterface;
+use Catlyn\Model\Element\ElementInterface;
 
 class CustomerObject implements OrderListFilterInterface
 {

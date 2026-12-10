@@ -14,12 +14,12 @@ declare(strict_types=1);
  *  @license    http://www.pimcore.org/license     GPLv3 and PCL
  */
 
-namespace Pimcore\Bundle\EcommerceFrameworkBundle\VoucherService\TokenManager;
+namespace Catlyn\EcommerceBundle\VoucherService\TokenManager;
 
-use Pimcore\Bundle\EcommerceFrameworkBundle\CartManager\CartInterface;
-use Pimcore\Bundle\EcommerceFrameworkBundle\Model\AbstractOrder;
-use Pimcore\Bundle\EcommerceFrameworkBundle\Model\AbstractVoucherTokenType;
-use Pimcore\Model\DataObject\OnlineShopVoucherToken;
+use Catlyn\EcommerceBundle\CartManager\CartInterface;
+use Catlyn\EcommerceBundle\Model\AbstractOrder;
+use Catlyn\EcommerceBundle\Model\AbstractVoucherTokenType;
+use Catlyn\Model\DataObject\OnlineShopVoucherToken;
 
 /**
  * Manager for specific token settings object of type AbstractVoucherTokenType.
@@ -49,7 +49,7 @@ interface TokenManagerInterface
      *
      *
      *
-     * @throws \Pimcore\Bundle\EcommerceFrameworkBundle\Exception\VoucherServiceException
+     * @throws \Catlyn\EcommerceBundle\Exception\VoucherServiceException
      */
     public function checkToken(string $code, CartInterface $cart): bool;
 
@@ -58,7 +58,7 @@ interface TokenManagerInterface
      *
      *
      *
-     * @throws \Pimcore\Bundle\EcommerceFrameworkBundle\Exception\VoucherServiceException
+     * @throws \Catlyn\EcommerceBundle\Exception\VoucherServiceException
      */
     public function reserveToken(string $code, CartInterface $cart): bool;
 
@@ -68,7 +68,7 @@ interface TokenManagerInterface
      *
      *
      *
-     * @throws \Pimcore\Bundle\EcommerceFrameworkBundle\Exception\VoucherServiceException
+     * @throws \Catlyn\EcommerceBundle\Exception\VoucherServiceException
      */
     public function applyToken(string $code, CartInterface $cart, AbstractOrder $order): OnlineShopVoucherToken|bool;
 

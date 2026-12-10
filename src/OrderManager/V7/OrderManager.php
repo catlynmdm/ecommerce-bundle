@@ -14,42 +14,42 @@ declare(strict_types=1);
  *  @license    http://www.pimcore.org/license     GPLv3 and PCL
  */
 
-namespace Pimcore\Bundle\EcommerceFrameworkBundle\OrderManager\V7;
+namespace Catlyn\EcommerceBundle\OrderManager\V7;
 
 use Carbon\Carbon;
 use Carbon\CarbonImmutable;
-use Pimcore\Bundle\EcommerceFrameworkBundle\CartManager\CartInterface;
-use Pimcore\Bundle\EcommerceFrameworkBundle\CartManager\CartItemInterface;
-use Pimcore\Bundle\EcommerceFrameworkBundle\EnvironmentInterface;
-use Pimcore\Bundle\EcommerceFrameworkBundle\Event\Model\OrderManagerEvent;
-use Pimcore\Bundle\EcommerceFrameworkBundle\Event\Model\OrderManagerItemEvent;
-use Pimcore\Bundle\EcommerceFrameworkBundle\Event\OrderManagerEvents;
-use Pimcore\Bundle\EcommerceFrameworkBundle\Exception\OrderUpdateNotPossibleException;
-use Pimcore\Bundle\EcommerceFrameworkBundle\Factory;
-use Pimcore\Bundle\EcommerceFrameworkBundle\Model\AbstractOrder;
-use Pimcore\Bundle\EcommerceFrameworkBundle\Model\AbstractOrderItem;
-use Pimcore\Bundle\EcommerceFrameworkBundle\Model\CheckoutableInterface;
-use Pimcore\Bundle\EcommerceFrameworkBundle\OrderManager\Order\Listing;
-use Pimcore\Bundle\EcommerceFrameworkBundle\OrderManager\OrderAgentFactoryInterface;
-use Pimcore\Bundle\EcommerceFrameworkBundle\OrderManager\OrderAgentInterface;
-use Pimcore\Bundle\EcommerceFrameworkBundle\OrderManager\OrderListInterface;
-use Pimcore\Bundle\EcommerceFrameworkBundle\PaymentManager\Exception\ProviderNotFoundException;
-use Pimcore\Bundle\EcommerceFrameworkBundle\PaymentManager\StatusInterface;
-use Pimcore\Bundle\EcommerceFrameworkBundle\PaymentManager\V7\Payment\RecurringPaymentInterface;
-use Pimcore\Bundle\EcommerceFrameworkBundle\PriceSystem\TaxManagement\TaxEntry;
-use Pimcore\Bundle\EcommerceFrameworkBundle\PricingManager\PriceInfoInterface;
-use Pimcore\Bundle\EcommerceFrameworkBundle\Type\Decimal;
-use Pimcore\Bundle\EcommerceFrameworkBundle\VoucherService\VoucherServiceInterface;
-use Pimcore\File;
-use Pimcore\Logger;
-use Pimcore\Model\DataObject\AbstractObject;
-use Pimcore\Model\DataObject\Fieldcollection;
-use Pimcore\Model\DataObject\Fieldcollection\Data\PricingRule;
-use Pimcore\Model\DataObject\Folder;
-use Pimcore\Model\DataObject\Listing\Concrete;
-use Pimcore\Model\DataObject\Service;
-use Pimcore\Model\FactoryInterface;
-use Pimcore\Tool;
+use Catlyn\EcommerceBundle\CartManager\CartInterface;
+use Catlyn\EcommerceBundle\CartManager\CartItemInterface;
+use Catlyn\EcommerceBundle\EnvironmentInterface;
+use Catlyn\EcommerceBundle\Event\Model\OrderManagerEvent;
+use Catlyn\EcommerceBundle\Event\Model\OrderManagerItemEvent;
+use Catlyn\EcommerceBundle\Event\OrderManagerEvents;
+use Catlyn\EcommerceBundle\Exception\OrderUpdateNotPossibleException;
+use Catlyn\EcommerceBundle\Factory;
+use Catlyn\EcommerceBundle\Model\AbstractOrder;
+use Catlyn\EcommerceBundle\Model\AbstractOrderItem;
+use Catlyn\EcommerceBundle\Model\CheckoutableInterface;
+use Catlyn\EcommerceBundle\OrderManager\Order\Listing;
+use Catlyn\EcommerceBundle\OrderManager\OrderAgentFactoryInterface;
+use Catlyn\EcommerceBundle\OrderManager\OrderAgentInterface;
+use Catlyn\EcommerceBundle\OrderManager\OrderListInterface;
+use Catlyn\EcommerceBundle\PaymentManager\Exception\ProviderNotFoundException;
+use Catlyn\EcommerceBundle\PaymentManager\StatusInterface;
+use Catlyn\EcommerceBundle\PaymentManager\V7\Payment\RecurringPaymentInterface;
+use Catlyn\EcommerceBundle\PriceSystem\TaxManagement\TaxEntry;
+use Catlyn\EcommerceBundle\PricingManager\PriceInfoInterface;
+use Catlyn\EcommerceBundle\Type\Decimal;
+use Catlyn\EcommerceBundle\VoucherService\VoucherServiceInterface;
+use Catlyn\File;
+use Catlyn\Logger;
+use Catlyn\Model\DataObject\AbstractObject;
+use Catlyn\Model\DataObject\Fieldcollection;
+use Catlyn\Model\DataObject\Fieldcollection\Data\PricingRule;
+use Catlyn\Model\DataObject\Folder;
+use Catlyn\Model\DataObject\Listing\Concrete;
+use Catlyn\Model\DataObject\Service;
+use Catlyn\Model\FactoryInterface;
+use Catlyn\Tool;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 use Symfony\Contracts\EventDispatcher\EventDispatcherInterface;
 
@@ -111,9 +111,9 @@ class OrderManager implements OrderManagerInterface
         $resolver->setRequired($classProperties);
 
         $resolver->setDefaults([
-            'customer_class' => '\\Pimcore\\Model\\DataObject\\Customer',
-            'order_class' => '\\Pimcore\\Model\\DataObject\\OnlineShopOrder',
-            'order_item_class' => '\\Pimcore\\Model\\DataObject\\OnlineShopOrderItem',
+            'customer_class' => '\\Catlyn\\Model\\DataObject\\Customer',
+            'order_class' => '\\Catlyn\\Model\\DataObject\\OnlineShopOrder',
+            'order_item_class' => '\\Catlyn\\Model\\DataObject\\OnlineShopOrderItem',
             'list_class' => Listing::class,
             'list_item_class' => Listing\Item::class,
             'parent_order_folder' => '/order/%Y/%m/%d',
@@ -597,7 +597,7 @@ class OrderManager implements OrderManagerInterface
 
             } else {
                 trigger_deprecation(
-                    'pimcore/ecommerce-framework-bundle',
+                    'catlyn/ecommerce-framework-bundle',
                     '1.1',
                     'Please use `order_parent_path` instead of `parent_order_folder`, as strftime() is deprecated.'
                 );
@@ -803,11 +803,11 @@ class OrderManager implements OrderManagerInterface
      * Get source order for performing recurring payment
      *
      *
-     * @return \Pimcore\Model\DataObject\Concrete|null|false
+     * @return \Catlyn\Model\DataObject\Concrete|null|false
      *
      * @throws \Exception
      */
-    public function getRecurringPaymentSourceOrder(string $customerId, RecurringPaymentInterface $paymentProvider, string $paymentMethod = null): bool|\Pimcore\Model\DataObject\Concrete|null
+    public function getRecurringPaymentSourceOrder(string $customerId, RecurringPaymentInterface $paymentProvider, string $paymentMethod = null): bool|\Catlyn\Model\DataObject\Concrete|null
     {
         if (!$paymentProvider->isRecurringPaymentEnabled()) {
             return null;
@@ -934,7 +934,7 @@ class OrderManager implements OrderManagerInterface
     public function getOrderByPaymentStatus(StatusInterface $paymentStatus): ?AbstractOrder
     {
         //this call is needed in order to really load most updated object from cache or DB (otherwise it could be loaded from process)
-        \Pimcore::collectGarbage();
+        \Catlyn::collectGarbage();
 
         $orderId = explode('~', $paymentStatus->getInternalPaymentId());
         $orderId = $orderId[1];

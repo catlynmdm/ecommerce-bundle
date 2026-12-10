@@ -14,25 +14,25 @@ declare(strict_types=1);
  *  @license    http://www.pimcore.org/license     GPLv3 and PCL
  */
 
-namespace Pimcore\Bundle\EcommerceFrameworkBundle\Tests\Ecommerce\PricingManager;
+namespace Catlyn\EcommerceBundle\Tests\Ecommerce\PricingManager;
 
 use Codeception\Stub;
-use Pimcore\Bundle\EcommerceFrameworkBundle\CartManager\CartInterface;
-use Pimcore\Bundle\EcommerceFrameworkBundle\CartManager\CartPriceCalculator;
-use Pimcore\Bundle\EcommerceFrameworkBundle\CartManager\SessionCart;
-use Pimcore\Bundle\EcommerceFrameworkBundle\EventListener\SessionBagListener;
-use Pimcore\Bundle\EcommerceFrameworkBundle\Model\AbstractCategory;
-use Pimcore\Bundle\EcommerceFrameworkBundle\Model\AbstractProduct;
-use Pimcore\Bundle\EcommerceFrameworkBundle\Model\Currency;
-use Pimcore\Bundle\EcommerceFrameworkBundle\PriceSystem\Price;
-use Pimcore\Bundle\EcommerceFrameworkBundle\PricingManager\Condition\CartAmount;
-use Pimcore\Bundle\EcommerceFrameworkBundle\PricingManager\Condition\CatalogCategory;
-use Pimcore\Bundle\EcommerceFrameworkBundle\PricingManager\Condition\CatalogProduct;
-use Pimcore\Bundle\EcommerceFrameworkBundle\PricingManager\Condition\DateRange;
-use Pimcore\Bundle\EcommerceFrameworkBundle\PricingManager\Environment;
-use Pimcore\Bundle\EcommerceFrameworkBundle\PricingManager\EnvironmentInterface;
-use Pimcore\Bundle\EcommerceFrameworkBundle\Tests\Support\Test\EcommerceTestCase;
-use Pimcore\Bundle\EcommerceFrameworkBundle\Type\Decimal;
+use Catlyn\EcommerceBundle\CartManager\CartInterface;
+use Catlyn\EcommerceBundle\CartManager\CartPriceCalculator;
+use Catlyn\EcommerceBundle\CartManager\SessionCart;
+use Catlyn\EcommerceBundle\EventListener\SessionBagListener;
+use Catlyn\EcommerceBundle\Model\AbstractCategory;
+use Catlyn\EcommerceBundle\Model\AbstractProduct;
+use Catlyn\EcommerceBundle\Model\Currency;
+use Catlyn\EcommerceBundle\PriceSystem\Price;
+use Catlyn\EcommerceBundle\PricingManager\Condition\CartAmount;
+use Catlyn\EcommerceBundle\PricingManager\Condition\CatalogCategory;
+use Catlyn\EcommerceBundle\PricingManager\Condition\CatalogProduct;
+use Catlyn\EcommerceBundle\PricingManager\Condition\DateRange;
+use Catlyn\EcommerceBundle\PricingManager\Environment;
+use Catlyn\EcommerceBundle\PricingManager\EnvironmentInterface;
+use Catlyn\EcommerceBundle\Tests\Support\Test\EcommerceTestCase;
+use Catlyn\EcommerceBundle\Type\Decimal;
 
 class ConditionTest extends EcommerceTestCase
 {

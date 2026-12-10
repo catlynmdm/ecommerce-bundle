@@ -1,9 +1,9 @@
 <?php
 
-namespace Pimcore\Model\DataObject\Customer;
+namespace Catlyn\Model\DataObject\Customer;
 
-use Pimcore\Model;
-use Pimcore\Model\DataObject;
+use Catlyn\Model;
+use Catlyn\Model\DataObject;
 
 /**
  * @method DataObject\Customer|false current()

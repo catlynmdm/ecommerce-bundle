@@ -14,14 +14,14 @@ declare(strict_types=1);
  *  @license    http://www.pimcore.org/license     GPLv3 and PCL
  */
 
-namespace Pimcore\Bundle\EcommerceFrameworkBundle\Model;
+namespace Catlyn\EcommerceBundle\Model;
 
-use Pimcore\Bundle\EcommerceFrameworkBundle\CoreExtensions\ObjectData\IndexFieldSelection;
+use Catlyn\EcommerceBundle\CoreExtensions\ObjectData\IndexFieldSelection;
 
 /**
  * Abstract base class for filter definition type field collections
  */
-abstract class AbstractFilterDefinitionType extends \Pimcore\Model\DataObject\Fieldcollection\Data\AbstractData
+abstract class AbstractFilterDefinitionType extends \Catlyn\Model\DataObject\Fieldcollection\Data\AbstractData
 {
     protected array $metaData = [];
 

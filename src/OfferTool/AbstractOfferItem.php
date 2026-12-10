@@ -14,25 +14,25 @@ declare(strict_types=1);
  *  @license    http://www.pimcore.org/license     GPLv3 and PCL
  */
 
-namespace Pimcore\Bundle\EcommerceFrameworkBundle\OfferTool;
+namespace Catlyn\EcommerceBundle\OfferTool;
 
-use Pimcore\Bundle\EcommerceFrameworkBundle\Exception\UnsupportedException;
-use Pimcore\Model\DataObject\Concrete;
+use Catlyn\EcommerceBundle\Exception\UnsupportedException;
+use Catlyn\Model\DataObject\Concrete;
 
 /**
- * Abstract base class for offer item pimcore objects
+ * Abstract base class for offer item catlyn objects
  */
 abstract class AbstractOfferItem extends Concrete
 {
     /**
      * @return AbstractOfferToolProduct|null
      */
-    abstract public function getProduct(): ?\Pimcore\Model\Element\AbstractElement;
+    abstract public function getProduct(): ?\Catlyn\Model\Element\AbstractElement;
 
     /**
      * @return $this
      */
-    abstract public function setProduct(?\Pimcore\Model\Element\AbstractElement $product): static;
+    abstract public function setProduct(?\Catlyn\Model\Element\AbstractElement $product): static;
 
     abstract public function getProductNumber(): ?string;
 

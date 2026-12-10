@@ -13,18 +13,18 @@
  *  @license    http://www.pimcore.org/license     GPLv3 and PCL
  */
 
-namespace Pimcore\Bundle\EcommerceFrameworkBundle\PricingManager\Rule\Listing;
+namespace Catlyn\EcommerceBundle\PricingManager\Rule\Listing;
 
-use Pimcore\Bundle\EcommerceFrameworkBundle\PricingManager\Rule\Listing;
+use Catlyn\EcommerceBundle\PricingManager\Rule\Listing;
 
 /**
  * @internal
  *
  * @property Listing $model
  */
-class Dao extends \Pimcore\Model\Listing\Dao\AbstractDao
+class Dao extends \Catlyn\Model\Listing\Dao\AbstractDao
 {
-    protected string $ruleClass = '\Pimcore\Bundle\EcommerceFrameworkBundle\PricingManager\Rule';
+    protected string $ruleClass = '\Catlyn\EcommerceBundle\PricingManager\Rule';
 
     public function load(): array
     {
@@ -33,7 +33,7 @@ class Dao extends \Pimcore\Model\Listing\Dao\AbstractDao
         // load objects
         $ruleIds = $this->db->fetchFirstColumn(
             'SELECT id FROM '
-            . \Pimcore\Bundle\EcommerceFrameworkBundle\PricingManager\Rule\Dao::TABLE_NAME
+            . \Catlyn\EcommerceBundle\PricingManager\Rule\Dao::TABLE_NAME
             . $this->getCondition() . $this->getOrder() . $this->getOffsetLimit(),
             $this->model->getConditionVariables(),
             $this->model->getConditionVariableTypes(),
@@ -63,7 +63,7 @@ class Dao extends \Pimcore\Model\Listing\Dao\AbstractDao
         try {
             return (int) $this->db->fetchOne(
                 'SELECT COUNT(*) FROM `'
-                . \Pimcore\Bundle\EcommerceFrameworkBundle\PricingManager\Rule\Dao::TABLE_NAME
+                . \Catlyn\EcommerceBundle\PricingManager\Rule\Dao::TABLE_NAME
                 . '`' . $this->getCondition(),
                 $this->model->getConditionVariables(),
                 $this->model->getConditionVariableTypes(),

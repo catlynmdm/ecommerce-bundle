@@ -10,24 +10,24 @@ $order = $manager->commitOrder();
 ```
 
 While committing the order, the checkout manager delegates it to the specified commit order processor implementation, 
-which needs to implement `\Pimcore\Bundle\EcommerceFrameworkBundle\CheckoutManager\CommitOrderProcessorInterface`.
+which needs to implement `\Catlyn\EcommerceBundle\CheckoutManager\CommitOrderProcessorInterface`.
  
 This is the place where all functionality for committing the order (e.g. sending orders to erp systems, sending order 
 confirmation mails, ...) is located. 
 
-The default implementation `\Pimcore\Bundle\EcommerceFrameworkBundle\CheckoutManager\V7\CommitOrderProcessor` provides 
-basic functionality like creating a Pimcore order object and sending an order confirmation mail.
+The default implementation `\Catlyn\EcommerceBundle\CheckoutManager\V7\CommitOrderProcessor` provides 
+basic functionality like creating a Catlyn order object and sending an order confirmation mail.
 
-Order creation itself is delegated to the `\Pimcore\Bundle\EcommerceFrameworkBundle\OrderManager\OrderManagerInterface`.
+Order creation itself is delegated to the `\Catlyn\EcommerceBundle\OrderManager\OrderManagerInterface`.
  
  
 ## Typically needed Custom Extensions
 
 In simple use cases a project specific implementation needs 
 
-* ...to extend `\Pimcore\Bundle\EcommerceFrameworkBundle\OrderManager\V7\OrderManager` and overwrite the method `applyCustomCheckoutDataToOrder` 
+* ...to extend `\Catlyn\EcommerceBundle\OrderManager\V7\OrderManager` and overwrite the method `applyCustomCheckoutDataToOrder` 
   to add additional custom fields to the order object and 
-* ...to extend `\Pimcore\Bundle\EcommerceFrameworkBundle\CheckoutManager\V7\CommitOrderProcessor` and overwrite the method 
+* ...to extend `\Catlyn\EcommerceBundle\CheckoutManager\V7\CommitOrderProcessor` and overwrite the method 
   `processOrder` where website specific functionality is integrated (sending orders to erp systems, ...).
 
 See following examples for details. 
@@ -41,7 +41,7 @@ A simple implementation of `App\Ecommerce\Order\OrderManager` could look like:
 ```php
 <?php
 
-class OrderManager extends \Pimcore\Bundle\EcommerceFrameworkBundle\OrderManager\V7\OrderManager
+class OrderManager extends \Catlyn\EcommerceBundle\OrderManager\V7\OrderManager
 {
     /**
      * @throws InvalidConfigException

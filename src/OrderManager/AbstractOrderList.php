@@ -14,9 +14,9 @@ declare(strict_types=1);
  *  @license    http://www.pimcore.org/license     GPLv3 and PCL
  */
 
-namespace Pimcore\Bundle\EcommerceFrameworkBundle\OrderManager;
+namespace Catlyn\EcommerceBundle\OrderManager;
 
-use Pimcore\Bundle\EcommerceFrameworkBundle\Model\AbstractOrder;
+use Catlyn\EcommerceBundle\Model\AbstractOrder;
 
 abstract class AbstractOrderList implements OrderListInterface
 {
@@ -81,7 +81,7 @@ abstract class AbstractOrderList implements OrderListInterface
     {
         if ($this->list === null) {
             // load
-            $conn = \Pimcore\Db::getConnection();
+            $conn = \Catlyn\Db::getConnection();
             $queryBuilder = $this->getQueryBuilder();
             $this->list = new \ArrayIterator($conn->fetchAllAssociative((string) $queryBuilder, $queryBuilder->getParameters(), $queryBuilder->getParameterTypes()));
             $this->rowCount = (int)$conn->fetchOne('SELECT FOUND_ROWS()');

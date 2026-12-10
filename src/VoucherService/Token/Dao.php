@@ -13,27 +13,27 @@
  *  @license    http://www.pimcore.org/license     GPLv3 and PCL
  */
 
-namespace Pimcore\Bundle\EcommerceFrameworkBundle\VoucherService\Token;
+namespace Catlyn\EcommerceBundle\VoucherService\Token;
 
 // TODO - Log Errors
 
-use Pimcore\Bundle\EcommerceFrameworkBundle\CartManager\CartInterface;
-use Pimcore\Bundle\EcommerceFrameworkBundle\VoucherService\Reservation;
-use Pimcore\Bundle\EcommerceFrameworkBundle\VoucherService\Token;
-use Pimcore\Model\Exception\NotFoundException;
+use Catlyn\EcommerceBundle\CartManager\CartInterface;
+use Catlyn\EcommerceBundle\VoucherService\Reservation;
+use Catlyn\EcommerceBundle\VoucherService\Token;
+use Catlyn\Model\Exception\NotFoundException;
 
 /**
  * @internal
  *
  * @property Token $model
  */
-class Dao extends \Pimcore\Model\Dao\AbstractDao
+class Dao extends \Catlyn\Model\Dao\AbstractDao
 {
     public const TABLE_NAME = 'ecommerceframework_vouchertoolkit_tokens';
 
     public function __construct()
     {
-        $this->db = \Pimcore\Db::get();
+        $this->db = \Catlyn\Db::get();
     }
 
     /**

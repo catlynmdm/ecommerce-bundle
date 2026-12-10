@@ -11,61 +11,61 @@ services:
     #
     # CONFIGURATIONS
     #
-    Pimcore\Bundle\EcommerceFrameworkBundle\IndexService\Config\AttributeFactory:
+    Catlyn\EcommerceBundle\IndexService\Config\AttributeFactory:
         arguments:
-            $getters: '@pimcore_ecommerce.locator.index_service.getters'
-            $interpreters: '@pimcore_ecommerce.locator.index_service.interpreters'
+            $getters: '@catlyn_ecommerce.locator.index_service.getters'
+            $interpreters: '@catlyn_ecommerce.locator.index_service.interpreters'
 
     # abstract configuration definition - arguments will be injected from configuration values
-    Pimcore\Bundle\EcommerceFrameworkBundle\IndexService\Config\AbstractConfig:
+    Catlyn\EcommerceBundle\IndexService\Config\AbstractConfig:
         abstract: true
         arguments:
             $tenantName: ~
-            $attributeFactory: '@Pimcore\Bundle\EcommerceFrameworkBundle\IndexService\Config\AttributeFactory'
+            $attributeFactory: '@Catlyn\EcommerceBundle\IndexService\Config\AttributeFactory'
 
-    Pimcore\Bundle\EcommerceFrameworkBundle\IndexService\Config\DefaultMysql:
-        parent: Pimcore\Bundle\EcommerceFrameworkBundle\IndexService\Config\AbstractConfig
+    Catlyn\EcommerceBundle\IndexService\Config\DefaultMysql:
+        parent: Catlyn\EcommerceBundle\IndexService\Config\AbstractConfig
 
-    Pimcore\Bundle\EcommerceFrameworkBundle\IndexService\Config\DefaultMysqlSubTenantConfig:
-        parent: Pimcore\Bundle\EcommerceFrameworkBundle\IndexService\Config\AbstractConfig
+    Catlyn\EcommerceBundle\IndexService\Config\DefaultMysqlSubTenantConfig:
+        parent: Catlyn\EcommerceBundle\IndexService\Config\AbstractConfig
         arguments:
-            $environment: '@pimcore_ecommerce.environment'
+            $environment: '@catlyn_ecommerce.environment'
             $db: '@doctrine.dbal.default_connection'
 
-    Pimcore\Bundle\EcommerceFrameworkBundle\IndexService\Config\OptimizedMysql:
-        parent: Pimcore\Bundle\EcommerceFrameworkBundle\IndexService\Config\AbstractConfig
+    Catlyn\EcommerceBundle\IndexService\Config\OptimizedMysql:
+        parent: Catlyn\EcommerceBundle\IndexService\Config\AbstractConfig
 
-    Pimcore\Bundle\EcommerceFrameworkBundle\IndexService\Config\ElasticSearch:
-        parent: Pimcore\Bundle\EcommerceFrameworkBundle\IndexService\Config\AbstractConfig
+    Catlyn\EcommerceBundle\IndexService\Config\ElasticSearch:
+        parent: Catlyn\EcommerceBundle\IndexService\Config\AbstractConfig
 
-    Pimcore\Bundle\EcommerceFrameworkBundle\IndexService\Config\DefaultFindologic:
-        parent: Pimcore\Bundle\EcommerceFrameworkBundle\IndexService\Config\AbstractConfig
+    Catlyn\EcommerceBundle\IndexService\Config\DefaultFindologic:
+        parent: Catlyn\EcommerceBundle\IndexService\Config\AbstractConfig
 
-    Pimcore\Bundle\EcommerceFrameworkBundle\IndexService\Config\OpenSearch:
-        parent: Pimcore\Bundle\EcommerceFrameworkBundle\IndexService\Config\AbstractConfig
+    Catlyn\EcommerceBundle\IndexService\Config\OpenSearch:
+        parent: Catlyn\EcommerceBundle\IndexService\Config\AbstractConfig
 
     #
     # WORKERS
     #
 
     # abstract worker definition - arguments will be injected from configuration values
-    Pimcore\Bundle\EcommerceFrameworkBundle\IndexService\Worker\AbstractWorker:
+    Catlyn\EcommerceBundle\IndexService\Worker\AbstractWorker:
         abstract: true
         arguments:
             $tenantConfig: ~ # will be injected from configuration
             $db: '@doctrine.dbal.default_connection'
 
-    Pimcore\Bundle\EcommerceFrameworkBundle\IndexService\Worker\DefaultMysql:
-        parent: Pimcore\Bundle\EcommerceFrameworkBundle\IndexService\Worker\AbstractWorker
+    Catlyn\EcommerceBundle\IndexService\Worker\DefaultMysql:
+        parent: Catlyn\EcommerceBundle\IndexService\Worker\AbstractWorker
 
-    Pimcore\Bundle\EcommerceFrameworkBundle\IndexService\Worker\OptimizedMysql:
-        parent: Pimcore\Bundle\EcommerceFrameworkBundle\IndexService\Worker\AbstractWorker
+    Catlyn\EcommerceBundle\IndexService\Worker\OptimizedMysql:
+        parent: Catlyn\EcommerceBundle\IndexService\Worker\AbstractWorker
 
-    Pimcore\Bundle\EcommerceFrameworkBundle\IndexService\Worker\ElasticSearch\DefaultElasticSearch8:
-        parent: Pimcore\Bundle\EcommerceFrameworkBundle\IndexService\Worker\AbstractWorker
+    Catlyn\EcommerceBundle\IndexService\Worker\ElasticSearch\DefaultElasticSearch8:
+        parent: Catlyn\EcommerceBundle\IndexService\Worker\AbstractWorker
 
-    Pimcore\Bundle\EcommerceFrameworkBundle\IndexService\Worker\DefaultFindologic:
-        parent: Pimcore\Bundle\EcommerceFrameworkBundle\IndexService\Worker\AbstractWorker
+    Catlyn\EcommerceBundle\IndexService\Worker\DefaultFindologic:
+        parent: Catlyn\EcommerceBundle\IndexService\Worker\AbstractWorker
 
-    Pimcore\Bundle\EcommerceFrameworkBundle\IndexService\Worker\OpenSearch\DefaultOpenSearch:
-        parent: Pimcore\Bundle\EcommerceFrameworkBundle\IndexService\Worker\AbstractWorker
+    Catlyn\EcommerceBundle\IndexService\Worker\OpenSearch\DefaultOpenSearch:
+        parent: Catlyn\EcommerceBundle\IndexService\Worker\AbstractWorker

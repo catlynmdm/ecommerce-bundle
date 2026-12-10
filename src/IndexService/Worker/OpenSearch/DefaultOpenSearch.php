@@ -14,10 +14,10 @@ declare(strict_types=1);
  *  @license    http://www.pimcore.org/license     GPLv3 and PCL
  */
 
-namespace Pimcore\Bundle\EcommerceFrameworkBundle\IndexService\Worker\OpenSearch;
+namespace Catlyn\EcommerceBundle\IndexService\Worker\OpenSearch;
 
-use Pimcore\Bundle\EcommerceFrameworkBundle\IndexService\ProductList\OpenSearch\DefaultOpenSearch as ProductList;
-use Pimcore\Bundle\EcommerceFrameworkBundle\IndexService\ProductList\ProductListInterface;
+use Catlyn\EcommerceBundle\IndexService\ProductList\OpenSearch\DefaultOpenSearch as ProductList;
+use Catlyn\EcommerceBundle\IndexService\ProductList\ProductListInterface;
 
 class DefaultOpenSearch extends AbstractOpenSearch
 {

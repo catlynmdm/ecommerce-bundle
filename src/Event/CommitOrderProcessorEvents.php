@@ -14,56 +14,56 @@ declare(strict_types=1);
  *  @license    http://www.pimcore.org/license     GPLv3 and PCL
  */
 
-namespace Pimcore\Bundle\EcommerceFrameworkBundle\Event;
+namespace Catlyn\EcommerceBundle\Event;
 
 final class CommitOrderProcessorEvents
 {
     /**
-     * @Event("Pimcore\Bundle\EcommerceFrameworkBundle\Event\Model\CommitOrderProcessorEvent")
+     * @Event("Catlyn\EcommerceBundle\Event\Model\CommitOrderProcessorEvent")
      *
      * @var string
      */
-    const PRE_COMMIT_ORDER_PAYMENT = 'pimcore.ecommerce.commitorderprocessor.preCommitOrderPayment';
+    const PRE_COMMIT_ORDER_PAYMENT = 'catlyn.ecommerce.commitorderprocessor.preCommitOrderPayment';
 
     /**
-     * @Event("Pimcore\Bundle\EcommerceFrameworkBundle\Event\Model\CommitOrderProcessorEvent")
+     * @Event("Catlyn\EcommerceBundle\Event\Model\CommitOrderProcessorEvent")
      *
      * @var string
      */
-    const POST_COMMIT_ORDER_PAYMENT = 'pimcore.ecommerce.commitorderprocessor.postCommitOrderPayment';
+    const POST_COMMIT_ORDER_PAYMENT = 'catlyn.ecommerce.commitorderprocessor.postCommitOrderPayment';
 
     /**
-     * @Event("Pimcore\Bundle\EcommerceFrameworkBundle\Event\Model\CommitOrderProcessorEvent")
+     * @Event("Catlyn\EcommerceBundle\Event\Model\CommitOrderProcessorEvent")
      *
      * @var string
      */
-    const PRE_COMMIT_ORDER = 'pimcore.ecommerce.commitorderprocessor.preCommitOrder';
+    const PRE_COMMIT_ORDER = 'catlyn.ecommerce.commitorderprocessor.preCommitOrder';
 
     /**
-     * @Event("Pimcore\Bundle\EcommerceFrameworkBundle\Event\Model\CommitOrderProcessorEvent")
+     * @Event("Catlyn\EcommerceBundle\Event\Model\CommitOrderProcessorEvent")
      *
      * @var string
      */
-    const POST_COMMIT_ORDER = 'pimcore.ecommerce.commitorderprocessor.postCommitOrder';
+    const POST_COMMIT_ORDER = 'catlyn.ecommerce.commitorderprocessor.postCommitOrder';
 
     /**
-     * @Event("Pimcore\Bundle\EcommerceFrameworkBundle\Event\Model\CommitOrderProcessorEvent")
+     * @Event("Catlyn\EcommerceBundle\Event\Model\CommitOrderProcessorEvent")
      *
      * @var string
      */
-    const PRE_CLEANUP_PENDING_ORDER = 'pimcore.ecommerce.commitorderprocessor.preCleanupPendingOrder';
+    const PRE_CLEANUP_PENDING_ORDER = 'catlyn.ecommerce.commitorderprocessor.preCleanupPendingOrder';
 
     /**
-     * @Event("Pimcore\Bundle\EcommerceFrameworkBundle\Event\Model\CommitOrderProcessorEvent")
+     * @Event("Catlyn\EcommerceBundle\Event\Model\CommitOrderProcessorEvent")
      *
      * @var string
      */
-    const PRE_CLEANUP_PENDING_PAYMENT = 'pimcore.ecommerce.commitorderprocessor.preCleanupPendingPayment';
+    const PRE_CLEANUP_PENDING_PAYMENT = 'catlyn.ecommerce.commitorderprocessor.preCleanupPendingPayment';
 
     /**
-     * @Event("Pimcore\Bundle\EcommerceFrameworkBundle\Event\Model\SendConfirmationMailEvent")
+     * @Event("Catlyn\EcommerceBundle\Event\Model\SendConfirmationMailEvent")
      *
      * @var string
      */
-    const SEND_CONFIRMATION_MAILS = 'pimcore.ecommerce.commitorderprocessor.sendConfirmationMails';
+    const SEND_CONFIRMATION_MAILS = 'catlyn.ecommerce.commitorderprocessor.sendConfirmationMails';
 }

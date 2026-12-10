@@ -14,10 +14,10 @@ declare(strict_types=1);
  *  @license    http://www.pimcore.org/license     GPLv3 and PCL
  */
 
-namespace Pimcore\Bundle\EcommerceFrameworkBundle\PricingManager\Action;
+namespace Catlyn\EcommerceBundle\PricingManager\Action;
 
-use Pimcore\Bundle\EcommerceFrameworkBundle\PricingManager\ActionInterface;
-use Pimcore\Bundle\EcommerceFrameworkBundle\PricingManager\EnvironmentInterface;
+use Catlyn\EcommerceBundle\PricingManager\ActionInterface;
+use Catlyn\EcommerceBundle\PricingManager\EnvironmentInterface;
 
 /**
  * Interface to identify actions that apply pricing actions on product level

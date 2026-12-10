@@ -14,23 +14,23 @@ declare(strict_types=1);
  *  @license    http://www.pimcore.org/license     GPLv3 and PCL
  */
 
-namespace Pimcore\Bundle\EcommerceFrameworkBundle\VoucherService\TokenManager;
+namespace Catlyn\EcommerceBundle\VoucherService\TokenManager;
 
 use Knp\Component\Pager\PaginatorInterface;
-use Pimcore\Bundle\EcommerceFrameworkBundle\CartManager\CartInterface;
-use Pimcore\Bundle\EcommerceFrameworkBundle\Exception\InvalidConfigException;
-use Pimcore\Bundle\EcommerceFrameworkBundle\Exception\VoucherServiceException;
-use Pimcore\Bundle\EcommerceFrameworkBundle\Model\AbstractOrder;
-use Pimcore\Bundle\EcommerceFrameworkBundle\Model\AbstractVoucherTokenType;
-use Pimcore\Bundle\EcommerceFrameworkBundle\VoucherService\Reservation;
-use Pimcore\Bundle\EcommerceFrameworkBundle\VoucherService\Statistic;
-use Pimcore\Bundle\EcommerceFrameworkBundle\VoucherService\Token;
-use Pimcore\Logger;
-use Pimcore\Model\DataObject\Fieldcollection\Data\VoucherTokenTypeSingle;
-use Pimcore\Model\DataObject\OnlineShopVoucherToken;
+use Catlyn\EcommerceBundle\CartManager\CartInterface;
+use Catlyn\EcommerceBundle\Exception\InvalidConfigException;
+use Catlyn\EcommerceBundle\Exception\VoucherServiceException;
+use Catlyn\EcommerceBundle\Model\AbstractOrder;
+use Catlyn\EcommerceBundle\Model\AbstractVoucherTokenType;
+use Catlyn\EcommerceBundle\VoucherService\Reservation;
+use Catlyn\EcommerceBundle\VoucherService\Statistic;
+use Catlyn\EcommerceBundle\VoucherService\Token;
+use Catlyn\Logger;
+use Catlyn\Model\DataObject\Fieldcollection\Data\VoucherTokenTypeSingle;
+use Catlyn\Model\DataObject\OnlineShopVoucherToken;
 
 /**
- * @property \Pimcore\Model\DataObject\Fieldcollection\Data\VoucherTokenTypeSingle $configuration
+ * @property \Catlyn\Model\DataObject\Fieldcollection\Data\VoucherTokenTypeSingle $configuration
  */
 class Single extends AbstractTokenManager implements ExportableTokenManagerInterface
 {
@@ -40,7 +40,7 @@ class Single extends AbstractTokenManager implements ExportableTokenManagerInter
     {
         parent::__construct($configuration);
         if ($configuration instanceof VoucherTokenTypeSingle) {
-            $this->template = '@PimcoreEcommerceFramework/voucher/voucher_code_tab_single.html.twig';
+            $this->template = '@CatlynEcommerce/voucher/voucher_code_tab_single.html.twig';
         } else {
             throw new InvalidConfigException('Invalid Configuration Class for type VoucherTokenTypeSingle.');
         }
@@ -134,7 +134,7 @@ class Single extends AbstractTokenManager implements ExportableTokenManagerInter
      */
     public function insertOrUpdateVoucherSeries(): bool|string|array
     {
-        $db = \Pimcore\Db::get();
+        $db = \Catlyn\Db::get();
 
         try {
             $query =
@@ -203,15 +203,15 @@ class Single extends AbstractTokenManager implements ExportableTokenManagerInter
         if ($token = Token::getByCode($code)) {
             if ($token->check((int)$this->configuration->getUsages(), true)) {
                 if ($token->apply()) {
-                    $orderToken = \Pimcore\Model\DataObject\OnlineShopVoucherToken::getByToken($code, 1);
-                    if (!$orderToken instanceof \Pimcore\Model\DataObject\OnlineShopVoucherToken) {
-                        $orderToken = new \Pimcore\Model\DataObject\OnlineShopVoucherToken();
+                    $orderToken = \Catlyn\Model\DataObject\OnlineShopVoucherToken::getByToken($code, 1);
+                    if (!$orderToken instanceof \Catlyn\Model\DataObject\OnlineShopVoucherToken) {
+                        $orderToken = new \Catlyn\Model\DataObject\OnlineShopVoucherToken();
                         $orderToken->setTokenId($token->getId());
                         $orderToken->setToken($token->getToken());
-                        $series = \Pimcore\Model\DataObject\OnlineShopVoucherSeries::getById($token->getVoucherSeriesId());
+                        $series = \Catlyn\Model\DataObject\OnlineShopVoucherSeries::getById($token->getVoucherSeriesId());
                         $orderToken->setVoucherSeries($series);
                         $orderToken->setParent($series);        // TODO set correct parent for applied tokens
-                        $orderToken->setKey(\Pimcore\File::getValidFilename($token->getToken()));
+                        $orderToken->setKey(\Catlyn\File::getValidFilename($token->getToken()));
                         $orderToken->setPublished(true);
                         $orderToken->save();
                     }

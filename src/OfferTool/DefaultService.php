@@ -14,19 +14,19 @@ declare(strict_types=1);
  *  @license    http://www.pimcore.org/license     GPLv3 and PCL
  */
 
-namespace Pimcore\Bundle\EcommerceFrameworkBundle\OfferTool;
+namespace Catlyn\EcommerceBundle\OfferTool;
 
 use Carbon\Carbon;
 use Carbon\CarbonImmutable;
-use Pimcore\Bundle\EcommerceFrameworkBundle\CartManager\CartInterface;
-use Pimcore\Bundle\EcommerceFrameworkBundle\CartManager\CartItemInterface;
-use Pimcore\Bundle\EcommerceFrameworkBundle\Factory;
-use Pimcore\Bundle\EcommerceFrameworkBundle\Model\CheckoutableInterface;
-use Pimcore\Bundle\EcommerceFrameworkBundle\Model\ProductInterface;
-use Pimcore\Bundle\EcommerceFrameworkBundle\Type\Decimal;
-use Pimcore\Model\DataObject\AbstractObject;
-use Pimcore\Model\DataObject\Folder;
-use Pimcore\Model\DataObject\Service;
+use Catlyn\EcommerceBundle\CartManager\CartInterface;
+use Catlyn\EcommerceBundle\CartManager\CartItemInterface;
+use Catlyn\EcommerceBundle\Factory;
+use Catlyn\EcommerceBundle\Model\CheckoutableInterface;
+use Catlyn\EcommerceBundle\Model\ProductInterface;
+use Catlyn\EcommerceBundle\Type\Decimal;
+use Catlyn\Model\DataObject\AbstractObject;
+use Catlyn\Model\DataObject\Folder;
+use Catlyn\Model\DataObject\Service;
 
 class DefaultService implements ServiceInterface
 {
@@ -59,7 +59,7 @@ class DefaultService implements ServiceInterface
             }, $parentFolderPath);
         } else {
             trigger_deprecation(
-                'pimcore/ecommerce-framework-bundle',
+                'catlyn/ecommerce-framework-bundle',
                 '1.1',
                 'Please use `offer_parent_path` instead of `offer_tool:order_storage:parent_folder_path`, as strftime() is deprecated.'
             );
@@ -250,8 +250,8 @@ class DefaultService implements ServiceInterface
     {
         $env = Factory::getInstance()->getEnvironment();
 
-        if (@class_exists('\Pimcore\Model\DataObject\Customer')) {
-            $customer = \Pimcore\Model\DataObject\Customer::getById($env->getCurrentUserId());
+        if (@class_exists('\Catlyn\Model\DataObject\Customer')) {
+            $customer = \Catlyn\Model\DataObject\Customer::getById($env->getCurrentUserId());
             $offer->setCustomer($customer);
         }
 

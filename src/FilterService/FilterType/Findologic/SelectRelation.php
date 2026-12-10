@@ -14,16 +14,16 @@ declare(strict_types=1);
  *  @license    http://www.pimcore.org/license     GPLv3 and PCL
  */
 
-namespace Pimcore\Bundle\EcommerceFrameworkBundle\FilterService\FilterType\Findologic;
+namespace Catlyn\EcommerceBundle\FilterService\FilterType\Findologic;
 
-use Pimcore\Bundle\EcommerceFrameworkBundle\FilterService\FilterType\AbstractFilterType;
-use Pimcore\Bundle\EcommerceFrameworkBundle\IndexService\ProductList\ProductListInterface;
-use Pimcore\Bundle\EcommerceFrameworkBundle\Model\AbstractFilterDefinitionType;
-use Pimcore\Logger;
-use Pimcore\Model\DataObject;
-use Pimcore\Model\DataObject\Fieldcollection\Data\FilterRelation;
+use Catlyn\EcommerceBundle\FilterService\FilterType\AbstractFilterType;
+use Catlyn\EcommerceBundle\IndexService\ProductList\ProductListInterface;
+use Catlyn\EcommerceBundle\Model\AbstractFilterDefinitionType;
+use Catlyn\Logger;
+use Catlyn\Model\DataObject;
+use Catlyn\Model\DataObject\Fieldcollection\Data\FilterRelation;
 
-class SelectRelation extends \Pimcore\Bundle\EcommerceFrameworkBundle\FilterService\FilterType\SelectRelation
+class SelectRelation extends \Catlyn\EcommerceBundle\FilterService\FilterType\SelectRelation
 {
     public function prepareGroupByValues(AbstractFilterDefinitionType $filterDefinition, ProductListInterface $productList): void
     {

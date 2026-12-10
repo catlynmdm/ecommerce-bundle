@@ -14,13 +14,13 @@ declare(strict_types=1);
  *  @license    http://www.pimcore.org/license     GPLv3 and PCL
  */
 
-namespace Pimcore\Bundle\EcommerceFrameworkBundle\PaymentManager\V7\Payment;
+namespace Catlyn\EcommerceBundle\PaymentManager\V7\Payment;
 
-use Pimcore\Bundle\EcommerceFrameworkBundle\OrderManager\OrderAgentInterface;
-use Pimcore\Bundle\EcommerceFrameworkBundle\PaymentManager\StatusInterface;
-use Pimcore\Bundle\EcommerceFrameworkBundle\PaymentManager\V7\Payment\StartPaymentRequest\AbstractRequest;
-use Pimcore\Bundle\EcommerceFrameworkBundle\PaymentManager\V7\Payment\StartPaymentResponse\StartPaymentResponseInterface;
-use Pimcore\Bundle\EcommerceFrameworkBundle\PriceSystem\PriceInterface;
+use Catlyn\EcommerceBundle\OrderManager\OrderAgentInterface;
+use Catlyn\EcommerceBundle\PaymentManager\StatusInterface;
+use Catlyn\EcommerceBundle\PaymentManager\V7\Payment\StartPaymentRequest\AbstractRequest;
+use Catlyn\EcommerceBundle\PaymentManager\V7\Payment\StartPaymentResponse\StartPaymentResponseInterface;
+use Catlyn\EcommerceBundle\PriceSystem\PriceInterface;
 
 interface PaymentInterface
 {

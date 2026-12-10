@@ -4,7 +4,7 @@ Basically OpenSearch worker works as described in the [optimized architecture](.
 ## Installation
 
 ### OpenSearch
-To work properly Pimcore requires the OpenSearch client, install them with: `composer require pimcore/opensearch-client`.
+To work properly Catlyn requires the OpenSearch client, install them with: `composer require catlyn/opensearch-client`.
 
 ## Index Configuration
 OpenSearch provides a couple of additional configuration options for the index to utilize OpenSearch features. 
@@ -33,5 +33,5 @@ For details see [Filter Classification Store](../../../07_Filter_Service/03_Elas
 in Filter Service documentation. 
 
 ## Synonyms 
-Pimcore provides an out-of-the box integration for synonyms in OpenSearch. 
+Catlyn provides an out-of-the box integration for synonyms in OpenSearch. 
 See [Synonyms](./02_Synonyms.md) for details. 

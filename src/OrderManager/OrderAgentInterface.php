@@ -14,17 +14,17 @@ declare(strict_types=1);
  *  @license    http://www.pimcore.org/license     GPLv3 and PCL
  */
 
-namespace Pimcore\Bundle\EcommerceFrameworkBundle\OrderManager;
+namespace Catlyn\EcommerceBundle\OrderManager;
 
-use Pimcore\Bundle\EcommerceFrameworkBundle\Exception\UnsupportedException;
-use Pimcore\Bundle\EcommerceFrameworkBundle\Model\AbstractOrder;
-use Pimcore\Bundle\EcommerceFrameworkBundle\Model\AbstractOrder as Order;
-use Pimcore\Bundle\EcommerceFrameworkBundle\Model\AbstractOrderItem as OrderItem;
-use Pimcore\Bundle\EcommerceFrameworkBundle\Model\AbstractPaymentInformation;
-use Pimcore\Bundle\EcommerceFrameworkBundle\Model\Currency;
-use Pimcore\Bundle\EcommerceFrameworkBundle\PaymentManager\StatusInterface;
-use Pimcore\Bundle\EcommerceFrameworkBundle\PaymentManager\V7\Payment\PaymentInterface;
-use Pimcore\Model\Element\Note;
+use Catlyn\EcommerceBundle\Exception\UnsupportedException;
+use Catlyn\EcommerceBundle\Model\AbstractOrder;
+use Catlyn\EcommerceBundle\Model\AbstractOrder as Order;
+use Catlyn\EcommerceBundle\Model\AbstractOrderItem as OrderItem;
+use Catlyn\EcommerceBundle\Model\AbstractPaymentInformation;
+use Catlyn\EcommerceBundle\Model\Currency;
+use Catlyn\EcommerceBundle\PaymentManager\StatusInterface;
+use Catlyn\EcommerceBundle\PaymentManager\V7\Payment\PaymentInterface;
+use Catlyn\Model\Element\Note;
 
 interface OrderAgentInterface
 {

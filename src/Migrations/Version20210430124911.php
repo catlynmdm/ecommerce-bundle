@@ -15,12 +15,12 @@ declare(strict_types=1);
  *  @license    http://www.pimcore.org/license     GPLv3 and PCL
  */
 
-namespace Pimcore\Bundle\EcommerceFrameworkBundle\Migrations;
+namespace Catlyn\EcommerceBundle\Migrations;
 
 use Doctrine\DBAL\Schema\Schema;
 use Doctrine\Migrations\AbstractMigration;
-use Pimcore\Bundle\EcommerceFrameworkBundle\CartManager\CartItem;
-use Pimcore\Db;
+use Catlyn\EcommerceBundle\CartManager\CartItem;
+use Catlyn\Db;
 
 final class Version20210430124911 extends AbstractMigration
 {

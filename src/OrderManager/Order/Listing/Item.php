@@ -14,13 +14,13 @@ declare(strict_types=1);
  *  @license    http://www.pimcore.org/license     GPLv3 and PCL
  */
 
-namespace Pimcore\Bundle\EcommerceFrameworkBundle\OrderManager\Order\Listing;
+namespace Catlyn\EcommerceBundle\OrderManager\Order\Listing;
 
-use Pimcore\Bundle\EcommerceFrameworkBundle\Model\AbstractOrder as Order;
-use Pimcore\Bundle\EcommerceFrameworkBundle\Model\AbstractOrderItem as OrderItem;
-use Pimcore\Bundle\EcommerceFrameworkBundle\OrderManager\AbstractOrderListItem;
-use Pimcore\Bundle\EcommerceFrameworkBundle\OrderManager\OrderListItemInterface;
-use Pimcore\Model\DataObject\Concrete;
+use Catlyn\EcommerceBundle\Model\AbstractOrder as Order;
+use Catlyn\EcommerceBundle\Model\AbstractOrderItem as OrderItem;
+use Catlyn\EcommerceBundle\OrderManager\AbstractOrderListItem;
+use Catlyn\EcommerceBundle\OrderManager\OrderListItemInterface;
+use Catlyn\Model\DataObject\Concrete;
 
 class Item extends AbstractOrderListItem implements OrderListItemInterface
 {

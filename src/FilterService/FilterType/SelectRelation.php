@@ -14,15 +14,15 @@ declare(strict_types=1);
  *  @license    http://www.pimcore.org/license     GPLv3 and PCL
  */
 
-namespace Pimcore\Bundle\EcommerceFrameworkBundle\FilterService\FilterType;
+namespace Catlyn\EcommerceBundle\FilterService\FilterType;
 
-use Pimcore\Bundle\EcommerceFrameworkBundle\IndexService\ProductList\ProductListInterface;
-use Pimcore\Bundle\EcommerceFrameworkBundle\Model\AbstractFilterDefinitionType;
-use Pimcore\Db;
-use Pimcore\Logger;
-use Pimcore\Model\DataObject;
-use Pimcore\Model\DataObject\Fieldcollection\Data\FilterRelation;
-use Pimcore\Model\DataObject\Folder;
+use Catlyn\EcommerceBundle\IndexService\ProductList\ProductListInterface;
+use Catlyn\EcommerceBundle\Model\AbstractFilterDefinitionType;
+use Catlyn\Db;
+use Catlyn\Logger;
+use Catlyn\Model\DataObject;
+use Catlyn\Model\DataObject\Fieldcollection\Data\FilterRelation;
+use Catlyn\Model\DataObject\Folder;
 
 class SelectRelation extends AbstractFilterType
 {

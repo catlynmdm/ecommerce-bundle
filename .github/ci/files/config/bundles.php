@@ -1,6 +1,6 @@
 <?php
 
 return [
-    "Pimcore\\Bundle\\AdminBundle\\PimcoreAdminBundle" => ['all' => true],
-    "Pimcore\\Bundle\\EcommerceFrameworkBundle\\PimcoreEcommerceFrameworkBundle" =>  ['all' => true],
+    "Catlyn\\Bundle\\AdminBundle\\CatlynAdminBundle" => ['all' => true],
+    "Catlyn\\EcommerceBundle\\CatlynEcommerceBundle" =>  ['all' => true],
 ];

@@ -15,9 +15,9 @@ declare(strict_types=1);
  *  @license    http://www.pimcore.org/license     GPLv3 and PCL
  */
 
-namespace Pimcore\Bundle\EcommerceFrameworkBundle\CartManager;
+namespace Catlyn\EcommerceBundle\CartManager;
 
-use Pimcore\Bundle\EcommerceFrameworkBundle\EnvironmentInterface;
+use Catlyn\EcommerceBundle\EnvironmentInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 
 class CartPriceCalculatorFactory implements CartPriceCalculatorFactoryInterface

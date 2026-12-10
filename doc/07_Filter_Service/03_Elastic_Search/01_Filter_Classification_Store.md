@@ -7,13 +7,13 @@ To do so, follow these steps
 
 ### 1) Index Definition
 
-Pimcore ships with a special interpreter to load all classification store attributes to the index. To use this interpreter
+Catlyn ships with a special interpreter to load all classification store attributes to the index. To use this interpreter
 add following attribute configuration into your index definition:  
 
 ```yml
 some_field_name:
     fieldname: 'my_classification_store_field_name'
-    interpreter: Pimcore\Bundle\EcommerceFrameworkBundle\IndexService\Interpreter\DefaultClassificationStore
+    interpreter: Catlyn\EcommerceBundle\IndexService\Interpreter\DefaultClassificationStore
     filtergroup: classificationstore
     options:
         mapping:
@@ -72,7 +72,7 @@ with elasticsearch, it is not activated by default. Following steps are necessar
 
 ```yml
 FilteSelectClsStoreAttributes:
-    filter_type_id: Pimcore\Bundle\EcommerceFrameworkBundle\FilterService\FilterType\ElasticSearch\SelectClassificationStoreAttributes
+    filter_type_id: Catlyn\EcommerceBundle\FilterService\FilterType\ElasticSearch\SelectClassificationStoreAttributes
     template: 'product/filters/nested_attributes.html.twig'
 ```
 

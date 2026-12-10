@@ -15,23 +15,23 @@ declare(strict_types=1);
  *  @license    http://www.pimcore.org/license     GPLv3 and PCL
  */
 
-namespace Pimcore\Bundle\EcommerceFrameworkBundle\EventListener\Frontend;
+namespace Catlyn\EcommerceBundle\EventListener\Frontend;
 
-use Pimcore\Bundle\CoreBundle\EventListener\Traits\PimcoreContextAwareTrait;
-use Pimcore\Bundle\CoreBundle\EventListener\Traits\PreviewRequestTrait;
-use Pimcore\Bundle\CoreBundle\EventListener\Traits\ResponseInjectionTrait;
-use Pimcore\Bundle\EcommerceFrameworkBundle\Tracking\Tracker\GoogleTagManager;
-use Pimcore\Bundle\EcommerceFrameworkBundle\Tracking\TrackingManager;
-use Pimcore\Bundle\GoogleMarketingBundle\Event\GoogleTagManagerEvents;
-use Pimcore\Bundle\GoogleMarketingBundle\Model\Event\TagManager\CodeEvent;
-use Pimcore\Bundle\GoogleMarketingBundle\Tracker\Tracker;
+use Catlyn\Bundle\CoreBundle\EventListener\Traits\CatlynContextAwareTrait;
+use Catlyn\Bundle\CoreBundle\EventListener\Traits\PreviewRequestTrait;
+use Catlyn\Bundle\CoreBundle\EventListener\Traits\ResponseInjectionTrait;
+use Catlyn\EcommerceBundle\Tracking\Tracker\GoogleTagManager;
+use Catlyn\EcommerceBundle\Tracking\TrackingManager;
+use Catlyn\Bundle\GoogleMarketingBundle\Event\GoogleTagManagerEvents;
+use Catlyn\Bundle\GoogleMarketingBundle\Model\Event\TagManager\CodeEvent;
+use Catlyn\Bundle\GoogleMarketingBundle\Tracker\Tracker;
 use Symfony\Component\EventDispatcher\EventSubscriberInterface;
 use Twig\Environment;
 
 class TrackingCodeSubscriber implements EventSubscriberInterface
 {
     use ResponseInjectionTrait;
-    use PimcoreContextAwareTrait;
+    use CatlynContextAwareTrait;
     use PreviewRequestTrait;
 
     protected TrackingManager $trackingManager;
@@ -73,7 +73,7 @@ class TrackingCodeSubscriber implements EventSubscriberInterface
                 $block = $event->getBlock(Tracker::BLOCK_BEFORE_SCRIPT_TAG);
 
                 $code = $this->twig->render(
-                    '@PimcoreGoogleMarketing/Analytics/Tracking/GoogleTagManager/dataLayer.html.twig',
+                    '@CatlynGoogleMarketing/Analytics/Tracking/GoogleTagManager/dataLayer.html.twig',
                     ['trackedCodes' => $trackedCodes]
                 );
 

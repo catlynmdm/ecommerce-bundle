@@ -14,9 +14,9 @@ declare(strict_types=1);
  *  @license    http://www.pimcore.org/license     GPLv3 and PCL
  */
 
-namespace Pimcore\Bundle\EcommerceFrameworkBundle\IndexService\Interpreter;
+namespace Catlyn\EcommerceBundle\IndexService\Interpreter;
 
-use Pimcore\Model\DataObject\Classificationstore;
+use Catlyn\Model\DataObject\Classificationstore;
 
 class DefaultClassificationStore implements InterpreterInterface
 {
@@ -67,7 +67,7 @@ class DefaultClassificationStore implements InterpreterInterface
             $items = [];
 
             //TODO eventually cache that information
-            /** @var \Pimcore\Model\DataObject\ClassDefinition\Data\Classificationstore $fieldDefinition */
+            /** @var \Catlyn\Model\DataObject\ClassDefinition\Data\Classificationstore $fieldDefinition */
             $fieldDefinition = $store->getClass()->getFieldDefinition($store->getFieldname());
             $activeGroupIds = $fieldDefinition->recursiveGetActiveGroupsIds($store->getObject());
 

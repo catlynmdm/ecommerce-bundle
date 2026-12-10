@@ -11,14 +11,14 @@
  * @license    http://www.pimcore.org/license     GPLv3 and PCL
  */
 
-pimcore.registerNS("pimcore.bundle.EcommerceFramework.pricing.config.item");
+catlyn.registerNS("catlyn.bundle.EcommerceFramework.pricing.config.item");
 /**
  * @private
  */
-pimcore.bundle.EcommerceFramework.pricing.config.item = Class.create({
+catlyn.bundle.EcommerceFramework.pricing.config.item = Class.create({
 
     /**
-     * pimcore.bundle.EcommerceFramework.pricing.config.panel
+     * catlyn.bundle.EcommerceFramework.pricing.config.panel
      */
     parent: {},
 
@@ -37,10 +37,10 @@ pimcore.bundle.EcommerceFramework.pricing.config.item = Class.create({
             closable: true,
             deferredRender: false,
             forceLayout: true,
-            id: "pimcore_pricing_panel_" + this.data.id,
+            id: "catlyn_pricing_panel_" + this.data.id,
             buttons: [{
                 text: t("save"),
-                iconCls: "pimcore_icon_apply",
+                iconCls: "catlyn_icon_apply",
                 handler: this.save.bind(this)
             }],
             items: [
@@ -126,9 +126,9 @@ pimcore.bundle.EcommerceFramework.pricing.config.item = Class.create({
 
         // create tabs for available languages
         var langTabs = [];
-        Ext.each(pimcore.settings.websiteLanguages, function(lang){
+        Ext.each(catlyn.settings.websiteLanguages, function(lang){
             var tab = {
-                title: pimcore.available_languages[ lang ],
+                title: catlyn.available_languages[ lang ],
                 items: [{
                     xtype: "textfield",
                     name: "label." + lang,
@@ -201,7 +201,7 @@ pimcore.bundle.EcommerceFramework.pricing.config.item = Class.create({
         // init
         var _this = this;
         var addMenu = [];
-        var itemTypes = Object.keys(pimcore.bundle.EcommerceFramework.pricing.conditions);
+        var itemTypes = Object.keys(catlyn.bundle.EcommerceFramework.pricing.conditions);
         // show only defined conditions
         Ext.each(this.parent.condition, function (condition) {
             var method = "condition" + condition;
@@ -209,7 +209,7 @@ pimcore.bundle.EcommerceFramework.pricing.config.item = Class.create({
             {
                 addMenu.push({
                     iconCls: "bundle_ecommerce_pricing_icon_" + method,
-                    text: pimcore.bundle.EcommerceFramework.pricing.conditions[method](null, null,true),
+                    text: catlyn.bundle.EcommerceFramework.pricing.conditions[method](null, null,true),
                     handler: _this.addCondition.bind(_this, method)
                 });
             }
@@ -221,7 +221,7 @@ pimcore.bundle.EcommerceFramework.pricing.config.item = Class.create({
             autoScroll: true,
             forceLayout: true,
             tbar: [{
-                iconCls: "pimcore_icon_add",
+                iconCls: "catlyn_icon_add",
                 menu: addMenu
             }],
             border: false
@@ -239,7 +239,7 @@ pimcore.bundle.EcommerceFramework.pricing.config.item = Class.create({
         // init
         var _this = this;
         var addMenu = [];
-        var itemTypes = Object.keys(pimcore.bundle.EcommerceFramework.pricing.actions);
+        var itemTypes = Object.keys(catlyn.bundle.EcommerceFramework.pricing.actions);
 
         // show only defined actions
         Ext.each(this.parent.action, function (action) {
@@ -248,7 +248,7 @@ pimcore.bundle.EcommerceFramework.pricing.config.item = Class.create({
             {
                 addMenu.push({
                     iconCls: "bundle_ecommerce_pricing_icon_" + method,
-                    text: pimcore.bundle.EcommerceFramework.pricing.actions[method](null, null,true),
+                    text: catlyn.bundle.EcommerceFramework.pricing.actions[method](null, null,true),
                     handler: _this.addAction.bind(_this, method)
                 });
             }
@@ -261,7 +261,7 @@ pimcore.bundle.EcommerceFramework.pricing.config.item = Class.create({
             forceLayout: true,
             bodyStyle: 'padding: 0 10px 10px 10px;',
             tbar: [{
-                iconCls: "pimcore_icon_add",
+                iconCls: "catlyn_icon_add",
                 menu: addMenu
             }],
             border: false
@@ -279,28 +279,28 @@ pimcore.bundle.EcommerceFramework.pricing.config.item = Class.create({
     addCondition: function (type, data) {
 
         // create condition
-        var item = pimcore.bundle.EcommerceFramework.pricing.conditions[type](this, data);
+        var item = catlyn.bundle.EcommerceFramework.pricing.conditions[type](this, data);
 
         // add logic for brackets
         var tab = this;
         item.on("afterrender", function (el) {
             el.getEl().applyStyles({position: "relative", "min-height": "40px", "border-bottom": "1px solid #d0d0d0"});
             var leftBracket = el.getEl().insertHtml("beforeEnd",
-                '<div class="pimcore_targeting_bracket pimcore_targeting_bracket_left">(</div>', true);
+                '<div class="catlyn_targeting_bracket catlyn_targeting_bracket_left">(</div>', true);
             var rightBracket = el.getEl().insertHtml("beforeEnd",
-                '<div class="pimcore_targeting_bracket pimcore_targeting_bracket_right">)</div>', true);
+                '<div class="catlyn_targeting_bracket catlyn_targeting_bracket_right">)</div>', true);
 
             if(data["bracketLeft"]){
-                leftBracket.addCls("pimcore_targeting_bracket_active");
+                leftBracket.addCls("catlyn_targeting_bracket_active");
             }
             if(data["bracketRight"]){
-                rightBracket.addCls("pimcore_targeting_bracket_active");
+                rightBracket.addCls("catlyn_targeting_bracket_active");
             }
 
             // open
             leftBracket.on("click", function (ev, el) {
                 var bracket = Ext.get(el);
-                bracket.toggleCls("pimcore_targeting_bracket_active");
+                bracket.toggleCls("catlyn_targeting_bracket_active");
 
                 tab.recalculateBracketIdent(tab.conditionsContainer.items);
             });
@@ -308,7 +308,7 @@ pimcore.bundle.EcommerceFramework.pricing.config.item = Class.create({
             // close
             rightBracket.on("click", function (ev, el) {
                 var bracket = Ext.get(el);
-                bracket.toggleCls("pimcore_targeting_bracket_active");
+                bracket.toggleCls("catlyn_targeting_bracket_active");
 
                 tab.recalculateBracketIdent(tab.conditionsContainer.items);
             });
@@ -333,7 +333,7 @@ pimcore.bundle.EcommerceFramework.pricing.config.item = Class.create({
      */
     addAction: function (type, data) {
 
-        var item = pimcore.bundle.EcommerceFramework.pricing.actions[type](this, data);
+        var item = catlyn.bundle.EcommerceFramework.pricing.actions[type](this, data);
 
         this.actionsContainer.add(item);
         item.updateLayout();
@@ -363,7 +363,7 @@ pimcore.bundle.EcommerceFramework.pricing.config.item = Class.create({
 
                 try {
                     let value = null;
-                    // workaround for pimcore.object.tags.objects
+                    // workaround for catlyn.object.tags.objects
                     if(item.reference)
                     {
                         value = item.reference.getValue();
@@ -407,10 +407,10 @@ pimcore.bundle.EcommerceFramework.pricing.config.item = Class.create({
             condition["operator"] = operator;
 
             // get the brackets
-            condition["bracketLeft"] = Ext.get(conditions[i].getEl().query(".pimcore_targeting_bracket_left")[0])
-                                                                .hasCls("pimcore_targeting_bracket_active");
-            condition["bracketRight"] = Ext.get(conditions[i].getEl().query(".pimcore_targeting_bracket_right")[0])
-                                                                .hasCls("pimcore_targeting_bracket_active");
+            condition["bracketLeft"] = Ext.get(conditions[i].getEl().query(".catlyn_targeting_bracket_left")[0])
+                                                                .hasCls("catlyn_targeting_bracket_active");
+            condition["bracketRight"] = Ext.get(conditions[i].getEl().query(".catlyn_targeting_bracket_right")[0])
+                                                                .hasCls("catlyn_targeting_bracket_active");
 
             conditionsData.push(condition);
         }
@@ -442,7 +442,7 @@ pimcore.bundle.EcommerceFramework.pricing.config.item = Class.create({
 
         // send data
         Ext.Ajax.request({
-            url: Routing.generate('pimcore_ecommerceframework_pricing_save'),
+            url: Routing.generate('catlyn_ecommerceframework_pricing_save'),
             params: {
                 id: this.data.id,
                 data: Ext.encode(saveData)
@@ -461,9 +461,9 @@ pimcore.bundle.EcommerceFramework.pricing.config.item = Class.create({
         var response = Ext.decode(response.responseText);
 
         if (response.success) {
-            pimcore.helpers.showNotification(t("success"), t("saved_successfully"), "success");
+            catlyn.helpers.showNotification(t("success"), t("saved_successfully"), "success");
         } else {
-            pimcore.helpers.showNotification(t("error"), t(response.message), "error", );
+            catlyn.helpers.showNotification(t("error"), t(response.message), "error", );
         }
     },
 
@@ -545,12 +545,12 @@ pimcore.bundle.EcommerceFramework.pricing.config.item = Class.create({
 
 
             // check if a bracket is open
-            if(item.select('.pimcore_targeting_bracket_left.pimcore_targeting_bracket_active').getCount() == 1)
+            if(item.select('.catlyn_targeting_bracket_left.catlyn_targeting_bracket_active').getCount() == 1)
             {
                 ident++;
             }
             // check if a bracket is close
-            else if(item.select('.pimcore_targeting_bracket_right.pimcore_targeting_bracket_active').getCount() == 1)
+            else if(item.select('.catlyn_targeting_bracket_right.catlyn_targeting_bracket_active').getCount() == 1)
             {
                 if(ident > 0) {
                     ident--;
@@ -566,8 +566,8 @@ pimcore.bundle.EcommerceFramework.pricing.config.item = Class.create({
 /**
  * CONDITION TYPES
  */
-pimcore.registerNS("pimcore.bundle.EcommerceFramework.pricing.conditions");
-pimcore.bundle.EcommerceFramework.pricing.conditions = {
+catlyn.registerNS("catlyn.bundle.EcommerceFramework.pricing.conditions");
+catlyn.bundle.EcommerceFramework.pricing.conditions = {
 
     detectBlockIndex: function (blockElement, container) {
         // detect index
@@ -605,13 +605,13 @@ pimcore.bundle.EcommerceFramework.pricing.conditions = {
             xtype: "tbtext",
             text: "<b>" + name + "</b>"
         },"-",{
-            iconCls: "pimcore_icon_up",
+            iconCls: "catlyn_icon_up",
             handler: function (blockId, parent) {
 
                 var container = parent.conditionsContainer;
                 var blockElement = Ext.getCmp(blockId);
-                var index = pimcore.bundle.EcommerceFramework.pricing.conditions.detectBlockIndex(blockElement, container);
-                var tmpContainer = pimcore.viewport;
+                var index = catlyn.bundle.EcommerceFramework.pricing.conditions.detectBlockIndex(blockElement, container);
+                var tmpContainer = catlyn.viewport;
 
                 var newIndex = index-1;
                 if(newIndex < 0) {
@@ -632,18 +632,18 @@ pimcore.bundle.EcommerceFramework.pricing.conditions = {
 
                 parent.recalculateButtonStatus();
 
-                pimcore.layout.refresh();
+                catlyn.layout.refresh();
 
                 parent.recalculateBracketIdent(parent.conditionsContainer.items);
             }.bind(window, index, parent)
         },{
-            iconCls: "pimcore_icon_down",
+            iconCls: "catlyn_icon_down",
             handler: function (blockId, parent) {
 
                 var container = parent.conditionsContainer;
                 var blockElement = Ext.getCmp(blockId);
-                var index = pimcore.bundle.EcommerceFramework.pricing.conditions.detectBlockIndex(blockElement, container);
-                var tmpContainer = pimcore.viewport;
+                var index = catlyn.bundle.EcommerceFramework.pricing.conditions.detectBlockIndex(blockElement, container);
+                var tmpContainer = catlyn.viewport;
 
                 // move this node temorary to an other so ext recognizes a change
                 container.remove(blockElement, false);
@@ -659,7 +659,7 @@ pimcore.bundle.EcommerceFramework.pricing.conditions = {
 
                 parent.recalculateButtonStatus();
 
-                pimcore.layout.refresh();
+                catlyn.layout.refresh();
                 parent.recalculateBracketIdent(parent.conditionsContainer.items);
 
             }.bind(window, index, parent)
@@ -682,7 +682,7 @@ pimcore.bundle.EcommerceFramework.pricing.conditions = {
             itemId: "toggle_and_not",
             pressed: (data.operator == "and_not") ? true : false
         },"->",{
-            iconCls: "pimcore_icon_delete",
+            iconCls: "catlyn_icon_delete",
             handler: function (index, parent) {
                 parent.conditionsContainer.remove(Ext.getCmp(index));
                 parent.recalculateButtonStatus();
@@ -780,7 +780,7 @@ pimcore.bundle.EcommerceFramework.pricing.conditions = {
             bodyStyle: "padding: 10px 30px 10px 30px; min-height:40px;",
             tbar: this.getTopBar(niceName, myId, panel, data, "bundle_ecommerce_pricing_icon_conditionCatalogProduct"),
             items: [
-                new pimcore.bundle.EcommerceFramework.pricing.config.objects(data.products, {
+                new catlyn.bundle.EcommerceFramework.pricing.config.objects(data.products, {
                     name: "products",
                     title: "",
                     visibleFields: "path",
@@ -843,7 +843,7 @@ pimcore.bundle.EcommerceFramework.pricing.conditions = {
             bodyStyle: "padding: 0px 30px 10px 30px; min-height:40px;",
             tbar: this.getTopBar(niceName, myId, panel, data, "bundle_ecommerce_pricing_icon_conditionCatalogCategory"),
             items: [
-                new pimcore.bundle.EcommerceFramework.pricing.config.objects(data.categories, {
+                new catlyn.bundle.EcommerceFramework.pricing.config.objects(data.categories, {
                     name: "categories",
                     title: "",
                     visibleFields: "path",
@@ -1042,7 +1042,7 @@ pimcore.bundle.EcommerceFramework.pricing.conditions = {
         if(data.ip == undefined)
         {
             Ext.Ajax.request({
-                url: Routing.generate('pimcore_admin_settings_getsystem'),
+                url: Routing.generate('catlyn_admin_settings_getsystem'),
                 success: function (response) {
 
                     var settings = Ext.decode(response.responseText);
@@ -1077,9 +1077,9 @@ pimcore.bundle.EcommerceFramework.pricing.conditions = {
 
 
         var langTabs = [];
-        Ext.each(pimcore.settings.websiteLanguages, function(lang){
+        Ext.each(catlyn.settings.websiteLanguages, function(lang){
             var tab = {
-                title: pimcore.available_languages[ lang ],
+                title: catlyn.available_languages[ lang ],
                 items: [{
                     xtype: "textfield",
                     name: lang,
@@ -1102,7 +1102,7 @@ pimcore.bundle.EcommerceFramework.pricing.conditions = {
             bodyStyle: "padding: 10px 30px 10px 30px; min-height:40px;",
             tbar: this.getTopBar(niceName, myId, panel, data, "bundle_ecommerce_pricing_icon_conditionVoucherToken"),
             items: [
-                new pimcore.bundle.EcommerceFramework.pricing.config.objects(data.allowList, {
+                new catlyn.bundle.EcommerceFramework.pricing.config.objects(data.allowList, {
                     classes: [
                         "OnlineShopVoucherSeries"
                     ],
@@ -1195,8 +1195,8 @@ pimcore.bundle.EcommerceFramework.pricing.conditions = {
 /**
  * ACTION TYPES
  */
-pimcore.registerNS("pimcore.bundle.EcommerceFramework.pricing.actions");
-pimcore.bundle.EcommerceFramework.pricing.actions = {
+catlyn.registerNS("catlyn.bundle.EcommerceFramework.pricing.actions");
+catlyn.bundle.EcommerceFramework.pricing.actions = {
 
     /**
      * @param name
@@ -1218,7 +1218,7 @@ pimcore.bundle.EcommerceFramework.pricing.actions = {
             },
             "->",
             {
-                iconCls: "pimcore_icon_delete",
+                iconCls: "catlyn_icon_delete",
                 handler: function (index, parent) {
                     parent.actionsContainer.remove(Ext.getCmp(index));
                 }.bind(window, index, parent)

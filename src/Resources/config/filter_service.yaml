@@ -11,11 +11,11 @@ services:
     # FILTER SERVICE
     #
 
-    Pimcore\Bundle\EcommerceFrameworkBundle\FilterService\FilterService:
+    Catlyn\EcommerceBundle\FilterService\FilterService:
         arguments:
-            - '@Pimcore\Bundle\EcommerceFrameworkBundle\FilterService\FilterGroupHelper'
+            - '@Catlyn\EcommerceBundle\FilterService\FilterGroupHelper'
             - []
 
-    Pimcore\Bundle\EcommerceFrameworkBundle\FilterService\FilterGroupHelper: ~
+    Catlyn\EcommerceBundle\FilterService\FilterGroupHelper: ~
 
-    Pimcore\Bundle\EcommerceFrameworkBundle\FilterService\ListHelper: ~
+    Catlyn\EcommerceBundle\FilterService\ListHelper: ~

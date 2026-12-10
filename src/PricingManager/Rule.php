@@ -13,17 +13,17 @@
  *  @license    http://www.pimcore.org/license     GPLv3 and PCL
  */
 
-namespace Pimcore\Bundle\EcommerceFrameworkBundle\PricingManager;
+namespace Catlyn\EcommerceBundle\PricingManager;
 
-use Pimcore\Bundle\EcommerceFrameworkBundle\Factory;
-use Pimcore\Bundle\EcommerceFrameworkBundle\PricingManager\Action\CartActionInterface;
-use Pimcore\Bundle\EcommerceFrameworkBundle\PricingManager\Action\ProductActionInterface;
-use Pimcore\Bundle\EcommerceFrameworkBundle\PricingManager\Condition\BracketInterface;
-use Pimcore\Bundle\EcommerceFrameworkBundle\PricingManager\Rule\Dao;
-use Pimcore\Cache\RuntimeCache;
-use Pimcore\Logger;
-use Pimcore\Model\AbstractModel;
-use Pimcore\Model\Exception\NotFoundException;
+use Catlyn\EcommerceBundle\Factory;
+use Catlyn\EcommerceBundle\PricingManager\Action\CartActionInterface;
+use Catlyn\EcommerceBundle\PricingManager\Action\ProductActionInterface;
+use Catlyn\EcommerceBundle\PricingManager\Condition\BracketInterface;
+use Catlyn\EcommerceBundle\PricingManager\Rule\Dao;
+use Catlyn\Cache\RuntimeCache;
+use Catlyn\Logger;
+use Catlyn\Model\AbstractModel;
+use Catlyn\Model\Exception\NotFoundException;
 
 /**
  * @method Dao getDao()

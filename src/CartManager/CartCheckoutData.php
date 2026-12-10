@@ -14,12 +14,12 @@ declare(strict_types=1);
  *  @license    http://www.pimcore.org/license     GPLv3 and PCL
  */
 
-namespace Pimcore\Bundle\EcommerceFrameworkBundle\CartManager;
+namespace Catlyn\EcommerceBundle\CartManager;
 
-use Pimcore\Bundle\EcommerceFrameworkBundle\CartManager\CartCheckoutData\Dao;
-use Pimcore\Cache\RuntimeCache;
-use Pimcore\Logger;
-use Pimcore\Model\Exception\NotFoundException;
+use Catlyn\EcommerceBundle\CartManager\CartCheckoutData\Dao;
+use Catlyn\Cache\RuntimeCache;
+use Catlyn\Logger;
+use Catlyn\Model\Exception\NotFoundException;
 
 /**
  * @method Dao getDao()

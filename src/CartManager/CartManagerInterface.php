@@ -14,11 +14,11 @@ declare(strict_types=1);
  *  @license    http://www.pimcore.org/license     GPLv3 and PCL
  */
 
-namespace Pimcore\Bundle\EcommerceFrameworkBundle\CartManager;
+namespace Catlyn\EcommerceBundle\CartManager;
 
-use Pimcore\Bundle\EcommerceFrameworkBundle\ComponentInterface;
-use Pimcore\Bundle\EcommerceFrameworkBundle\Model\AbstractSetProductEntry;
-use Pimcore\Bundle\EcommerceFrameworkBundle\Model\CheckoutableInterface;
+use Catlyn\EcommerceBundle\ComponentInterface;
+use Catlyn\EcommerceBundle\Model\AbstractSetProductEntry;
+use Catlyn\EcommerceBundle\Model\CheckoutableInterface;
 
 interface CartManagerInterface extends ComponentInterface
 {
@@ -26,7 +26,7 @@ interface CartManagerInterface extends ComponentInterface
      * Returns cart class name configured in the ecommerce framework config
      *
      * Is also responsible for checking if guest cart class should be used or not,
-     * by calling \Pimcore\Bundle\EcommerceFrameworkBundle\Environment::getUseGuestCart();
+     * by calling \Catlyn\EcommerceBundle\Environment::getUseGuestCart();
      *
      */
     public function getCartClassName(): string;

@@ -14,17 +14,17 @@ declare(strict_types=1);
  *  @license    http://www.pimcore.org/license     GPLv3 and PCL
  */
 
-namespace Pimcore\Bundle\EcommerceFrameworkBundle\PriceSystem;
+namespace Catlyn\EcommerceBundle\PriceSystem;
 
-use Pimcore\Bundle\EcommerceFrameworkBundle\EnvironmentInterface;
-use Pimcore\Bundle\EcommerceFrameworkBundle\Exception\UnsupportedException;
-use Pimcore\Bundle\EcommerceFrameworkBundle\Model\AbstractSetProductEntry;
-use Pimcore\Bundle\EcommerceFrameworkBundle\Model\CheckoutableInterface;
-use Pimcore\Bundle\EcommerceFrameworkBundle\Model\Currency;
-use Pimcore\Bundle\EcommerceFrameworkBundle\PriceSystem\TaxManagement\TaxCalculationService;
-use Pimcore\Bundle\EcommerceFrameworkBundle\PriceSystem\TaxManagement\TaxEntry;
-use Pimcore\Bundle\EcommerceFrameworkBundle\PricingManager\PricingManagerLocatorInterface;
-use Pimcore\Bundle\EcommerceFrameworkBundle\Type\Decimal;
+use Catlyn\EcommerceBundle\EnvironmentInterface;
+use Catlyn\EcommerceBundle\Exception\UnsupportedException;
+use Catlyn\EcommerceBundle\Model\AbstractSetProductEntry;
+use Catlyn\EcommerceBundle\Model\CheckoutableInterface;
+use Catlyn\EcommerceBundle\Model\Currency;
+use Catlyn\EcommerceBundle\PriceSystem\TaxManagement\TaxCalculationService;
+use Catlyn\EcommerceBundle\PriceSystem\TaxManagement\TaxEntry;
+use Catlyn\EcommerceBundle\PricingManager\PricingManagerLocatorInterface;
+use Catlyn\EcommerceBundle\Type\Decimal;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 
 class AttributePriceSystem extends CachingPriceSystem implements PriceSystemInterface

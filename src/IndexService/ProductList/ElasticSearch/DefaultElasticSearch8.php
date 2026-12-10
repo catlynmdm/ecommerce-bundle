@@ -13,7 +13,7 @@
  *  @license    http://www.pimcore.org/license     GPLv3 and PCL
  */
 
-namespace Pimcore\Bundle\EcommerceFrameworkBundle\IndexService\ProductList\ElasticSearch;
+namespace Catlyn\EcommerceBundle\IndexService\ProductList\ElasticSearch;
 
 class DefaultElasticSearch8 extends AbstractElasticSearch
 {

@@ -10,12 +10,12 @@ services:
     # Predefined core environment implementations. Options will be set from configuration.
     #
 
-    Pimcore\Bundle\EcommerceFrameworkBundle\EnvironmentInterface: '@pimcore_ecommerce.environment'
+    Catlyn\EcommerceBundle\EnvironmentInterface: '@catlyn_ecommerce.environment'
 
-    Pimcore\Bundle\EcommerceFrameworkBundle\Environment:
+    Catlyn\EcommerceBundle\Environment:
         arguments:
-            $options: '%pimcore_ecommerce.environment.options%'
+            $options: '%catlyn_ecommerce.environment.options%'
 
-    Pimcore\Bundle\EcommerceFrameworkBundle\SessionEnvironment:
+    Catlyn\EcommerceBundle\SessionEnvironment:
         arguments:
-            $options: '%pimcore_ecommerce.environment.options%'
+            $options: '%catlyn_ecommerce.environment.options%'

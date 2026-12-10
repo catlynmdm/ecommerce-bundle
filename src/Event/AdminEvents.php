@@ -14,7 +14,7 @@ declare(strict_types=1);
  *  @license    http://www.pimcore.org/license     GPLv3 and PCL
  */
 
-namespace Pimcore\Bundle\EcommerceFrameworkBundle\Event;
+namespace Catlyn\EcommerceBundle\Event;
 
 final class AdminEvents
 {
@@ -25,7 +25,7 @@ final class AdminEvents
      *
      * @var string
      */
-    const GET_VALUES_FOR_FILTER_FIELD_PRE_SEND_DATA = 'pimcore.admin.ecommerce.getValuesForFilterFieldPreSendData';
+    const GET_VALUES_FOR_FILTER_FIELD_PRE_SEND_DATA = 'catlyn.admin.ecommerce.getValuesForFilterFieldPreSendData';
 
     /**
      * Fired when filter fields get fetched
@@ -34,5 +34,5 @@ final class AdminEvents
      *
      * @var string
      */
-    const GET_INDEX_FIELD_NAMES_PRE_SEND_DATA = 'pimcore.admin.ecommerce.getIndexFieldNamesPreSendData';
+    const GET_INDEX_FIELD_NAMES_PRE_SEND_DATA = 'catlyn.admin.ecommerce.getIndexFieldNamesPreSendData';
 }

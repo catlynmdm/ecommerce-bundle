@@ -11,11 +11,11 @@
  * @license    http://www.pimcore.org/license     GPLv3 and PCL
  */
 
-pimcore.registerNS("pimcore.object.classes.data.indexFieldSelectionCombo");
+catlyn.registerNS("catlyn.object.classes.data.indexFieldSelectionCombo");
 /**
  * @private
  */
-pimcore.object.classes.data.indexFieldSelectionCombo = Class.create(pimcore.object.classes.data.data, {
+catlyn.object.classes.data.indexFieldSelectionCombo = Class.create(catlyn.object.classes.data.data, {
 
     type: "indexFieldSelectionCombo",
     allowIndex: true,
@@ -47,7 +47,7 @@ pimcore.object.classes.data.indexFieldSelectionCombo = Class.create(pimcore.obje
     },
 
     getIconClass: function () {
-        return "pimcore_icon_indexFieldSelectionCombo";
+        return "catlyn_icon_indexFieldSelectionCombo";
     },
 
     getLayout: function ($super) {

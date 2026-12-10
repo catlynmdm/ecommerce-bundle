@@ -11,12 +11,12 @@
  * @license    http://www.pimcore.org/license     GPLv3 and PCL
  */
 
-pimcore.registerNS("pimcore.bundle.EcommerceFramework.pricing.config.panel");
+catlyn.registerNS("catlyn.bundle.EcommerceFramework.pricing.config.panel");
 
 /**
  * @private
  */
-pimcore.bundle.EcommerceFramework.pricing.config.panel = Class.create({
+catlyn.bundle.EcommerceFramework.pricing.config.panel = Class.create({
 
     /**
      * @var string
@@ -49,7 +49,7 @@ pimcore.bundle.EcommerceFramework.pricing.config.panel = Class.create({
         // load defined conditions & actions
         var _this = this;
         Ext.Ajax.request({
-            url: Routing.generate('pimcore_ecommerceframework_pricing_get-config'),
+            url: Routing.generate('catlyn_ecommerceframework_pricing_get-config'),
             method: "GET",
             success: function(result){
                 var config = Ext.decode(result.responseText);
@@ -67,7 +67,7 @@ pimcore.bundle.EcommerceFramework.pricing.config.panel = Class.create({
      * activate panel
      */
     activate: function () {
-        var tabPanel = Ext.getCmp("pimcore_panel_tabs");
+        var tabPanel = Ext.getCmp("catlyn_panel_tabs");
         tabPanel.setActiveItem( this.layoutId );
     },
 
@@ -99,16 +99,16 @@ pimcore.bundle.EcommerceFramework.pricing.config.panel = Class.create({
             // add event listener
             var layoutId = this.layoutId;
             this.layout.on("destroy", function () {
-                pimcore.globalmanager.remove( layoutId );
+                catlyn.globalmanager.remove( layoutId );
             }.bind(this));
 
-            // add panel to pimcore panel tabs
-            var tabPanel = Ext.getCmp("pimcore_panel_tabs");
+            // add panel to catlyn panel tabs
+            var tabPanel = Ext.getCmp("catlyn_panel_tabs");
             tabPanel.add( this.layout );
             tabPanel.setActiveItem( this.layoutId );
 
             // update layout
-            pimcore.layout.refresh();
+            catlyn.layout.refresh();
         }
 
         return this.layout;
@@ -125,7 +125,7 @@ pimcore.bundle.EcommerceFramework.pricing.config.panel = Class.create({
                 // save button
                 hidden: true,
                 text: t("save"),
-                iconCls: "pimcore_icon_save",
+                iconCls: "catlyn_icon_save",
                 handler: function() {
                     // this
                     var button = this;
@@ -141,7 +141,7 @@ pimcore.bundle.EcommerceFramework.pricing.config.panel = Class.create({
 
                     // save order
                     Ext.Ajax.request({
-                        url: Routing.generate('pimcore_ecommerceframework_pricing_save-order'),
+                        url: Routing.generate('catlyn_ecommerceframework_pricing_save-order'),
                         params: {
                             rules: Ext.encode(rules)
                         },
@@ -159,7 +159,7 @@ pimcore.bundle.EcommerceFramework.pricing.config.panel = Class.create({
                 autoSync: true,
                 proxy: {
                     type: 'ajax',
-                    url: Routing.generate('pimcore_ecommerceframework_pricing_list'),
+                    url: Routing.generate('catlyn_ecommerceframework_pricing_list'),
                     reader: {
                         type: 'json'
                     }
@@ -189,19 +189,19 @@ pimcore.bundle.EcommerceFramework.pricing.config.panel = Class.create({
                         var menu = new Ext.menu.Menu();
                         menu.add(new Ext.menu.Item({
                             text: t('delete'),
-                            iconCls: "pimcore_icon_delete",
+                            iconCls: "catlyn_icon_delete",
                             handler: this.deleteRule.bind(this, tree, record)
                         }));
 
                         menu.add(new Ext.menu.Item({
                             text: t('copy'),
-                            iconCls: "pimcore_icon_copy",
+                            iconCls: "catlyn_icon_copy",
                             handler: this.copyRule.bind(this, tree, record)
                         }));
 
                         menu.add(new Ext.menu.Item({
                             text: t('rename'),
-                            iconCls: "pimcore_icon_key pimcore_icon_overlay_go",
+                            iconCls: "catlyn_icon_key catlyn_icon_overlay_go",
                             handler: this.renameRule.bind(this, tree, record)
                         }));
 
@@ -220,7 +220,7 @@ pimcore.bundle.EcommerceFramework.pricing.config.panel = Class.create({
                         {
                             // add button
                             text: t("add"),
-                            iconCls: "pimcore_icon_add",
+                            iconCls: "catlyn_icon_add",
                             handler: this.addRule.bind(this)
                         }, {
                             // spacer
@@ -260,7 +260,7 @@ pimcore.bundle.EcommerceFramework.pricing.config.panel = Class.create({
         var regresult = value.match(/[a-zA-Z0-9_\-]+/);
         if (button == "ok" && value.length > 2 && regresult == value) {
             Ext.Ajax.request({
-                url: Routing.generate('pimcore_ecommerceframework_pricing_add'),
+                url: Routing.generate('catlyn_ecommerceframework_pricing_add'),
                 method: 'POST',
                 params: {
                     name: value,
@@ -299,12 +299,12 @@ pimcore.bundle.EcommerceFramework.pricing.config.panel = Class.create({
     deleteRule: function (tree, record) {
         const decodedName = Ext.util.Format.htmlDecode(record.data.text);
 
-        pimcore.helpers.deleteConfirm(
+        catlyn.helpers.deleteConfirm(
             t('bundle_ecommerce_pricing_rule'),
             Ext.util.Format.htmlEncode(record.data.text),
             function () {
                 Ext.Ajax.request({
-                    url: Routing.generate('pimcore_ecommerceframework_pricing_delete'),
+                    url: Routing.generate('catlyn_ecommerceframework_pricing_delete'),
                     method: 'DELETE',
                     params: {
                         id: record.id
@@ -324,7 +324,7 @@ pimcore.bundle.EcommerceFramework.pricing.config.panel = Class.create({
      */
     copyRule: function (tree, record) {
         Ext.Ajax.request({
-            url: Routing.generate('pimcore_ecommerceframework_pricing_copy'),
+            url: Routing.generate('catlyn_ecommerceframework_pricing_copy'),
             method: 'POST',
             params: {
                 id: record.id
@@ -365,7 +365,7 @@ pimcore.bundle.EcommerceFramework.pricing.config.panel = Class.create({
                 let tree = options.tree;
 
                 Ext.Ajax.request({
-                    url: Routing.generate('pimcore_ecommerceframework_pricing_rename'),
+                    url: Routing.generate('catlyn_ecommerceframework_pricing_rename'),
                     method: 'PUT',
                     params: {
                         id: options.id,
@@ -405,13 +405,13 @@ pimcore.bundle.EcommerceFramework.pricing.config.panel = Class.create({
             } else {
                 // load defined rules
                 Ext.Ajax.request({
-                    url: Routing.generate('pimcore_ecommerceframework_pricing_get'),
+                    url: Routing.generate('catlyn_ecommerceframework_pricing_get'),
                     params: {
                         id: record
                     },
                     success: function (response) {
                         var res = Ext.decode(response.responseText);
-                        var item = new pimcore.bundle.EcommerceFramework.pricing.config.item(this, res);
+                        var item = new catlyn.bundle.EcommerceFramework.pricing.config.item(this, res);
                         this.panels[pricingRuleKey] = item;
                     }.bind(this)
                 });

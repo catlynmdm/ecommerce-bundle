@@ -14,16 +14,16 @@ declare(strict_types=1);
  *  @license    http://www.pimcore.org/license     GPLv3 and PCL
  */
 
-namespace Pimcore\Bundle\EcommerceFrameworkBundle\IndexService\Worker;
+namespace Catlyn\EcommerceBundle\IndexService\Worker;
 
 use Doctrine\DBAL\Connection;
-use Pimcore\Bundle\EcommerceFrameworkBundle\IndexService\Config\MysqlConfigInterface;
-use Pimcore\Bundle\EcommerceFrameworkBundle\IndexService\Interpreter\RelationInterpreterInterface;
-use Pimcore\Bundle\EcommerceFrameworkBundle\IndexService\ProductList\ProductListInterface;
-use Pimcore\Bundle\EcommerceFrameworkBundle\Model\AbstractCategory;
-use Pimcore\Bundle\EcommerceFrameworkBundle\Model\IndexableInterface;
-use Pimcore\Logger;
-use Pimcore\Model\DataObject;
+use Catlyn\EcommerceBundle\IndexService\Config\MysqlConfigInterface;
+use Catlyn\EcommerceBundle\IndexService\Interpreter\RelationInterpreterInterface;
+use Catlyn\EcommerceBundle\IndexService\ProductList\ProductListInterface;
+use Catlyn\EcommerceBundle\Model\AbstractCategory;
+use Catlyn\EcommerceBundle\Model\IndexableInterface;
+use Catlyn\Logger;
+use Catlyn\Model\DataObject;
 use Psr\Log\LoggerInterface;
 use Symfony\Component\EventDispatcher\EventDispatcherInterface;
 
@@ -40,11 +40,11 @@ class DefaultMysql extends AbstractWorker implements WorkerInterface
 
     protected LoggerInterface $logger;
 
-    public function __construct(MysqlConfigInterface $tenantConfig, Connection $db, EventDispatcherInterface $eventDispatcher, LoggerInterface $pimcoreEcommerceSqlLogger)
+    public function __construct(MysqlConfigInterface $tenantConfig, Connection $db, EventDispatcherInterface $eventDispatcher, LoggerInterface $catlynEcommerceSqlLogger)
     {
         parent::__construct($tenantConfig, $db, $eventDispatcher);
 
-        $this->logger = $pimcoreEcommerceSqlLogger;
+        $this->logger = $catlynEcommerceSqlLogger;
         $this->mySqlHelper = new Helper\MySql($tenantConfig, $db);
     }
 
@@ -92,9 +92,9 @@ class DefaultMysql extends AbstractWorker implements WorkerInterface
 
         foreach ($subObjectIds as $subObjectId => $object) {
             if ($object->getOSDoIndexProduct() && $this->tenantConfig->inIndex($object)) {
-                $a = \Pimcore::inAdmin();
+                $a = \Catlyn::inAdmin();
                 $b = DataObject::doGetInheritedValues();
-                \Pimcore::unsetAdminMode();
+                \Catlyn::unsetAdminMode();
                 DataObject::setGetInheritedValues(true);
                 $hidePublishedMemory = DataObject::doHideUnpublished();
                 DataObject::setHideUnpublished(false);
@@ -182,7 +182,7 @@ class DefaultMysql extends AbstractWorker implements WorkerInterface
                 }
 
                 if ($a) {
-                    \Pimcore::setAdminMode();
+                    \Catlyn::setAdminMode();
                 }
                 DataObject::setGetInheritedValues($b);
                 DataObject::setHideUnpublished($hidePublishedMemory);
@@ -253,8 +253,8 @@ class DefaultMysql extends AbstractWorker implements WorkerInterface
         $this->mySqlHelper->__destruct();
     }
 
-    public function getProductList(): \Pimcore\Bundle\EcommerceFrameworkBundle\IndexService\ProductList\DefaultMysql
+    public function getProductList(): \Catlyn\EcommerceBundle\IndexService\ProductList\DefaultMysql
     {
-        return new \Pimcore\Bundle\EcommerceFrameworkBundle\IndexService\ProductList\DefaultMysql($this->getTenantConfig(), $this->logger);
+        return new \Catlyn\EcommerceBundle\IndexService\ProductList\DefaultMysql($this->getTenantConfig(), $this->logger);
     }
 }

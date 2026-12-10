@@ -14,16 +14,16 @@ declare(strict_types=1);
  *  @license    http://www.pimcore.org/license     GPLv3 and PCL
  */
 
-namespace Pimcore\Bundle\EcommerceFrameworkBundle\VoucherService;
+namespace Catlyn\EcommerceBundle\VoucherService;
 
-use Pimcore\Db\Helper;
-use Pimcore\Logger;
-use Pimcore\Model\Exception\NotFoundException;
+use Catlyn\Db\Helper;
+use Catlyn\Logger;
+use Catlyn\Model\Exception\NotFoundException;
 
 /**
  * @method Statistic\Dao getDao()
  */
-class Statistic extends \Pimcore\Model\AbstractModel
+class Statistic extends \Catlyn\Model\AbstractModel
 {
     public int $id;
 
@@ -51,9 +51,9 @@ class Statistic extends \Pimcore\Model\AbstractModel
      */
     public static function getBySeriesId(int $seriesId, int $usagePeriod = null): bool|array
     {
-        $db = \Pimcore\Db::get();
+        $db = \Catlyn\Db::get();
 
-        $query = 'SELECT date, COUNT(*) as count FROM ' . \Pimcore\Bundle\EcommerceFrameworkBundle\VoucherService\Statistic\Dao::TABLE_NAME . ' WHERE voucherSeriesId = ?';
+        $query = 'SELECT date, COUNT(*) as count FROM ' . \Catlyn\EcommerceBundle\VoucherService\Statistic\Dao::TABLE_NAME . ' WHERE voucherSeriesId = ?';
         $params[] = $seriesId;
         if ($usagePeriod) {
             $query .= ' AND (TO_DAYS(NOW()) - TO_DAYS(date)) < ?';
@@ -75,10 +75,10 @@ class Statistic extends \Pimcore\Model\AbstractModel
 
     public static function increaseUsageStatistic(int $seriesId): bool
     {
-        $db = $db = \Pimcore\Db::get();
+        $db = $db = \Catlyn\Db::get();
 
         try {
-            $db->executeQuery('INSERT INTO ' . \Pimcore\Bundle\EcommerceFrameworkBundle\VoucherService\Statistic\Dao::TABLE_NAME . ' (voucherSeriesId,date) VALUES (?,NOW())', [(int)$seriesId]);
+            $db->executeQuery('INSERT INTO ' . \Catlyn\EcommerceBundle\VoucherService\Statistic\Dao::TABLE_NAME . ' (voucherSeriesId,date) VALUES (?,NOW())', [(int)$seriesId]);
 
             return true;
         } catch (\Exception $e) {
@@ -93,7 +93,7 @@ class Statistic extends \Pimcore\Model\AbstractModel
      */
     public static function cleanUpStatistics(int $duration, int $seriesId = null): bool
     {
-        $query = 'DELETE FROM ' . \Pimcore\Bundle\EcommerceFrameworkBundle\VoucherService\Statistic\Dao::TABLE_NAME . ' WHERE DAY(DATEDIFF(date, NOW())) >= ?';
+        $query = 'DELETE FROM ' . \Catlyn\EcommerceBundle\VoucherService\Statistic\Dao::TABLE_NAME . ' WHERE DAY(DATEDIFF(date, NOW())) >= ?';
         $params[] = $duration;
 
         if (isset($seriesId)) {
@@ -101,7 +101,7 @@ class Statistic extends \Pimcore\Model\AbstractModel
             $params[] = $seriesId;
         }
 
-        $db = \Pimcore\Db::get();
+        $db = \Catlyn\Db::get();
 
         try {
             $db->executeQuery($query, $params);

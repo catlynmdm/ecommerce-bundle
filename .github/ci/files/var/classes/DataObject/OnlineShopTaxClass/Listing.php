@@ -1,9 +1,9 @@
 <?php
 
-namespace Pimcore\Model\DataObject\OnlineShopTaxClass;
+namespace Catlyn\Model\DataObject\OnlineShopTaxClass;
 
-use Pimcore\Model;
-use Pimcore\Model\DataObject;
+use Catlyn\Model;
+use Catlyn\Model\DataObject;
 
 /**
  * @method DataObject\OnlineShopTaxClass|false current()

@@ -9,16 +9,16 @@ declare(strict_types=1);
  * - scriptPath [input]
  */
 
-namespace Pimcore\Model\DataObject\Fieldcollection\Data;
+namespace Catlyn\Model\DataObject\Fieldcollection\Data;
 
-use Pimcore\Model\DataObject;
-use Pimcore\Model\DataObject\PreGetValueHookInterface;
+use Catlyn\Model\DataObject;
+use Catlyn\Model\DataObject\PreGetValueHookInterface;
 
-class FilterInputfield extends \Pimcore\Bundle\EcommerceFrameworkBundle\Model\AbstractFilterDefinitionType
+class FilterInputfield extends \Catlyn\EcommerceBundle\Model\AbstractFilterDefinitionType
 {
 protected string $type = "FilterInputfield";
 protected ?string $label;
-protected ?\Pimcore\Bundle\EcommerceFrameworkBundle\CoreExtensions\ObjectData\IndexFieldSelection $field;
+protected ?\Catlyn\EcommerceBundle\CoreExtensions\ObjectData\IndexFieldSelection $field;
 protected ?string $preSelect;
 protected ?string $scriptPath;
 
@@ -30,7 +30,7 @@ protected ?string $scriptPath;
 public function getLabel(): ?string
 {
 	$data = $this->label;
-	if ($data instanceof \Pimcore\Model\DataObject\Data\EncryptedField) {
+	if ($data instanceof \Catlyn\Model\DataObject\Data\EncryptedField) {
 		return $data->getPlain();
 	}
 
@@ -51,12 +51,12 @@ public function setLabel(?string $label): static
 
 /**
 * Get field - Field
-* @return \Pimcore\Bundle\EcommerceFrameworkBundle\CoreExtensions\ObjectData\IndexFieldSelection|null
+* @return \Catlyn\EcommerceBundle\CoreExtensions\ObjectData\IndexFieldSelection|null
 */
-public function getField(): ?\Pimcore\Bundle\EcommerceFrameworkBundle\CoreExtensions\ObjectData\IndexFieldSelection
+public function getField(): ?\Catlyn\EcommerceBundle\CoreExtensions\ObjectData\IndexFieldSelection
 {
 	$data = $this->field;
-	if ($data instanceof \Pimcore\Model\DataObject\Data\EncryptedField) {
+	if ($data instanceof \Catlyn\Model\DataObject\Data\EncryptedField) {
 		return $data->getPlain();
 	}
 
@@ -65,10 +65,10 @@ public function getField(): ?\Pimcore\Bundle\EcommerceFrameworkBundle\CoreExtens
 
 /**
 * Set field - Field
-* @param \Pimcore\Bundle\EcommerceFrameworkBundle\CoreExtensions\ObjectData\IndexFieldSelection|null $field
+* @param \Catlyn\EcommerceBundle\CoreExtensions\ObjectData\IndexFieldSelection|null $field
 * @return $this
 */
-public function setField(?\Pimcore\Bundle\EcommerceFrameworkBundle\CoreExtensions\ObjectData\IndexFieldSelection $field): static
+public function setField(?\Catlyn\EcommerceBundle\CoreExtensions\ObjectData\IndexFieldSelection $field): static
 {
 	$this->field = $field;
 
@@ -82,7 +82,7 @@ public function setField(?\Pimcore\Bundle\EcommerceFrameworkBundle\CoreExtension
 public function getPreSelect(): ?string
 {
 	$data = $this->preSelect;
-	if ($data instanceof \Pimcore\Model\DataObject\Data\EncryptedField) {
+	if ($data instanceof \Catlyn\Model\DataObject\Data\EncryptedField) {
 		return $data->getPlain();
 	}
 
@@ -108,7 +108,7 @@ public function setPreSelect(?string $preSelect): static
 public function getScriptPath(): ?string
 {
 	$data = $this->scriptPath;
-	if ($data instanceof \Pimcore\Model\DataObject\Data\EncryptedField) {
+	if ($data instanceof \Catlyn\Model\DataObject\Data\EncryptedField) {
 		return $data->getPlain();
 	}
 

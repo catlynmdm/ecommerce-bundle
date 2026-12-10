@@ -14,26 +14,26 @@ declare(strict_types=1);
  *  @license    http://www.pimcore.org/license     GPLv3 and PCL
  */
 
-namespace Pimcore\Bundle\EcommerceFrameworkBundle\Tracking\Tracker\Analytics;
+namespace Catlyn\EcommerceBundle\Tracking\Tracker\Analytics;
 
-use Pimcore\Bundle\EcommerceFrameworkBundle\CartManager\CartInterface;
-use Pimcore\Bundle\EcommerceFrameworkBundle\CheckoutManager\CheckoutStepInterface as CheckoutManagerCheckoutStepInterface;
-use Pimcore\Bundle\EcommerceFrameworkBundle\Model\AbstractOrder;
-use Pimcore\Bundle\EcommerceFrameworkBundle\Model\ProductInterface;
-use Pimcore\Bundle\EcommerceFrameworkBundle\Tracking\CartProductActionAddInterface;
-use Pimcore\Bundle\EcommerceFrameworkBundle\Tracking\CartProductActionRemoveInterface;
-use Pimcore\Bundle\EcommerceFrameworkBundle\Tracking\CheckoutCompleteInterface;
-use Pimcore\Bundle\EcommerceFrameworkBundle\Tracking\CheckoutInterface;
-use Pimcore\Bundle\EcommerceFrameworkBundle\Tracking\CheckoutStepInterface;
-use Pimcore\Bundle\EcommerceFrameworkBundle\Tracking\ProductAction;
-use Pimcore\Bundle\EcommerceFrameworkBundle\Tracking\ProductImpression;
-use Pimcore\Bundle\EcommerceFrameworkBundle\Tracking\ProductImpressionInterface;
-use Pimcore\Bundle\EcommerceFrameworkBundle\Tracking\ProductViewInterface;
-use Pimcore\Bundle\EcommerceFrameworkBundle\Tracking\TrackEventInterface;
-use Pimcore\Bundle\EcommerceFrameworkBundle\Tracking\TrackingCodeAwareInterface;
-use Pimcore\Bundle\EcommerceFrameworkBundle\Tracking\Transaction;
-use Pimcore\Bundle\EcommerceFrameworkBundle\Type\Decimal;
-use Pimcore\Bundle\GoogleMarketingBundle\Tracker\Tracker as GoogleTracker;
+use Catlyn\EcommerceBundle\CartManager\CartInterface;
+use Catlyn\EcommerceBundle\CheckoutManager\CheckoutStepInterface as CheckoutManagerCheckoutStepInterface;
+use Catlyn\EcommerceBundle\Model\AbstractOrder;
+use Catlyn\EcommerceBundle\Model\ProductInterface;
+use Catlyn\EcommerceBundle\Tracking\CartProductActionAddInterface;
+use Catlyn\EcommerceBundle\Tracking\CartProductActionRemoveInterface;
+use Catlyn\EcommerceBundle\Tracking\CheckoutCompleteInterface;
+use Catlyn\EcommerceBundle\Tracking\CheckoutInterface;
+use Catlyn\EcommerceBundle\Tracking\CheckoutStepInterface;
+use Catlyn\EcommerceBundle\Tracking\ProductAction;
+use Catlyn\EcommerceBundle\Tracking\ProductImpression;
+use Catlyn\EcommerceBundle\Tracking\ProductImpressionInterface;
+use Catlyn\EcommerceBundle\Tracking\ProductViewInterface;
+use Catlyn\EcommerceBundle\Tracking\TrackEventInterface;
+use Catlyn\EcommerceBundle\Tracking\TrackingCodeAwareInterface;
+use Catlyn\EcommerceBundle\Tracking\Transaction;
+use Catlyn\EcommerceBundle\Type\Decimal;
+use Catlyn\Bundle\GoogleMarketingBundle\Tracker\Tracker as GoogleTracker;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 
 class EnhancedEcommerce extends AbstractAnalyticsTracker implements
@@ -65,7 +65,7 @@ class EnhancedEcommerce extends AbstractAnalyticsTracker implements
         parent::configureOptions($resolver);
 
         $resolver->setDefaults([
-            'template_prefix' => '@PimcoreEcommerceFramework/Tracking/analytics/enhanced',
+            'template_prefix' => '@CatlynEcommerce/Tracking/analytics/enhanced',
         ]);
     }
 

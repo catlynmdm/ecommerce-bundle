@@ -14,10 +14,10 @@ declare(strict_types=1);
  *  @license    http://www.pimcore.org/license     GPLv3 and PCL
  */
 
-namespace Pimcore\Bundle\EcommerceFrameworkBundle\OrderManager\Order\Listing\Filter;
+namespace Catlyn\EcommerceBundle\OrderManager\Order\Listing\Filter;
 
-use Pimcore\Bundle\EcommerceFrameworkBundle\OrderManager\OrderListFilterInterface;
-use Pimcore\Bundle\EcommerceFrameworkBundle\OrderManager\OrderListInterface;
+use Catlyn\EcommerceBundle\OrderManager\OrderListFilterInterface;
+use Catlyn\EcommerceBundle\OrderManager\OrderListInterface;
 
 class ProductType implements OrderListFilterInterface
 {
@@ -28,7 +28,7 @@ class ProductType implements OrderListFilterInterface
         $types = [];
         $orderList->joinOrderItemObjects();
 
-        $db = \Pimcore\Db::get();
+        $db = \Catlyn\Db::get();
         foreach ($this->getTypes() as $type) {
             $types[] = $db->quote($type);
         }

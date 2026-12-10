@@ -14,10 +14,10 @@ declare(strict_types=1);
  *  @license    http://www.pimcore.org/license     GPLv3 and PCL
  */
 
-namespace Pimcore\Bundle\EcommerceFrameworkBundle\Controller;
+namespace Catlyn\EcommerceBundle\Controller;
 
-use Pimcore\Controller\KernelControllerEventInterface;
-use Pimcore\Controller\UserAwareController;
+use Catlyn\Controller\KernelControllerEventInterface;
+use Catlyn\Controller\UserAwareController;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Event\ControllerEvent;
 use Symfony\Component\Routing\Annotation\Route;
@@ -47,12 +47,12 @@ class ConfigController extends UserAwareController implements KernelControllerEv
     }
 
     /**
-     * @Route("/js-config", name="pimcore_ecommerceframework_config_jsconfig", methods={"GET"})
+     * @Route("/js-config", name="catlyn_ecommerceframework_config_jsconfig", methods={"GET"})
      *
      */
     public function jsConfigAction(): Response
     {
-        $config = $this->getParameter('pimcore_ecommerce.pimcore.config');
+        $config = $this->getParameter('catlyn_ecommerce.catlyn.config');
 
         $orderList = $config['menu']['order_list'];
         if ($orderList['route']) {
@@ -65,9 +65,9 @@ class ConfigController extends UserAwareController implements KernelControllerEv
 
         $config['menu']['order_list'] = $orderList;
 
-        $javascript = 'pimcore.registerNS("pimcore.bundle.EcommerceFramework.config");' . PHP_EOL;
+        $javascript = 'catlyn.registerNS("catlyn.bundle.EcommerceFramework.config");' . PHP_EOL;
 
-        $javascript .= 'pimcore.bundle.EcommerceFramework.config = ';
+        $javascript .= 'catlyn.bundle.EcommerceFramework.config = ';
         $javascript .= json_encode($config) . ';';
 
         $response = new Response($javascript);

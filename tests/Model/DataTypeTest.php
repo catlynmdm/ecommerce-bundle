@@ -14,14 +14,14 @@ declare(strict_types=1);
  *  @license    http://www.pimcore.org/license     GPLv3 and PCL
  */
 
-namespace Pimcore\Bundle\EcommerceFrameworkBundle\Tests\Model;
+namespace Catlyn\EcommerceBundle\Tests\Model;
 
-use Pimcore\Bundle\EcommerceFrameworkBundle\Tests\Support\Helper\TestDataHelper;
-use Pimcore\Model\DataObject\AbstractObject;
-use Pimcore\Model\DataObject\Concrete;
-use Pimcore\Model\DataObject\Unittest;
-use Pimcore\Tests\Support\Test\TestCase;
-use Pimcore\Tests\Support\Util\TestHelper;
+use Catlyn\EcommerceBundle\Tests\Support\Helper\TestDataHelper;
+use Catlyn\Model\DataObject\AbstractObject;
+use Catlyn\Model\DataObject\Concrete;
+use Catlyn\Model\DataObject\Unittest;
+use Catlyn\Tests\Support\Test\TestCase;
+use Catlyn\Tests\Support\Util\TestHelper;
 
 /**
  * @group dataTypeLocal

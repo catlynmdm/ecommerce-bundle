@@ -14,14 +14,14 @@ declare(strict_types=1);
  *  @license    http://www.pimcore.org/license     GPLv3 and PCL
  */
 
-namespace Pimcore\Bundle\EcommerceFrameworkBundle\Controller;
+namespace Catlyn\EcommerceBundle\Controller;
 
-use Pimcore\Bundle\EcommerceFrameworkBundle\Event\AdminEvents;
-use Pimcore\Bundle\EcommerceFrameworkBundle\Factory;
-use Pimcore\Bundle\EcommerceFrameworkBundle\IndexService\ProductList\ProductListInterface;
-use Pimcore\Controller\KernelControllerEventInterface;
-use Pimcore\Controller\Traits\JsonHelperTrait;
-use Pimcore\Controller\UserAwareController;
+use Catlyn\EcommerceBundle\Event\AdminEvents;
+use Catlyn\EcommerceBundle\Factory;
+use Catlyn\EcommerceBundle\IndexService\ProductList\ProductListInterface;
+use Catlyn\Controller\KernelControllerEventInterface;
+use Catlyn\Controller\Traits\JsonHelperTrait;
+use Catlyn\Controller\UserAwareController;
 use Symfony\Component\EventDispatcher\GenericEvent;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
@@ -47,7 +47,7 @@ class IndexController extends UserAwareController implements KernelControllerEve
     }
 
     /**
-     * @Route("/get-filter-groups", name="pimcore_ecommerceframework_index_getfiltergroups", methods={"GET"})
+     * @Route("/get-filter-groups", name="catlyn_ecommerceframework_index_getfiltergroups", methods={"GET"})
      *
      */
     public function getFilterGroupsAction(): JsonResponse
@@ -74,7 +74,7 @@ class IndexController extends UserAwareController implements KernelControllerEve
     }
 
     /**
-     * @Route("/get-values-for-filter-field", name="pimcore_ecommerceframework_index_getvaluesforfilterfield", methods={"GET"})
+     * @Route("/get-values-for-filter-field", name="catlyn_ecommerceframework_index_getvaluesforfilterfield", methods={"GET"})
      */
     public function getValuesForFilterFieldAction(Request $request, EventDispatcherInterface $eventDispatcher): JsonResponse
     {
@@ -120,7 +120,7 @@ class IndexController extends UserAwareController implements KernelControllerEve
     }
 
     /**
-     * @Route("/get-fields", name="pimcore_ecommerceframework_index_getfields", methods={"GET"})
+     * @Route("/get-fields", name="catlyn_ecommerceframework_index_getfields", methods={"GET"})
      *
      *
      */
@@ -174,7 +174,7 @@ class IndexController extends UserAwareController implements KernelControllerEve
     }
 
     /**
-     * @Route("/get-all-tenants", name="pimcore_ecommerceframework_index_getalltenants", methods={"GET"})
+     * @Route("/get-all-tenants", name="catlyn_ecommerceframework_index_getalltenants", methods={"GET"})
      *
      *
      */

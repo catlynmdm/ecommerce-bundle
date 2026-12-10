@@ -14,12 +14,12 @@ declare(strict_types=1);
  *  @license    http://www.pimcore.org/license     GPLv3 and PCL
  */
 
-namespace Pimcore\Bundle\EcommerceFrameworkBundle\IndexService\Worker;
+namespace Catlyn\EcommerceBundle\IndexService\Worker;
 
 use Doctrine\DBAL\Connection;
-use Pimcore\Bundle\EcommerceFrameworkBundle\IndexService\Config\OptimizedMysql as OptimizedMysqlConfig;
-use Pimcore\Bundle\EcommerceFrameworkBundle\Model\IndexableInterface;
-use Pimcore\Logger;
+use Catlyn\EcommerceBundle\IndexService\Config\OptimizedMysql as OptimizedMysqlConfig;
+use Catlyn\EcommerceBundle\Model\IndexableInterface;
+use Catlyn\Logger;
 use Psr\Log\LoggerInterface;
 use Symfony\Component\EventDispatcher\EventDispatcherInterface;
 
@@ -38,11 +38,11 @@ class OptimizedMysql extends AbstractMockupCacheWorker implements BatchProcessin
 
     protected LoggerInterface $logger;
 
-    public function __construct(OptimizedMysqlConfig $tenantConfig, Connection $db, EventDispatcherInterface $eventDispatcher, LoggerInterface $pimcoreEcommerceSqlLogger)
+    public function __construct(OptimizedMysqlConfig $tenantConfig, Connection $db, EventDispatcherInterface $eventDispatcher, LoggerInterface $catlynEcommerceSqlLogger)
     {
         parent::__construct($tenantConfig, $db, $eventDispatcher);
 
-        $this->logger = $pimcoreEcommerceSqlLogger;
+        $this->logger = $catlynEcommerceSqlLogger;
         $this->mySqlHelper = new Helper\MySql($tenantConfig, $db);
     }
 
@@ -176,8 +176,8 @@ class OptimizedMysql extends AbstractMockupCacheWorker implements BatchProcessin
         $this->mySqlHelper->__destruct();
     }
 
-    public function getProductList(): \Pimcore\Bundle\EcommerceFrameworkBundle\IndexService\ProductList\DefaultMysql
+    public function getProductList(): \Catlyn\EcommerceBundle\IndexService\ProductList\DefaultMysql
     {
-        return new \Pimcore\Bundle\EcommerceFrameworkBundle\IndexService\ProductList\DefaultMysql($this->getTenantConfig(), $this->logger);
+        return new \Catlyn\EcommerceBundle\IndexService\ProductList\DefaultMysql($this->getTenantConfig(), $this->logger);
     }
 }

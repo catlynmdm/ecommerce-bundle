@@ -11,12 +11,12 @@
  * @license    http://www.pimcore.org/license     GPLv3 and PCL
  */
 
-pimcore.registerNS("pimcore.bundle.EcommerceFramework.VoucherSeriesTab");
+catlyn.registerNS("catlyn.bundle.EcommerceFramework.VoucherSeriesTab");
 
 /**
  * @private
  */
-pimcore.bundle.EcommerceFramework.VoucherSeriesTab = Class.create({
+catlyn.bundle.EcommerceFramework.VoucherSeriesTab = Class.create({
 
     title: t('bundle_ecommerce_vouchertoolkit_tab'),
     iconCls: 'plugin_voucherservice_icon',
@@ -28,7 +28,7 @@ pimcore.bundle.EcommerceFramework.VoucherSeriesTab = Class.create({
         this.id = object.id;
         this.src = this.src + "?id=" + this.id;
         this.type = type;
-        this.src = Routing.generate('pimcore_ecommerce_backend_voucher_voucher-code-tab', {id: this.id});
+        this.src = Routing.generate('catlyn_ecommerce_backend_voucher_voucher-code-tab', {id: this.id});
     },
 
     getLayout: function () {
@@ -36,7 +36,7 @@ pimcore.bundle.EcommerceFramework.VoucherSeriesTab = Class.create({
 
             this.reloadButton = new Ext.Button({
                 text: t("reload"),
-                iconCls: "pimcore_icon_reload",
+                iconCls: "catlyn_icon_reload",
                 handler: this.reload.bind(this)
             });
 

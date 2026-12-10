@@ -14,9 +14,9 @@ declare(strict_types=1);
  *  @license    http://www.pimcore.org/license     GPLv3 and PCL
  */
 
-namespace Pimcore\Bundle\EcommerceFrameworkBundle\IndexService\Config;
+namespace Catlyn\EcommerceBundle\IndexService\Config;
 
-use Pimcore\Bundle\EcommerceFrameworkBundle\Model\IndexableInterface;
+use Catlyn\EcommerceBundle\Model\IndexableInterface;
 
 /**
  * Sample implementation for sub-tenants based on elastic search.
@@ -41,7 +41,7 @@ class DefaultElasticSearchSubTenantConfig extends ElasticSearch
     /**
      * in case of subtenants returns an array containing all sub tenants
      *
-     * In this case tenants are also Pimcore objects and are assigned to product objects.
+     * In this case tenants are also Catlyn objects and are assigned to product objects.
      * This method extracts assigned tenants and returns an array of subtenant-IDs
      *
      *

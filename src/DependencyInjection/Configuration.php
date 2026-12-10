@@ -15,37 +15,37 @@ declare(strict_types=1);
  *  @license    http://www.pimcore.org/license     GPLv3 and PCL
  */
 
-namespace Pimcore\Bundle\EcommerceFrameworkBundle\DependencyInjection;
+namespace Catlyn\EcommerceBundle\DependencyInjection;
 
-use Pimcore\Bundle\CoreBundle\DependencyInjection\Config\Processor\PlaceholderProcessor;
-use Pimcore\Bundle\EcommerceFrameworkBundle\CartManager\Cart;
-use Pimcore\Bundle\EcommerceFrameworkBundle\CartManager\CartFactory;
-use Pimcore\Bundle\EcommerceFrameworkBundle\CartManager\CartPriceCalculator;
-use Pimcore\Bundle\EcommerceFrameworkBundle\CartManager\CartPriceCalculatorFactory;
-use Pimcore\Bundle\EcommerceFrameworkBundle\CartManager\MultiCartManager;
-use Pimcore\Bundle\EcommerceFrameworkBundle\CartManager\SessionCart;
-use Pimcore\Bundle\EcommerceFrameworkBundle\CheckoutManager\CheckoutManagerFactory;
-use Pimcore\Bundle\EcommerceFrameworkBundle\CheckoutManager\V7\CommitOrderProcessor;
-use Pimcore\Bundle\EcommerceFrameworkBundle\DependencyInjection\Config\Processor\TenantProcessor;
-use Pimcore\Bundle\EcommerceFrameworkBundle\DependencyInjection\IndexService\DefaultWorkerConfigMapper;
-use Pimcore\Bundle\EcommerceFrameworkBundle\Factory;
-use Pimcore\Bundle\EcommerceFrameworkBundle\FilterService\FilterService;
-use Pimcore\Bundle\EcommerceFrameworkBundle\IndexService\Config\DefaultMysql;
-use Pimcore\Bundle\EcommerceFrameworkBundle\IndexService\IndexService;
-use Pimcore\Bundle\EcommerceFrameworkBundle\OfferTool\DefaultService as DefaultOfferToolService;
-use Pimcore\Bundle\EcommerceFrameworkBundle\OrderManager\Order\AgentFactory;
-use Pimcore\Bundle\EcommerceFrameworkBundle\OrderManager\Order\Listing;
-use Pimcore\Bundle\EcommerceFrameworkBundle\OrderManager\V7\OrderManager;
-use Pimcore\Bundle\EcommerceFrameworkBundle\PaymentManager\PaymentManager;
-use Pimcore\Bundle\EcommerceFrameworkBundle\PricingManager\Environment;
-use Pimcore\Bundle\EcommerceFrameworkBundle\PricingManager\PriceInfo;
-use Pimcore\Bundle\EcommerceFrameworkBundle\PricingManager\PricingManager;
-use Pimcore\Bundle\EcommerceFrameworkBundle\PricingManager\Rule;
-use Pimcore\Bundle\EcommerceFrameworkBundle\SessionEnvironment;
-use Pimcore\Bundle\EcommerceFrameworkBundle\Tracking\TrackingItemBuilder;
-use Pimcore\Bundle\EcommerceFrameworkBundle\Tracking\TrackingManager;
-use Pimcore\Bundle\EcommerceFrameworkBundle\VoucherService\DefaultService as DefaultVoucherService;
-use Pimcore\Bundle\EcommerceFrameworkBundle\VoucherService\TokenManager\TokenManagerFactory;
+use Catlyn\Bundle\CoreBundle\DependencyInjection\Config\Processor\PlaceholderProcessor;
+use Catlyn\EcommerceBundle\CartManager\Cart;
+use Catlyn\EcommerceBundle\CartManager\CartFactory;
+use Catlyn\EcommerceBundle\CartManager\CartPriceCalculator;
+use Catlyn\EcommerceBundle\CartManager\CartPriceCalculatorFactory;
+use Catlyn\EcommerceBundle\CartManager\MultiCartManager;
+use Catlyn\EcommerceBundle\CartManager\SessionCart;
+use Catlyn\EcommerceBundle\CheckoutManager\CheckoutManagerFactory;
+use Catlyn\EcommerceBundle\CheckoutManager\V7\CommitOrderProcessor;
+use Catlyn\EcommerceBundle\DependencyInjection\Config\Processor\TenantProcessor;
+use Catlyn\EcommerceBundle\DependencyInjection\IndexService\DefaultWorkerConfigMapper;
+use Catlyn\EcommerceBundle\Factory;
+use Catlyn\EcommerceBundle\FilterService\FilterService;
+use Catlyn\EcommerceBundle\IndexService\Config\DefaultMysql;
+use Catlyn\EcommerceBundle\IndexService\IndexService;
+use Catlyn\EcommerceBundle\OfferTool\DefaultService as DefaultOfferToolService;
+use Catlyn\EcommerceBundle\OrderManager\Order\AgentFactory;
+use Catlyn\EcommerceBundle\OrderManager\Order\Listing;
+use Catlyn\EcommerceBundle\OrderManager\V7\OrderManager;
+use Catlyn\EcommerceBundle\PaymentManager\PaymentManager;
+use Catlyn\EcommerceBundle\PricingManager\Environment;
+use Catlyn\EcommerceBundle\PricingManager\PriceInfo;
+use Catlyn\EcommerceBundle\PricingManager\PricingManager;
+use Catlyn\EcommerceBundle\PricingManager\Rule;
+use Catlyn\EcommerceBundle\SessionEnvironment;
+use Catlyn\EcommerceBundle\Tracking\TrackingItemBuilder;
+use Catlyn\EcommerceBundle\Tracking\TrackingManager;
+use Catlyn\EcommerceBundle\VoucherService\DefaultService as DefaultVoucherService;
+use Catlyn\EcommerceBundle\VoucherService\TokenManager\TokenManagerFactory;
 use Symfony\Component\Config\Definition\Builder\ArrayNodeDefinition;
 use Symfony\Component\Config\Definition\Builder\NodeDefinition;
 use Symfony\Component\Config\Definition\Builder\TreeBuilder;
@@ -74,7 +74,7 @@ final class Configuration implements ConfigurationInterface
 
     public function getConfigTreeBuilder(): TreeBuilder
     {
-        $treeBuilder = new TreeBuilder('pimcore_ecommerce_framework');
+        $treeBuilder = new TreeBuilder('catlyn_ecommerce');
 
         /** @var ArrayNodeDefinition $rootNode */
         $rootNode = $treeBuilder->getRootNode();
@@ -83,7 +83,7 @@ final class Configuration implements ConfigurationInterface
         $this->addRootNodeChildren($rootNode);
 
         $rootNode
-            ->append($this->buildPimcoreNode())
+            ->append($this->buildCatlynNode())
             ->append($this->buildFactoryNode())
             ->append($this->buildEnvironmentNode())
             ->append($this->buildCartManagerNode())
@@ -114,17 +114,17 @@ final class Configuration implements ConfigurationInterface
             ->end();
     }
 
-    private function buildPimcoreNode(): NodeDefinition
+    private function buildCatlynNode(): NodeDefinition
     {
-        $builder = new TreeBuilder('pimcore');
+        $builder = new TreeBuilder('catlyn');
 
-        /** @var ArrayNodeDefinition $pimcore */
-        $pimcore = $builder->getRootNode();
-        $pimcore
+        /** @var ArrayNodeDefinition $catlyn */
+        $catlyn = $builder->getRootNode();
+        $catlyn
             ->addDefaultsIfNotSet()
-            ->info('Configuration of Pimcore backend menu entries');
+            ->info('Configuration of Catlyn backend menu entries');
 
-        $pimcore
+        $catlyn
             ->children()
                 ->arrayNode('menu')
                     ->addDefaultsIfNotSet()
@@ -140,7 +140,7 @@ final class Configuration implements ConfigurationInterface
                             ->info('Configuring order list menu - enabling/disabling and defining route of order list to inject custom implementations of order backend.')
                             ->children()
                                 ->scalarNode('route')
-                                    ->defaultValue('pimcore_ecommerce_backend_admin-order_list')
+                                    ->defaultValue('catlyn_ecommerce_backend_admin-order_list')
                                 ->end()
                                 ->scalarNode('path')
                                     ->defaultNull()
@@ -151,7 +151,7 @@ final class Configuration implements ConfigurationInterface
                 ->end()
             ->end();
 
-        return $pimcore;
+        return $catlyn;
     }
 
     private function buildFactoryNode(): NodeDefinition
@@ -221,13 +221,13 @@ final class Configuration implements ConfigurationInterface
                         'default' => [
                             'cart' => [
                                 'factory_options' => [
-                                    'cart_class_name' => 'Pimcore\Bundle\EcommerceFrameworkBundle\CartManager\Cart',
+                                    'cart_class_name' => 'Catlyn\EcommerceBundle\CartManager\Cart',
                                 ],
                             ],
                             'price_calculator' => [
                                 'modificators' => [
                                     'shipping' => [
-                                        'class' => 'Pimcore\Bundle\EcommerceFrameworkBundle\CartManager\CartPriceModificator\Shipping',
+                                        'class' => 'Catlyn\EcommerceBundle\CartManager\CartPriceModificator\Shipping',
                                         'options' => [
                                             'charge' => '5.90',
                                         ],
@@ -353,18 +353,18 @@ final class Configuration implements ConfigurationInterface
                                 ->addDefaultsIfNotSet()
                                 ->children()
                                     ->scalarNode('customer_class')
-                                        ->info('Pimcore object class for customers')
-                                        ->defaultValue('\\Pimcore\\Model\\DataObject\\Customer')
+                                        ->info('Catlyn object class for customers')
+                                        ->defaultValue('\\Catlyn\\Model\\DataObject\\Customer')
                                         ->cannotBeEmpty()
                                     ->end()
                                     ->scalarNode('order_class')
-                                        ->info('Pimcore object class for orders')
-                                        ->defaultValue('\\Pimcore\\Model\\DataObject\\OnlineShopOrder')
+                                        ->info('Catlyn object class for orders')
+                                        ->defaultValue('\\Catlyn\\Model\\DataObject\\OnlineShopOrder')
                                         ->cannotBeEmpty()
                                     ->end()
                                     ->scalarNode('order_item_class')
-                                        ->info('Pimcore object class for order items')
-                                        ->defaultValue('\\Pimcore\\Model\\DataObject\\OnlineShopOrderItem')
+                                        ->info('Catlyn object class for order items')
+                                        ->defaultValue('\\Catlyn\\Model\\DataObject\\OnlineShopOrderItem')
                                         ->cannotBeEmpty()
                                     ->end()
                                     ->scalarNode('list_class')
@@ -382,7 +382,7 @@ final class Configuration implements ConfigurationInterface
                                         ->defaultValue('/order/%%Y/%%m/%%d')
 //                                        ->cannotBeEmpty()   //Since it's deprecated, it can be left empty once the replacement is set
                                         ->setDeprecated(
-                                            'pimcore/ecommerce-framework-bundle',
+                                            'catlyn/ecommerce-framework-bundle',
                                             '1.1',
                                             'The "%node%" option is deprecated. Use "order_parent_path" instead and adapt to use Carbon placeholders.'
                                         )
@@ -1039,19 +1039,19 @@ final class Configuration implements ConfigurationInterface
                     ->addDefaultsIfNotSet()
                     ->children()
                         ->scalarNode('offer_class')
-                            ->info('Pimcore object class for offers')
+                            ->info('Catlyn object class for offers')
                             ->cannotBeEmpty()
-                            ->defaultValue('Pimcore\\Model\\DataObject\\OfferToolOffer')
+                            ->defaultValue('Catlyn\\Model\\DataObject\\OfferToolOffer')
                         ->end()
                         ->scalarNode('offer_item_class')
-                            ->info('Pimcore object class for offer items')
+                            ->info('Catlyn object class for offer items')
                             ->cannotBeEmpty()
-                            ->defaultValue('Pimcore\\Model\\DataObject\\OfferToolOfferItem')
+                            ->defaultValue('Catlyn\\Model\\DataObject\\OfferToolOfferItem')
                         ->end()
                         ->scalarNode('parent_folder_path')
                             ->info('default path for new offers')
                             ->setDeprecated(
-                                'pimcore/ecommerce-framework-bundle',
+                                'catlyn/ecommerce-framework-bundle',
                                 '1.1',
                                 'The "%node%" option is deprecated. Use "offer_parent_path" instead and adapt to use Carbon placeholders.'
                             )

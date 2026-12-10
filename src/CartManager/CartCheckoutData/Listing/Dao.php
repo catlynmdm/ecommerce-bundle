@@ -13,16 +13,16 @@
  *  @license    http://www.pimcore.org/license     GPLv3 and PCL
  */
 
-namespace Pimcore\Bundle\EcommerceFrameworkBundle\CartManager\CartCheckoutData\Listing;
+namespace Catlyn\EcommerceBundle\CartManager\CartCheckoutData\Listing;
 
-use Pimcore\Bundle\EcommerceFrameworkBundle\CartManager\CartCheckoutData;
+use Catlyn\EcommerceBundle\CartManager\CartCheckoutData;
 
 /**
  * @internal
  *
  * @property CartCheckoutData\Listing $model
  */
-class Dao extends \Pimcore\Model\Listing\Dao\AbstractDao
+class Dao extends \Catlyn\Model\Listing\Dao\AbstractDao
 {
     public function load(): array
     {
@@ -30,14 +30,14 @@ class Dao extends \Pimcore\Model\Listing\Dao\AbstractDao
 
         $cartCheckoutDataItems = $this->db->fetchAllAssociative(
             'SELECT cartid, `key` FROM '
-            . \Pimcore\Bundle\EcommerceFrameworkBundle\CartManager\CartCheckoutData\Dao::TABLE_NAME
+            . \Catlyn\EcommerceBundle\CartManager\CartCheckoutData\Dao::TABLE_NAME
             . $this->getCondition() . $this->getOrder() . $this->getOffsetLimit(),
             $this->model->getConditionVariables(),
             $this->model->getConditionVariableTypes(),
         );
 
         foreach ($cartCheckoutDataItems as $item) {
-            $items[] = \Pimcore\Bundle\EcommerceFrameworkBundle\CartManager\CartCheckoutData::getByKeyCartId($item['key'], $item['cartid']);
+            $items[] = \Catlyn\EcommerceBundle\CartManager\CartCheckoutData::getByKeyCartId($item['key'], $item['cartid']);
         }
         $this->model->setCartCheckoutDataItems($items);
 
@@ -49,7 +49,7 @@ class Dao extends \Pimcore\Model\Listing\Dao\AbstractDao
         try {
             return (int)$this->db->fetchOne(
                 'SELECT COUNT(*) FROM `'
-                . \Pimcore\Bundle\EcommerceFrameworkBundle\CartManager\CartCheckoutData\Dao::TABLE_NAME
+                . \Catlyn\EcommerceBundle\CartManager\CartCheckoutData\Dao::TABLE_NAME
                 . '`' . $this->getCondition(),
                 $this->model->getConditionVariables(),
                 $this->model->getConditionVariableTypes(),

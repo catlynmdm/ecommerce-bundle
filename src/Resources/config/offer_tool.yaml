@@ -8,8 +8,8 @@ services:
     # OFFER TOOL
     #
 
-    Pimcore\Bundle\EcommerceFrameworkBundle\OfferTool\DefaultService:
+    Catlyn\EcommerceBundle\OfferTool\DefaultService:
         arguments:
-            - '%pimcore_ecommerce.offer_tool.order_storage.offer_class%'
-            - '%pimcore_ecommerce.offer_tool.order_storage.offer_item_class%'
-            - '%pimcore_ecommerce.offer_tool.order_storage.parent_folder_path%'
+            - '%catlyn_ecommerce.offer_tool.order_storage.offer_class%'
+            - '%catlyn_ecommerce.offer_tool.order_storage.offer_item_class%'
+            - '%catlyn_ecommerce.offer_tool.order_storage.parent_folder_path%'

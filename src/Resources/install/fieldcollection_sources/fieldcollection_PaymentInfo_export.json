@@ -1,6 +1,6 @@
 {
   "key": null,
-  "parentClass": "\\Pimcore\\Bundle\\EcommerceFrameworkBundle\\Model\\AbstractPaymentInformation",
+  "parentClass": "\\Catlyn\\EcommerceBundle\\Model\\AbstractPaymentInformation",
   "implementsInterfaces": "",
   "title": "",
   "group": "Order Details",

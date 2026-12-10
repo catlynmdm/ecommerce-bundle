@@ -14,20 +14,20 @@ declare(strict_types=1);
  *  @license    http://www.pimcore.org/license     GPLv3 and PCL
  */
 
-namespace Pimcore\Bundle\EcommerceFrameworkBundle\IndexService\Worker\ElasticSearch;
+namespace Catlyn\EcommerceBundle\IndexService\Worker\ElasticSearch;
 
 use Doctrine\DBAL\Connection;
 use Elastic\Elasticsearch\Client;
 use Elastic\Elasticsearch\Exception\ClientResponseException;
-use Pimcore\Bundle\EcommerceFrameworkBundle\IndexService\Config\ElasticSearch;
-use Pimcore\Bundle\EcommerceFrameworkBundle\IndexService\Config\ElasticSearchConfigInterface;
-use Pimcore\Bundle\EcommerceFrameworkBundle\IndexService\Config\SearchConfigInterface;
-use Pimcore\Bundle\EcommerceFrameworkBundle\IndexService\Interpreter\RelationInterpreterInterface;
-use Pimcore\Bundle\EcommerceFrameworkBundle\IndexService\ProductList\ProductListInterface;
-use Pimcore\Bundle\EcommerceFrameworkBundle\IndexService\Worker;
-use Pimcore\Bundle\EcommerceFrameworkBundle\Model\IndexableInterface;
-use Pimcore\Logger;
-use Pimcore\Model\Tool\TmpStore;
+use Catlyn\EcommerceBundle\IndexService\Config\ElasticSearch;
+use Catlyn\EcommerceBundle\IndexService\Config\ElasticSearchConfigInterface;
+use Catlyn\EcommerceBundle\IndexService\Config\SearchConfigInterface;
+use Catlyn\EcommerceBundle\IndexService\Interpreter\RelationInterpreterInterface;
+use Catlyn\EcommerceBundle\IndexService\ProductList\ProductListInterface;
+use Catlyn\EcommerceBundle\IndexService\Worker;
+use Catlyn\EcommerceBundle\Model\IndexableInterface;
+use Catlyn\Logger;
+use Catlyn\Model\Tool\TmpStore;
 use Psr\Log\LoggerInterface;
 use Symfony\Component\EventDispatcher\EventDispatcherInterface;
 
@@ -77,14 +77,14 @@ abstract class AbstractElasticSearch extends Worker\ProductCentricBatchProcessin
 
     protected LoggerInterface $logger;
 
-    public function __construct(ElasticSearchConfigInterface $tenantConfig, Connection $db, EventDispatcherInterface $eventDispatcher, LoggerInterface $pimcoreEcommerceEsLogger)
+    public function __construct(ElasticSearchConfigInterface $tenantConfig, Connection $db, EventDispatcherInterface $eventDispatcher, LoggerInterface $catlynEcommerceEsLogger)
     {
         trigger_error(
             'ElasticSearchConfigInterface is deprecated. Use SearchConfigInterface instead.',
             E_USER_DEPRECATED
         );
         parent::__construct($tenantConfig, $db, $eventDispatcher);
-        $this->logger = $pimcoreEcommerceEsLogger;
+        $this->logger = $catlynEcommerceEsLogger;
         $this->indexName = ($tenantConfig->getClientConfig('indexName')) ? strtolower($tenantConfig->getClientConfig('indexName')) : strtolower($this->name);
     }
 
@@ -568,7 +568,7 @@ abstract class AbstractElasticSearch extends Worker\ProductCentricBatchProcessin
     {
         $esClient = $this->getElasticSearchClient();
 
-        $storeEntry = \Pimcore\Db::get()->fetchAssociative('SELECT * FROM ' . $this->getStoreTableName() . ' WHERE  id=? AND tenant=? ', [$objectId, $this->getTenantConfig()->getTenantName()]);
+        $storeEntry = \Catlyn\Db::get()->fetchAssociative('SELECT * FROM ' . $this->getStoreTableName() . ' WHERE  id=? AND tenant=? ', [$objectId, $this->getTenantConfig()->getTenantName()]);
         if ($storeEntry) {
             $isLocked = $this->checkIndexLock(false);
             if ($isLocked) {

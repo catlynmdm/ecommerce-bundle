@@ -14,18 +14,18 @@ declare(strict_types=1);
  *  @license    http://www.pimcore.org/license     GPLv3 and PCL
  */
 
-namespace Pimcore\Bundle\EcommerceFrameworkBundle\CartManager\Cart;
+namespace Catlyn\EcommerceBundle\CartManager\Cart;
 
-use Pimcore\Bundle\EcommerceFrameworkBundle\Factory;
+use Catlyn\EcommerceBundle\Factory;
 
 /**
- * @method \Pimcore\Bundle\EcommerceFrameworkBundle\CartManager\Cart[] load()
- * @method \Pimcore\Bundle\EcommerceFrameworkBundle\CartManager\Cart|false current()
+ * @method \Catlyn\EcommerceBundle\CartManager\Cart[] load()
+ * @method \Catlyn\EcommerceBundle\CartManager\Cart|false current()
  * @method int getTotalCount()
- * @method \Pimcore\Bundle\EcommerceFrameworkBundle\CartManager\Cart\Listing\Dao getDao()
+ * @method \Catlyn\EcommerceBundle\CartManager\Cart\Listing\Dao getDao()
  * @method void setCartClass(string $cartClass)
  */
-class Listing extends \Pimcore\Model\Listing\AbstractListing
+class Listing extends \Catlyn\Model\Listing\AbstractListing
 {
     public function __construct()
     {

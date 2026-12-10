@@ -13,11 +13,11 @@
  *  @license    http://www.pimcore.org/license     GPLv3 and PCL
  */
 
-namespace Pimcore\Bundle\EcommerceFrameworkBundle\IndexService\ProductList\DefaultMysql;
+namespace Catlyn\EcommerceBundle\IndexService\ProductList\DefaultMysql;
 
 use Doctrine\DBAL\Connection;
-use Pimcore\Bundle\EcommerceFrameworkBundle\IndexService\ProductList\DefaultMysql;
-use Pimcore\Bundle\EcommerceFrameworkBundle\IndexService\ProductList\ProductListInterface;
+use Catlyn\EcommerceBundle\IndexService\ProductList\DefaultMysql;
+use Catlyn\EcommerceBundle\IndexService\ProductList\ProductListInterface;
 use Psr\Log\LoggerInterface;
 
 /**
@@ -36,7 +36,7 @@ class Dao
     public function __construct(DefaultMysql $model, LoggerInterface $logger)
     {
         $this->model = $model;
-        $this->db = \Pimcore\Db::get();
+        $this->db = \Catlyn\Db::get();
 
         $this->logger = $logger;
     }

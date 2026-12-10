@@ -14,9 +14,9 @@ declare(strict_types=1);
  *  @license    http://www.pimcore.org/license     GPLv3 and PCL
  */
 
-namespace Pimcore\Bundle\EcommerceFrameworkBundle\VoucherService;
+namespace Catlyn\EcommerceBundle\VoucherService;
 
-use Pimcore\Bundle\EcommerceFrameworkBundle\PricingManager\RuleInterface;
+use Catlyn\EcommerceBundle\PricingManager\RuleInterface;
 
 class PricingManagerTokenInformation
 {

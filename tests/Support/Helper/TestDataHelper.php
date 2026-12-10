@@ -14,13 +14,13 @@ declare(strict_types=1);
  *  @license    http://www.pimcore.org/license     GPLv3 and PCL
  */
 
-namespace Pimcore\Bundle\EcommerceFrameworkBundle\Tests\Support\Helper;
+namespace Catlyn\EcommerceBundle\Tests\Support\Helper;
 
-use Pimcore\Bundle\EcommerceFrameworkBundle\CoreExtensions\ObjectData\IndexFieldSelection;
-use Pimcore\Model\DataObject;
-use Pimcore\Model\DataObject\ClassDefinition\Data;
-use Pimcore\Model\DataObject\Concrete;
-use Pimcore\Tests\Support\Helper\AbstractTestDataHelper;
+use Catlyn\EcommerceBundle\CoreExtensions\ObjectData\IndexFieldSelection;
+use Catlyn\Model\DataObject;
+use Catlyn\Model\DataObject\ClassDefinition\Data;
+use Catlyn\Model\DataObject\Concrete;
+use Catlyn\Tests\Support\Helper\AbstractTestDataHelper;
 
 class TestDataHelper extends AbstractTestDataHelper
 {

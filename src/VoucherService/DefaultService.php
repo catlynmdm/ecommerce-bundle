@@ -14,18 +14,18 @@ declare(strict_types=1);
  *  @license    http://www.pimcore.org/license     GPLv3 and PCL
  */
 
-namespace Pimcore\Bundle\EcommerceFrameworkBundle\VoucherService;
+namespace Catlyn\EcommerceBundle\VoucherService;
 
-use Pimcore\Bundle\EcommerceFrameworkBundle\CartManager\CartInterface ;
-use Pimcore\Bundle\EcommerceFrameworkBundle\Exception\UnsupportedException;
-use Pimcore\Bundle\EcommerceFrameworkBundle\Exception\VoucherServiceException;
-use Pimcore\Bundle\EcommerceFrameworkBundle\Factory;
-use Pimcore\Bundle\EcommerceFrameworkBundle\Model\AbstractOrder;
-use Pimcore\Bundle\EcommerceFrameworkBundle\Model\AbstractVoucherSeries;
-use Pimcore\Bundle\EcommerceFrameworkBundle\PricingManager\Condition\VoucherToken;
-use Pimcore\Bundle\EcommerceFrameworkBundle\PricingManager\PricingManager;
-use Pimcore\Bundle\EcommerceFrameworkBundle\VoucherService\Token as VoucherServiceToken;
-use Pimcore\Localization\LocaleServiceInterface;
+use Catlyn\EcommerceBundle\CartManager\CartInterface ;
+use Catlyn\EcommerceBundle\Exception\UnsupportedException;
+use Catlyn\EcommerceBundle\Exception\VoucherServiceException;
+use Catlyn\EcommerceBundle\Factory;
+use Catlyn\EcommerceBundle\Model\AbstractOrder;
+use Catlyn\EcommerceBundle\Model\AbstractVoucherSeries;
+use Catlyn\EcommerceBundle\PricingManager\Condition\VoucherToken;
+use Catlyn\EcommerceBundle\PricingManager\PricingManager;
+use Catlyn\EcommerceBundle\VoucherService\Token as VoucherServiceToken;
+use Catlyn\Localization\LocaleServiceInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 
 class DefaultService implements VoucherServiceInterface
@@ -123,7 +123,7 @@ class DefaultService implements VoucherServiceInterface
      *
      *
      */
-    public function removeAppliedTokenFromOrder(\Pimcore\Model\DataObject\OnlineShopVoucherToken $tokenObject, AbstractOrder $order): bool
+    public function removeAppliedTokenFromOrder(\Catlyn\Model\DataObject\OnlineShopVoucherToken $tokenObject, AbstractOrder $order): bool
     {
         /** @var AbstractVoucherSeries $series */
         $series = $tokenObject->getVoucherSeries();
@@ -250,7 +250,7 @@ class DefaultService implements VoucherServiceInterface
         return Reservation::cleanUpReservations($this->reservationMinutesThreshold, $seriesId);
     }
 
-    public function cleanUpVoucherSeries(\Pimcore\Model\DataObject\OnlineShopVoucherSeries $series): bool
+    public function cleanUpVoucherSeries(\Catlyn\Model\DataObject\OnlineShopVoucherSeries $series): bool
     {
         return Token\Listing::cleanUpAllTokens($series->getId());
     }
@@ -267,7 +267,7 @@ class DefaultService implements VoucherServiceInterface
     public function getTokenManager(string $code): ?TokenManager\TokenManagerInterface
     {
         if ($token = Token::getByCode($code)) {
-            if ($series = \Pimcore\Model\DataObject\OnlineShopVoucherSeries::getById($token->getVoucherSeriesId())) {
+            if ($series = \Catlyn\Model\DataObject\OnlineShopVoucherSeries::getById($token->getVoucherSeriesId())) {
                 return $series->getTokenManager();
             }
         }

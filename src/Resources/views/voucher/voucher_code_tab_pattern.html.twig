@@ -1,4 +1,4 @@
-{% extends '@PimcoreEcommerceFramework/voucher/voucher_layout.html.twig' %}
+{% extends '@CatlynEcommerce/voucher/voucher_layout.html.twig' %}
 
 {% block content %}
     {% set seriesId = app.request.get('id') %}
@@ -52,7 +52,7 @@
                         <div class="col col-sm-4 text-end">
                             <div class="btn-group">
                                 {% if supportsExport %}
-                                    {% set exportUrl = path('pimcore_ecommerce_backend_voucher_export-tokens', urlParams|merge({'format': 'csv'})) %}
+                                    {% set exportUrl = path('catlyn_ecommerce_backend_voucher_export-tokens', urlParams|merge({'format': 'csv'})) %}
                                     <a class="btn btn-secondary" href="{{ exportUrl }}" target="_blank">
                                         <span class="fa fa-file-export"></span>
                                         {{ 'bundle_ecommerce_voucherservice_export-button'|trans([],'admin') }}
@@ -70,7 +70,7 @@
                                     <h4 style="float: left;"><i class="fa fa-list"></i> {{ 'bundle_ecommerce_voucherservice_token-overview-headline'|trans([],'admin') }}</h4>
                                 </div>
                                 <div class="col col-sm-7 text-end">
-                                    {% include "@PimcoreEcommerceFramework/voucher/parts/paginator.html.twig" with {'paginationVariables': paginator.getPaginationData() } %}
+                                    {% include "@CatlynEcommerce/voucher/parts/paginator.html.twig" with {'paginationVariables': paginator.getPaginationData() } %}
                                 </div>
                             </div>
                             <div class="row">
@@ -82,9 +82,9 @@
                                 {% if pagesCount is defined %}
                                     <div class="col col-sm-6 text-end">
                                         <h6 class="subtitle pages">{{ ('bundle_ecommerce_voucherservice_tokens-per-page')|trans([],'admin') }}
-                                            <a class="pages-count {{ ( pagesCount == 25? 'active') }}" href="{{ pimcore_url({'tokensPerPage': 25}) }}">25</a>
-                                            <a class="pages-count {{ (pagesCount == 75? 'active') }}" href="{{ pimcore_url({'tokensPerPage': 75}) }}">75</a>
-                                            <a class="pages-count {{ (pagesCount == 150? 'active') }}" href="{{ pimcore_url({'tokensPerPage': 150}) }}">150</a>
+                                            <a class="pages-count {{ ( pagesCount == 25? 'active') }}" href="{{ catlyn_url({'tokensPerPage': 25}) }}">25</a>
+                                            <a class="pages-count {{ (pagesCount == 75? 'active') }}" href="{{ catlyn_url({'tokensPerPage': 75}) }}">75</a>
+                                            <a class="pages-count {{ (pagesCount == 150? 'active') }}" href="{{ catlyn_url({'tokensPerPage': 150}) }}">150</a>
                                         </h6>
                                     </div>
                                 {% endif %}
@@ -123,7 +123,7 @@
                             <div class="col col-sm-4 filter token-filter">
                                 <h3><i class="fa fa-search"></i> {{ ('bundle_ecommerce_voucherservice_filter-headline')|trans([],'admin') }}</h3>
 
-                                <form class="form-horizontal js-filter-form" action="{{ pimcore_url([], null, true) }}">
+                                <form class="form-horizontal js-filter-form" action="{{ catlyn_url([], null, true) }}">
                                     <div class="mb-3">
                                             <label>{{ ('bundle_ecommerce_voucherservice_filter-token')|trans([],'admin') }}</label>
                                             <input type="text" name="token" value="{{ app.request.get('token') }}" placeholder="token"
@@ -192,7 +192,7 @@
                         </div>
                     </div>
 
-                    {% include "@PimcoreEcommerceFramework/voucher/parts/statistics.html.twig" with {'statistics': statistics, 'colors': colors} %}
+                    {% include "@CatlynEcommerce/voucher/parts/statistics.html.twig" with {'statistics': statistics, 'colors': colors} %}
 
                 </div>
             </div>
@@ -200,17 +200,17 @@
     </div>
 
     {#Modal Templates#}
-    {% include "@PimcoreEcommerceFramework/voucher/parts/modals/pattern/cleanup_modal.html.twig" with {'id': seriesId} %}
-    {% include "@PimcoreEcommerceFramework/voucher/parts/modals/pattern/generate_modal.html.twig" with {'settings': settings, 'urlParams': urlParams} %}
-    {% include "@PimcoreEcommerceFramework/voucher/parts/modals/cleanup_reservations_modal.html.twig" with {'urlParams': urlParams} %}
+    {% include "@CatlynEcommerce/voucher/parts/modals/pattern/cleanup_modal.html.twig" with {'id': seriesId} %}
+    {% include "@CatlynEcommerce/voucher/parts/modals/pattern/generate_modal.html.twig" with {'settings': settings, 'urlParams': urlParams} %}
+    {% include "@CatlynEcommerce/voucher/parts/modals/cleanup_reservations_modal.html.twig" with {'urlParams': urlParams} %}
 
     <!--Script for statistics-->
     {% if statistics['usage'] is iterable  %}
-        {% include "@PimcoreEcommerceFramework/voucher/parts/usage_statistic_script.html.twig" with {'usage': statistics['usage'], 'colors': colors} %}
+        {% include "@CatlynEcommerce/voucher/parts/usage_statistic_script.html.twig" with {'usage': statistics['usage'], 'colors': colors} %}
     {% endif %}
 
     <!--Script for tab view-->
-    <script {{ pimcore_csp.getNonceHtmlAttribute()|raw }}>
+    <script {{ catlyn_csp.getNonceHtmlAttribute()|raw }}>
         document.addEventListener("DOMContentLoaded", function(event) {
             var documentBody = document.getElementsByTagName("body")[0];
             /**

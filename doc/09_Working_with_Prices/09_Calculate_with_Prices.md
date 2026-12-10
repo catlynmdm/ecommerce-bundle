@@ -5,7 +5,7 @@ if you want to know details), and exact numbers are a strict demand to e-commerc
 uses [`Decimal`](https://github.com/pimcore/ecommerce-framework-bundle/tree/1.x/src/Type/Decimal.php)
 value objects instead of floats to represent prices. These value objects internally store the represented value as integer
 by defining a fixed amount of supported digits (so-called `scale`) after the comma and by multiplying the actual value
-with the given scale on construction. The scale is set to 4 by default, but can be changed globally in the `pimcore_ecommerce_framework.decimal_scale`
+with the given scale on construction. The scale is set to 4 by default, but can be changed globally in the `catlyn_ecommerce.decimal_scale`
 config entry.
 
 An example: Given a scale of 4, a `Decimal` will internally represent a number of `123.45` as `1234500` by calculating
@@ -29,7 +29,7 @@ A usage example:
 ```php
 <?php
 
-use Pimcore\Bundle\EcommerceFrameworkBundle\Type\Decimal;
+use Catlyn\EcommerceBundle\Type\Decimal;
 
 $a = Decimal::create(10);
 $b = Decimal::create(20);
@@ -76,7 +76,7 @@ You can influence how rounding is applied by specifying the `$roundingMode` para
 ```
 <?php
 
-use Pimcore\Bundle\EcommerceFrameworkBundle\Type\Decimal;
+use Catlyn\EcommerceBundle\Type\Decimal;
 
 var_dump(Decimal::create('123.55555', 4, PHP_ROUND_HALF_DOWN)->asString()); // 123.5555
 var_dump(Decimal::create('123.55555', 4, PHP_ROUND_HALF_UP)->asString());   // 123.5556
@@ -87,7 +87,7 @@ Please be aware that as rounding is applied only when exceeding the scale, the f
 ```
 <?php
 
-use Pimcore\Bundle\EcommerceFrameworkBundle\Type\Decimal;
+use Catlyn\EcommerceBundle\Type\Decimal;
 
 // supported by scale -> 1.9999
 var_dump(Decimal::create('1.9999')->asString());
@@ -106,7 +106,7 @@ tax or discount calculations, reports), you're free to calculate at a higher sca
 ```php
 <?php
 
-use Pimcore\Bundle\EcommerceFrameworkBundle\Type\Decimal;
+use Catlyn\EcommerceBundle\Type\Decimal;
 
 // operate at a high scale supporting 8 digits after the comma
 $a = Decimal::create(10, 8);

@@ -14,28 +14,28 @@ declare(strict_types=1);
  *  @license    http://www.pimcore.org/license     GPLv3 and PCL
  */
 
-namespace Pimcore\Bundle\EcommerceFrameworkBundle\Event;
+namespace Catlyn\EcommerceBundle\Event;
 
 final class CheckoutManagerEvents
 {
     /**
-     * @Event("Pimcore\Bundle\EcommerceFrameworkBundle\Event\Model\CheckoutManagerStepsEvent")
+     * @Event("Catlyn\EcommerceBundle\Event\Model\CheckoutManagerStepsEvent")
      *
      * @var string
      */
-    const PRE_COMMIT_STEP = 'pimcore.ecommerce.checkoutmanager.preCommitStep';
+    const PRE_COMMIT_STEP = 'catlyn.ecommerce.checkoutmanager.preCommitStep';
 
     /**
-     * @Event("Pimcore\Bundle\EcommerceFrameworkBundle\Event\Model\CheckoutManagerStepsEvent")
+     * @Event("Catlyn\EcommerceBundle\Event\Model\CheckoutManagerStepsEvent")
      *
      * @var string
      */
-    const POST_COMMIT_STEP = 'pimcore.ecommerce.checkoutmanager.postCommitStep';
+    const POST_COMMIT_STEP = 'catlyn.ecommerce.checkoutmanager.postCommitStep';
 
     /**
-     * @Event("Pimcore\Bundle\EcommerceFrameworkBundle\Event\Model\CheckoutManagerStepsEvent")
+     * @Event("Catlyn\EcommerceBundle\Event\Model\CheckoutManagerStepsEvent")
      *
      * @var string
      */
-    const INITIALIZE_STEP_STATE = 'pimcore.ecommerce.checkoutmanager.initializeStepState';
+    const INITIALIZE_STEP_STATE = 'catlyn.ecommerce.checkoutmanager.initializeStepState';
 }

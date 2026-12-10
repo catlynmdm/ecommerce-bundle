@@ -14,12 +14,12 @@ declare(strict_types=1);
  *  @license    http://www.pimcore.org/license     GPLv3 and PCL
  */
 
-namespace Pimcore\Bundle\EcommerceFrameworkBundle\CheckoutManager\V7\HandlePendingPayments;
+namespace Catlyn\EcommerceBundle\CheckoutManager\V7\HandlePendingPayments;
 
-use Pimcore\Bundle\EcommerceFrameworkBundle\CartManager\CartInterface;
-use Pimcore\Bundle\EcommerceFrameworkBundle\Exception\PaymentNotAllowedException;
-use Pimcore\Bundle\EcommerceFrameworkBundle\Model\AbstractOrder;
-use Pimcore\Bundle\EcommerceFrameworkBundle\OrderManager\V7\OrderManagerInterface;
+use Catlyn\EcommerceBundle\CartManager\CartInterface;
+use Catlyn\EcommerceBundle\Exception\PaymentNotAllowedException;
+use Catlyn\EcommerceBundle\Model\AbstractOrder;
+use Catlyn\EcommerceBundle\OrderManager\V7\OrderManagerInterface;
 
 class ThrowExceptionStrategy implements HandlePendingPaymentsStrategyInterface
 {
@@ -27,7 +27,7 @@ class ThrowExceptionStrategy implements HandlePendingPaymentsStrategyInterface
      *
      *
      * @throws PaymentNotAllowedException
-     * @throws \Pimcore\Bundle\EcommerceFrameworkBundle\Exception\UnsupportedException
+     * @throws \Catlyn\EcommerceBundle\Exception\UnsupportedException
      */
     public function handlePaymentNotAllowed(AbstractOrder $order, CartInterface $cart, OrderManagerInterface $orderManager): AbstractOrder
     {

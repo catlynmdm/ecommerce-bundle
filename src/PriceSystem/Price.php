@@ -15,12 +15,12 @@ declare(strict_types=1);
  *  @license    http://www.pimcore.org/license     GPLv3 and PCL
  */
 
-namespace Pimcore\Bundle\EcommerceFrameworkBundle\PriceSystem;
+namespace Catlyn\EcommerceBundle\PriceSystem;
 
-use Pimcore\Bundle\EcommerceFrameworkBundle\Model\Currency;
-use Pimcore\Bundle\EcommerceFrameworkBundle\PriceSystem\TaxManagement\TaxCalculationService;
-use Pimcore\Bundle\EcommerceFrameworkBundle\PriceSystem\TaxManagement\TaxEntry;
-use Pimcore\Bundle\EcommerceFrameworkBundle\Type\Decimal;
+use Catlyn\EcommerceBundle\Model\Currency;
+use Catlyn\EcommerceBundle\PriceSystem\TaxManagement\TaxCalculationService;
+use Catlyn\EcommerceBundle\PriceSystem\TaxManagement\TaxEntry;
+use Catlyn\EcommerceBundle\Type\Decimal;
 
 class Price implements PriceInterface
 {

@@ -14,13 +14,13 @@ declare(strict_types=1);
  *  @license    http://www.pimcore.org/license     GPLv3 and PCL
  */
 
-namespace Pimcore\Bundle\EcommerceFrameworkBundle\CartManager;
+namespace Catlyn\EcommerceBundle\CartManager;
 
-use Pimcore\Bundle\EcommerceFrameworkBundle\CartManager\CartItem\Dao;
-use Pimcore\Bundle\EcommerceFrameworkBundle\Factory;
-use Pimcore\Cache\RuntimeCache;
-use Pimcore\Logger;
-use Pimcore\Model\Exception\NotFoundException;
+use Catlyn\EcommerceBundle\CartManager\CartItem\Dao;
+use Catlyn\EcommerceBundle\Factory;
+use Catlyn\Cache\RuntimeCache;
+use Catlyn\Logger;
+use Catlyn\Model\Exception\NotFoundException;
 
 /**
  * @method Dao getDao()
@@ -97,16 +97,16 @@ class CartItem extends AbstractCartItem implements CartItemInterface
             $this->subItems = [];
 
             $itemClass = get_class($this) . '\\Listing';
-            if (!\Pimcore\Tool::classExists($itemClass)) {
+            if (!\Catlyn\Tool::classExists($itemClass)) {
                 $itemClass = get_class($this) . '_List';
-                if (!\Pimcore\Tool::classExists($itemClass)) {
+                if (!\Catlyn\Tool::classExists($itemClass)) {
                     throw new \Exception("Class $itemClass does not exist.");
                 }
             }
             $itemList = new $itemClass();
             $itemList->setCartItemClassName(get_class($this));
 
-            $db = \Pimcore\Db::get();
+            $db = \Catlyn\Db::get();
             $itemList->setCondition(
                 'cartId = ' . $db->quote((string)$this->getCartId()) .
                 ' AND parentItemKey = ' . $db->quote($this->getItemKey())

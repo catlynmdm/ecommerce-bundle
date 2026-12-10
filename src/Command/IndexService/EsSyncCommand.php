@@ -14,10 +14,10 @@ declare(strict_types=1);
  *  @license    http://www.pimcore.org/license     GPLv3 and PCL
  */
 
-namespace Pimcore\Bundle\EcommerceFrameworkBundle\Command\IndexService;
+namespace Catlyn\EcommerceBundle\Command\IndexService;
 
-use Pimcore\Bundle\EcommerceFrameworkBundle\Factory;
-use Pimcore\Bundle\EcommerceFrameworkBundle\IndexService\Worker\ElasticSearch\AbstractElasticSearch;
+use Catlyn\EcommerceBundle\Factory;
+use Catlyn\EcommerceBundle\IndexService\Worker\ElasticSearch\AbstractElasticSearch;
 use Symfony\Component\Console\Helper\ProgressBar;
 use Symfony\Component\Console\Input\InputArgument;
 use Symfony\Component\Console\Input\InputInterface;
@@ -54,7 +54,7 @@ class EsSyncCommand extends AbstractIndexServiceCommand
     protected function execute(InputInterface $input, OutputInterface $output): int
     {
         trigger_deprecation(
-            'pimcore/ecommerce-framework-bundle',
+            'catlyn/ecommerce-framework-bundle',
             '1.3',
             'The command "%s" is deprecated and will be removed in a future version. Please use the ecommerce:indexservice:search-index-sync instead.',
             $this->getName()

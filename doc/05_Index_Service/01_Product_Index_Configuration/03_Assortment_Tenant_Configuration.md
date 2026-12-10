@@ -22,16 +22,16 @@ For setting up an Assortment Tenant, following steps are necessary:
 - **Implementation of a Tenant Config:**
 The Tenant Config class is the central configuration of an assortment tenant, defines which products are available for 
 the tenant and provides the connection to the used *Product Index* implementation. It needs to implement 
-[`Pimcore\Bundle\EcommerceFrameworkBundle\IndexService\Config\ConfigInterface`](https://github.com/pimcore/ecommerce-framework-bundle/blob/1.x/src/IndexService/Config/ConfigInterface.php). 
+[`Catlyn\EcommerceBundle\IndexService\Config\ConfigInterface`](https://github.com/pimcore/ecommerce-framework-bundle/blob/1.x/src/IndexService/Config/ConfigInterface.php). 
 For detailed information see in-source documentation of the interface. Following implementations are provided by the framework 
 and may be extended:
-   - `Pimcore\Bundle\EcommerceFrameworkBundle\IndexService\Config\DefaultMysql`: Provides a simple mysql implementation of 
+   - `Catlyn\EcommerceBundle\IndexService\Config\DefaultMysql`: Provides a simple mysql implementation of 
    the product index.
-  - `Pimcore\Bundle\EcommerceFrameworkBundle\IndexService\ConfigOptimizedMysql`: Provides an optimized mysql implementation 
+  - `Catlyn\EcommerceBundle\IndexService\ConfigOptimizedMysql`: Provides an optimized mysql implementation 
   of the product index.
-  - `Pimcore\Bundle\EcommerceFrameworkBundle\IndexService\Config\ElasticSearch`: Provides a default [elasticsearch](https://www.elastic.co/) 
+  - `Catlyn\EcommerceBundle\IndexService\Config\ElasticSearch`: Provides a default [elasticsearch](https://www.elastic.co/) 
   implementation of the product index.
-  - `Pimcore\Bundle\EcommerceFrameworkBundle\IndexService\Config\DefaultFindologic`: Provides a default [findologic](https://www.findologic.com/) 
+  - `Catlyn\EcommerceBundle\IndexService\Config\DefaultFindologic`: Provides a default [findologic](https://www.findologic.com/) 
   implementation of the product index.
 
 - **Configuring Assortment Tenants within configuration:**
@@ -44,7 +44,7 @@ You need to declare the service as well so the class can be used. On your servic
 services:
     MyBundle\Service\MySubtenantConfig:
         calls:
-            - [setAttributeFactory, ['@Pimcore\Bundle\EcommerceFrameworkBundle\IndexService\Config\AttributeFactory']]
+            - [setAttributeFactory, ['@Catlyn\EcommerceBundle\IndexService\Config\AttributeFactory']]
 ```
 
 
@@ -92,7 +92,7 @@ The Index Service provides the corresponding Product List implementation based o
 ```php
 <?php
   
-  $factory = \Pimcore\Bundle\EcommerceFrameworkBundle\Factory::getInstance();
+  $factory = \Catlyn\EcommerceBundle\Factory::getInstance();
   
   //setting assortment tenant
   $environment = $factory->getEnvironment();
@@ -110,7 +110,7 @@ assortment tenant.
 ### Implementing an Assortment Subtenant for MySQL
 The mapping which product is assigned to with subtenant is done with an additional mapping table. The necessary 
 joins and conditions are implemented within additional methods within 
-[`Pimcore\Bundle\EcommerceFrameworkBundle\IndexService\Config\MysqlConfigInterface`](https://github.com/pimcore/ecommerce-framework-bundle/blob/1.x/src/IndexService/Config/MysqlConfigInterface.php): 
+[`Catlyn\EcommerceBundle\IndexService\Config\MysqlConfigInterface`](https://github.com/pimcore/ecommerce-framework-bundle/blob/1.x/src/IndexService/Config/MysqlConfigInterface.php): 
  
 ```php
     /**

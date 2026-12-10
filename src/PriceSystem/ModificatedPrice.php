@@ -15,11 +15,11 @@ declare(strict_types=1);
  *  @license    http://www.pimcore.org/license     GPLv3 and PCL
  */
 
-namespace Pimcore\Bundle\EcommerceFrameworkBundle\PriceSystem;
+namespace Catlyn\EcommerceBundle\PriceSystem;
 
-use Pimcore\Bundle\EcommerceFrameworkBundle\Model\Currency;
-use Pimcore\Bundle\EcommerceFrameworkBundle\PricingManager\RuleInterface;
-use Pimcore\Bundle\EcommerceFrameworkBundle\Type\Decimal;
+use Catlyn\EcommerceBundle\Model\Currency;
+use Catlyn\EcommerceBundle\PricingManager\RuleInterface;
+use Catlyn\EcommerceBundle\Type\Decimal;
 
 class ModificatedPrice extends Price implements ModificatedPriceInterface
 {

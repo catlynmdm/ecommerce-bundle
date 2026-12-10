@@ -14,17 +14,17 @@ declare(strict_types=1);
  *  @license    http://www.pimcore.org/license     GPLv3 and PCL
  */
 
-namespace Pimcore\Bundle\EcommerceFrameworkBundle\CartManager\CartCheckoutData;
+namespace Catlyn\EcommerceBundle\CartManager\CartCheckoutData;
 
-use Pimcore\Bundle\EcommerceFrameworkBundle\CartManager\CartCheckoutData;
+use Catlyn\EcommerceBundle\CartManager\CartCheckoutData;
 
 /**
  * @method CartCheckoutData[] load()
  * @method CartCheckoutData|false current()
  * @method int getTotalCount()
- * @method \Pimcore\Bundle\EcommerceFrameworkBundle\CartManager\CartCheckoutData\Listing\Dao getDao()
+ * @method \Catlyn\EcommerceBundle\CartManager\CartCheckoutData\Listing\Dao getDao()
  */
-class Listing extends \Pimcore\Model\Listing\AbstractListing
+class Listing extends \Catlyn\Model\Listing\AbstractListing
 {
     public function isValidOrderKey(string $key): bool
     {

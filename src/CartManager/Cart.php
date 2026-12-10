@@ -14,11 +14,11 @@ declare(strict_types=1);
  *  @license    http://www.pimcore.org/license     GPLv3 and PCL
  */
 
-namespace Pimcore\Bundle\EcommerceFrameworkBundle\CartManager;
+namespace Catlyn\EcommerceBundle\CartManager;
 
-use Pimcore\Cache\RuntimeCache;
-use Pimcore\Logger;
-use Pimcore\Model\Exception\NotFoundException;
+use Catlyn\Cache\RuntimeCache;
+use Catlyn\Logger;
+use Catlyn\Model\Exception\NotFoundException;
 
 /**
  * @method Cart\Dao getDao()
@@ -183,7 +183,7 @@ class Cart extends AbstractCart implements CartInterface
     public static function getAllCartsForUser(int $userId): array
     {
         $list = new Cart\Listing();
-        $db = \Pimcore\Db::get();
+        $db = \Catlyn\Db::get();
         $list->setCondition('userid = ' . $userId);
         $list->setCartClass(get_called_class());
 

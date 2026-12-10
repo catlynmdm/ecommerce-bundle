@@ -15,9 +15,9 @@ declare(strict_types=1);
  *  @license    http://www.pimcore.org/license     GPLv3 and PCL
  */
 
-namespace Pimcore\Bundle\EcommerceFrameworkBundle\PriceSystem;
+namespace Catlyn\EcommerceBundle\PriceSystem;
 
-use Pimcore\Bundle\EcommerceFrameworkBundle\PricingManager\RuleInterface;
+use Catlyn\EcommerceBundle\PricingManager\RuleInterface;
 
 /**
  * Interface for prices returned by price modifcators

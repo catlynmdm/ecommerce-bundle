@@ -14,15 +14,15 @@ declare(strict_types=1);
  *  @license    http://www.pimcore.org/license     GPLv3 and PCL
  */
 
-namespace Pimcore\Bundle\EcommerceFrameworkBundle\CoreExtensions\ClassDefinition;
+namespace Catlyn\EcommerceBundle\CoreExtensions\ClassDefinition;
 
-use Pimcore\Bundle\EcommerceFrameworkBundle\CoreExtensions\ObjectData;
-use Pimcore\Model\DataObject;
-use Pimcore\Model\DataObject\ClassDefinition\Data;
-use Pimcore\Model\DataObject\ClassDefinition\Data\QueryResourcePersistenceAwareInterface;
-use Pimcore\Model\DataObject\ClassDefinition\Data\ResourcePersistenceAwareInterface;
-use Pimcore\Model\DataObject\Concrete;
-use Pimcore\Normalizer\NormalizerInterface;
+use Catlyn\EcommerceBundle\CoreExtensions\ObjectData;
+use Catlyn\Model\DataObject;
+use Catlyn\Model\DataObject\ClassDefinition\Data;
+use Catlyn\Model\DataObject\ClassDefinition\Data\QueryResourcePersistenceAwareInterface;
+use Catlyn\Model\DataObject\ClassDefinition\Data\ResourcePersistenceAwareInterface;
+use Catlyn\Model\DataObject\Concrete;
+use Catlyn\Normalizer\NormalizerInterface;
 
 class IndexFieldSelection extends Data implements ResourcePersistenceAwareInterface, QueryResourcePersistenceAwareInterface, NormalizerInterface
 {
@@ -81,7 +81,7 @@ class IndexFieldSelection extends Data implements ResourcePersistenceAwareInterf
     }
 
     /**
-     * @param null|\Pimcore\Model\DataObject\AbstractObject $object
+     * @param null|\Catlyn\Model\DataObject\AbstractObject $object
      *
      * @see ResourcePersistenceAwareInterface::getDataForResource
      *
@@ -104,7 +104,7 @@ class IndexFieldSelection extends Data implements ResourcePersistenceAwareInterf
     }
 
     /**
-     * @param null|\Pimcore\Model\DataObject\AbstractObject $object
+     * @param null|\Catlyn\Model\DataObject\AbstractObject $object
      *
      * @see ResourcePersistenceAwareInterface::getDataFromResource
      *
@@ -119,7 +119,7 @@ class IndexFieldSelection extends Data implements ResourcePersistenceAwareInterf
     }
 
     /**
-     * @param null|\Pimcore\Model\DataObject\AbstractObject $object
+     * @param null|\Catlyn\Model\DataObject\AbstractObject $object
      *
      * @see QueryResourcePersistenceAwareInterface::getDataForQueryResource
      */
@@ -129,7 +129,7 @@ class IndexFieldSelection extends Data implements ResourcePersistenceAwareInterf
     }
 
     /**
-     * @param null|\Pimcore\Model\DataObject\AbstractObject $object
+     * @param null|\Catlyn\Model\DataObject\AbstractObject $object
      *
      * @see Data::getDataForEditmode
      *
@@ -148,7 +148,7 @@ class IndexFieldSelection extends Data implements ResourcePersistenceAwareInterf
     }
 
     /**
-     * @param null|\Pimcore\Model\DataObject\AbstractObject $object
+     * @param null|\Catlyn\Model\DataObject\AbstractObject $object
      *
      * @see Data::getDataFromEditmode
      */

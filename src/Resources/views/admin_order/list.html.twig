@@ -1,4 +1,4 @@
-{% extends '@PimcoreEcommerceFramework/back-office.html.twig' %}
+{% extends '@CatlynEcommerce/back-office.html.twig' %}
 
 {% set urlParams = app.request.query.all %}
 {% block content %}
@@ -81,7 +81,7 @@
         {% for item in paginator.items %}
             <tr>
                 <td>
-                    {% set urlDetail = path('pimcore_ecommerce_backend_admin-order_detail', {'id' : item['OrderId']}|merge(urlParams)) %}
+                    {% set urlDetail = path('catlyn_ecommerce_backend_admin-order_detail', {'id' : item['OrderId']}|merge(urlParams)) %}
                     <a href="{{ urlDetail }}">{{ item['OrderNumber'] }}</a>
                 </td>
                 <td>
@@ -92,7 +92,7 @@
                         {% do date.setTimestamp(item['OrderDate']) %}
                     {% endif %}
 
-                    {{ formatter.formatDateTime(date, constant('\\Pimcore\\Localization\\IntlFormatter::DATETIME_MEDIUM')) }}
+                    {{ formatter.formatDateTime(date, constant('\\Catlyn\\Localization\\IntlFormatter::DATETIME_MEDIUM')) }}
                 </td>
                 <td>{{ item['Items'] }}</td>
                 <td class="text-end">{{ formatter.formatCurrency(item['TotalPrice'], item['Currency']) }}</td>
@@ -102,7 +102,7 @@
     </table>
 
     {% if paginator.getPaginationData().pageCount > 1 %}
-        {% include "@PimcoreEcommerceFramework/includes/paging.html.twig" with {'paginationVariables': paginator.getPaginationData() } %}
+        {% include "@CatlynEcommerce/includes/paging.html.twig" with {'paginationVariables': paginator.getPaginationData() } %}
     {% endif %}
 
     {% set inlineScript %}
@@ -118,7 +118,7 @@
 
     {% endset %}
 
-    {% do pimcore_head_script().appendScript(inlineScript ~ "") %}
+    {% do catlyn_head_script().appendScript(inlineScript ~ "") %}
 {% endblock %}
 
 

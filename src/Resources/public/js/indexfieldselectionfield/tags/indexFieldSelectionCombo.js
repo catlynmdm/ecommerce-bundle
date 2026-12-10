@@ -11,11 +11,11 @@
  * @license    http://www.pimcore.org/license     GPLv3 and PCL
  */
 
-pimcore.registerNS("pimcore.object.tags.indexFieldSelectionCombo");
+catlyn.registerNS("catlyn.object.tags.indexFieldSelectionCombo");
 /**
  * @private
  */
-pimcore.object.tags.indexFieldSelectionCombo = Class.create(pimcore.object.tags.select, {
+catlyn.object.tags.indexFieldSelectionCombo = Class.create(catlyn.object.tags.select, {
 
     type: "indexFieldSelectionCombo",
 
@@ -28,7 +28,7 @@ pimcore.object.tags.indexFieldSelectionCombo = Class.create(pimcore.object.tags.
             autoLoad: true,
             proxy: {
                 type: 'ajax',
-                url: Routing.generate('pimcore_ecommerceframework_index_getfields'),
+                url: Routing.generate('catlyn_ecommerceframework_index_getfields'),
                 reader: {
                     rootProperty: 'data',
                     idProperty: 'key'
@@ -52,7 +52,7 @@ pimcore.object.tags.indexFieldSelectionCombo = Class.create(pimcore.object.tags.
                 autoLoad: true,
                 proxy: {
                     type: 'ajax',
-                    url: Routing.generate('pimcore_ecommerceframework_index_getalltenants'),
+                    url: Routing.generate('catlyn_ecommerceframework_index_getalltenants'),
                     reader: {
                         rootProperty: 'data',
                         idProperty: 'key'

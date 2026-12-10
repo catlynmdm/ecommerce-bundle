@@ -14,13 +14,13 @@ declare(strict_types=1);
  *  @license    http://www.pimcore.org/license     GPLv3 and PCL
  */
 
-namespace Pimcore\Bundle\EcommerceFrameworkBundle\IndexService\Worker;
+namespace Catlyn\EcommerceBundle\IndexService\Worker;
 
-use Pimcore\Bundle\EcommerceFrameworkBundle\Exception\InvalidConfigException;
-use Pimcore\Bundle\EcommerceFrameworkBundle\IndexService\Config\MockupConfigInterface;
-use Pimcore\Bundle\EcommerceFrameworkBundle\Model\DefaultMockup;
-use Pimcore\Cache;
-use Pimcore\Logger;
+use Catlyn\EcommerceBundle\Exception\InvalidConfigException;
+use Catlyn\EcommerceBundle\IndexService\Config\MockupConfigInterface;
+use Catlyn\EcommerceBundle\Model\DefaultMockup;
+use Catlyn\Cache;
+use Catlyn\Logger;
 
 /**
  * provides worker functionality for mockup cache and central store table

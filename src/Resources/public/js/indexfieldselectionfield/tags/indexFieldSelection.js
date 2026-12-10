@@ -11,11 +11,11 @@
  * @license    http://www.pimcore.org/license     GPLv3 and PCL
  */
 
-pimcore.registerNS("pimcore.object.tags.indexFieldSelection");
+catlyn.registerNS("catlyn.object.tags.indexFieldSelection");
 /**
  * @private
  */
-pimcore.object.tags.indexFieldSelection = Class.create(pimcore.object.tags.select, {
+catlyn.object.tags.indexFieldSelection = Class.create(catlyn.object.tags.select, {
 
     type: "indexFieldSelection",
 
@@ -32,7 +32,7 @@ pimcore.object.tags.indexFieldSelection = Class.create(pimcore.object.tags.selec
             autoLoad: true,
             proxy: {
                 type: 'ajax',
-                url: Routing.generate('pimcore_ecommerceframework_index_getfields'),
+                url: Routing.generate('catlyn_ecommerceframework_index_getfields'),
                 reader: {
                     rootProperty: 'data',
                     idProperty: 'key'
@@ -48,7 +48,7 @@ pimcore.object.tags.indexFieldSelection = Class.create(pimcore.object.tags.selec
                 autoLoad: true,
                 proxy: {
                     type: 'ajax',
-                    url: Routing.generate('pimcore_ecommerceframework_index_getvaluesforfilterfield'),
+                    url: Routing.generate('catlyn_ecommerceframework_index_getvaluesforfilterfield'),
                     reader: {
                         rootProperty: 'data',
                         idProperty: 'key'
@@ -91,7 +91,7 @@ pimcore.object.tags.indexFieldSelection = Class.create(pimcore.object.tags.selec
                 autoLoad: true,
                 proxy: {
                     type: 'ajax',
-                    url: Routing.generate('pimcore_ecommerceframework_index_getalltenants'),
+                    url: Routing.generate('catlyn_ecommerceframework_index_getalltenants'),
                     reader: {
                         rootProperty: 'data',
                         idProperty: 'key'

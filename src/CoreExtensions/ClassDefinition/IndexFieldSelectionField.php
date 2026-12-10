@@ -14,9 +14,9 @@ declare(strict_types=1);
  *  @license    http://www.pimcore.org/license     GPLv3 and PCL
  */
 
-namespace Pimcore\Bundle\EcommerceFrameworkBundle\CoreExtensions\ClassDefinition;
+namespace Catlyn\EcommerceBundle\CoreExtensions\ClassDefinition;
 
-use Pimcore\Model\DataObject\ClassDefinition\Data\Textarea;
+use Catlyn\Model\DataObject\ClassDefinition\Data\Textarea;
 
 class IndexFieldSelectionField extends Textarea
 {
@@ -74,7 +74,7 @@ class IndexFieldSelectionField extends Textarea
     }
 
     /**
-     * @param null|\Pimcore\Model\DataObject\AbstractObject $object
+     * @param null|\Catlyn\Model\DataObject\AbstractObject $object
      *
      */
     public function getDataFromEditmode(mixed $data, $object = null, array $params = []): string

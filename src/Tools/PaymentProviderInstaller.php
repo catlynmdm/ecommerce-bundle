@@ -14,12 +14,12 @@ declare(strict_types=1);
  *  @license    http://www.pimcore.org/license     GPLv3 and PCL
  */
 
-namespace Pimcore\Bundle\EcommerceFrameworkBundle\Tools;
+namespace Catlyn\EcommerceBundle\Tools;
 
-use Pimcore\Extension\Bundle\Installer\AbstractInstaller;
-use Pimcore\Model\DataObject\ClassDefinition;
-use Pimcore\Model\DataObject\ClassDefinition\Service;
-use Pimcore\Model\DataObject\Objectbrick;
+use Catlyn\Extension\Bundle\Installer\AbstractInstaller;
+use Catlyn\Model\DataObject\ClassDefinition;
+use Catlyn\Model\DataObject\ClassDefinition\Service;
+use Catlyn\Model\DataObject\Objectbrick;
 
 class PaymentProviderInstaller extends AbstractInstaller
 {

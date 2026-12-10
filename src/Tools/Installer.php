@@ -14,17 +14,17 @@ declare(strict_types=1);
  *  @license    http://www.pimcore.org/license     GPLv3 and PCL
  */
 
-namespace Pimcore\Bundle\EcommerceFrameworkBundle\Tools;
+namespace Catlyn\EcommerceBundle\Tools;
 
 use Doctrine\DBAL\Connection;
 use Doctrine\DBAL\Schema\Schema;
-use Pimcore\Bundle\EcommerceFrameworkBundle\Migrations\Version20210430124911;
-use Pimcore\Extension\Bundle\Installer\AbstractInstaller;
-use Pimcore\Extension\Bundle\Installer\Exception\InstallationException;
-use Pimcore\Model\DataObject\ClassDefinition;
-use Pimcore\Model\DataObject\ClassDefinition\Service;
-use Pimcore\Model\DataObject\Fieldcollection;
-use Pimcore\Model\User\Permission;
+use Catlyn\EcommerceBundle\Migrations\Version20210430124911;
+use Catlyn\Extension\Bundle\Installer\AbstractInstaller;
+use Catlyn\Extension\Bundle\Installer\Exception\InstallationException;
+use Catlyn\Model\DataObject\ClassDefinition;
+use Catlyn\Model\DataObject\ClassDefinition\Service;
+use Catlyn\Model\DataObject\Fieldcollection;
+use Catlyn\Model\User\Permission;
 use Symfony\Component\Finder\Finder;
 use Symfony\Component\HttpKernel\Bundle\BundleInterface;
 
@@ -147,19 +147,19 @@ class Installer extends AbstractInstaller
     public function installDependentBundles(): void
     {
         //Install ApplicationLoggerBundle Bundle
-        $appLoggerInstaller = \Pimcore::getContainer()->get(\Pimcore\Bundle\ApplicationLoggerBundle\Installer::class);
+        $appLoggerInstaller = \Catlyn::getContainer()->get(\Catlyn\Bundle\ApplicationLoggerBundle\Installer::class);
         if (!$appLoggerInstaller->isInstalled()) {
             $appLoggerInstaller->install();
         }
 
         //Install PersonalizationBundle
-        $personalizationInstaller = \Pimcore::getContainer()->get(\Pimcore\Bundle\PersonalizationBundle\Installer::class);
+        $personalizationInstaller = \Catlyn::getContainer()->get(\Catlyn\Bundle\PersonalizationBundle\Installer::class);
         if (!$personalizationInstaller->isInstalled()) {
             $personalizationInstaller->install();
         }
 
         //Install GoogleMarketingBundle
-        $googleMarketingInstaller = \Pimcore::getContainer()->get(\Pimcore\Bundle\GoogleMarketingBundle\Installer::class);
+        $googleMarketingInstaller = \Catlyn::getContainer()->get(\Catlyn\Bundle\GoogleMarketingBundle\Installer::class);
         if (!$googleMarketingInstaller->isInstalled()) {
             $googleMarketingInstaller->install();
         }

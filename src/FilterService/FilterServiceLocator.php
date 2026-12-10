@@ -15,10 +15,10 @@ declare(strict_types=1);
  *  @license    http://www.pimcore.org/license     GPLv3 and PCL
  */
 
-namespace Pimcore\Bundle\EcommerceFrameworkBundle\FilterService;
+namespace Catlyn\EcommerceBundle\FilterService;
 
-use Pimcore\Bundle\EcommerceFrameworkBundle\DependencyInjection\ServiceLocator\AssortmentTenantAwareServiceLocator;
-use Pimcore\Bundle\EcommerceFrameworkBundle\Exception\UnsupportedException;
+use Catlyn\EcommerceBundle\DependencyInjection\ServiceLocator\AssortmentTenantAwareServiceLocator;
+use Catlyn\EcommerceBundle\Exception\UnsupportedException;
 
 class FilterServiceLocator extends AssortmentTenantAwareServiceLocator implements FilterServiceLocatorInterface
 {

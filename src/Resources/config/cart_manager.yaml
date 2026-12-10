@@ -11,21 +11,21 @@ services:
     # configuration.
     #
 
-    Pimcore\Bundle\EcommerceFrameworkBundle\CartManager\MultiCartManager:
+    Catlyn\EcommerceBundle\CartManager\MultiCartManager:
         arguments:
-            - '@pimcore_ecommerce.environment'
+            - '@catlyn_ecommerce.environment'
             - '@?'
             - '@?'
-            - '@pimcore_ecommerce.locator.order_manager'
+            - '@catlyn_ecommerce.locator.order_manager'
             - '@logger'
         tags:
-            - { name: monolog.logger, channel: pimcore_ecommerce }
+            - { name: monolog.logger, channel: catlyn_ecommerce }
 
-    Pimcore\Bundle\EcommerceFrameworkBundle\CartManager\CartFactory:
+    Catlyn\EcommerceBundle\CartManager\CartFactory:
         arguments:
             $options: []
 
-    Pimcore\Bundle\EcommerceFrameworkBundle\CartManager\CartPriceCalculatorFactory:
+    Catlyn\EcommerceBundle\CartManager\CartPriceCalculatorFactory:
         arguments:
             $modificatorConfig: []
             $options: []

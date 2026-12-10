@@ -15,10 +15,10 @@ declare(strict_types=1);
  *  @license    http://www.pimcore.org/license     GPLv3 and PCL
  */
 
-namespace Pimcore\Bundle\EcommerceFrameworkBundle\PaymentManager;
+namespace Catlyn\EcommerceBundle\PaymentManager;
 
-use Pimcore\Bundle\EcommerceFrameworkBundle\PaymentManager\Exception\ProviderNotFoundException;
-use Pimcore\Bundle\EcommerceFrameworkBundle\PaymentManager\V7\Payment\PaymentInterface;
+use Catlyn\EcommerceBundle\PaymentManager\Exception\ProviderNotFoundException;
+use Catlyn\EcommerceBundle\PaymentManager\V7\Payment\PaymentInterface;
 
 interface PaymentManagerInterface
 {

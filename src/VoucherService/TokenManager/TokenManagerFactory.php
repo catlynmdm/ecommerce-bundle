@@ -15,11 +15,11 @@ declare(strict_types=1);
  *  @license    http://www.pimcore.org/license     GPLv3 and PCL
  */
 
-namespace Pimcore\Bundle\EcommerceFrameworkBundle\VoucherService\TokenManager;
+namespace Catlyn\EcommerceBundle\VoucherService\TokenManager;
 
 use Knp\Component\Pager\PaginatorInterface;
-use Pimcore\Bundle\EcommerceFrameworkBundle\Exception\InvalidConfigException;
-use Pimcore\Bundle\EcommerceFrameworkBundle\Model\AbstractVoucherTokenType;
+use Catlyn\EcommerceBundle\Exception\InvalidConfigException;
+use Catlyn\EcommerceBundle\Model\AbstractVoucherTokenType;
 
 class TokenManagerFactory implements TokenManagerFactoryInterface
 {

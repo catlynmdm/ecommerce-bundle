@@ -14,11 +14,11 @@ declare(strict_types=1);
  *  @license    http://www.pimcore.org/license     GPLv3 and PCL
  */
 
-namespace Pimcore\Bundle\EcommerceFrameworkBundle\IndexService\Worker;
+namespace Catlyn\EcommerceBundle\IndexService\Worker;
 
 use Doctrine\DBAL\Connection;
-use Pimcore\Bundle\EcommerceFrameworkBundle\IndexService\Config\ConfigInterface;
-use Pimcore\Bundle\EcommerceFrameworkBundle\Model\IndexableInterface;
+use Catlyn\EcommerceBundle\IndexService\Config\ConfigInterface;
+use Catlyn\EcommerceBundle\Model\IndexableInterface;
 use Symfony\Component\EventDispatcher\EventDispatcherInterface;
 
 abstract class AbstractWorker implements WorkerInterface
@@ -118,7 +118,7 @@ abstract class AbstractWorker implements WorkerInterface
     /**
      * actually deletes all sub entries from index. original object is delivered too, but keep in mind, that this might be empty.
      *
-     * @param IndexableInterface|null $object - might be empty (when object doesn't exist any more in pimcore
+     * @param IndexableInterface|null $object - might be empty (when object doesn't exist any more in catlyn
      */
     abstract protected function doDeleteFromIndex(int $subObjectId, IndexableInterface $object = null): void;
 

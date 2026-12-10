@@ -15,9 +15,9 @@ declare(strict_types=1);
  *  @license    http://www.pimcore.org/license     GPLv3 and PCL
  */
 
-namespace Pimcore\Bundle\EcommerceFrameworkBundle\DependencyInjection\Compiler;
+namespace Catlyn\EcommerceBundle\DependencyInjection\Compiler;
 
-use Pimcore\Bundle\EcommerceFrameworkBundle\DependencyInjection\PimcoreEcommerceFrameworkExtension;
+use Catlyn\EcommerceBundle\DependencyInjection\CatlynEcommerceExtension;
 use Symfony\Component\DependencyInjection\Compiler\CompilerPassInterface;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
 use Symfony\Component\DependencyInjection\Reference;
@@ -37,11 +37,11 @@ final class RegisterConfiguredServicesPass implements CompilerPassInterface
     public function registerIndexServiceWorkers(ContainerBuilder $container): void
     {
         $workers = [];
-        foreach ($container->findTaggedServiceIds('pimcore_ecommerce.index_service.worker') as $id => $tags) {
+        foreach ($container->findTaggedServiceIds('catlyn_ecommerce.index_service.worker') as $id => $tags) {
             $workers[] = new Reference($id);
         }
 
-        $indexService = $container->findDefinition(PimcoreEcommerceFrameworkExtension::SERVICE_ID_INDEX_SERVICE);
+        $indexService = $container->findDefinition(CatlynEcommerceExtension::SERVICE_ID_INDEX_SERVICE);
         $indexService->setArgument('$tenantWorkers', $workers);
     }
 
@@ -49,11 +49,11 @@ final class RegisterConfiguredServicesPass implements CompilerPassInterface
     {
         $trackers = [];
 
-        foreach ($container->findTaggedServiceIds('pimcore_ecommerce.tracking.tracker') as $id => $tags) {
+        foreach ($container->findTaggedServiceIds('catlyn_ecommerce.tracking.tracker') as $id => $tags) {
             $trackers[] = new Reference($id);
         }
 
-        $trackingManager = $container->findDefinition(PimcoreEcommerceFrameworkExtension::SERVICE_ID_TRACKING_MANAGER);
+        $trackingManager = $container->findDefinition(CatlynEcommerceExtension::SERVICE_ID_TRACKING_MANAGER);
         $trackingManager->setArgument('$trackers', $trackers);
     }
 
@@ -61,11 +61,11 @@ final class RegisterConfiguredServicesPass implements CompilerPassInterface
     {
         $providerTypes = [];
 
-        foreach ($container->findTaggedServiceIds('pimcore_ecommerce.payment.provider') as $id => $tags) {
+        foreach ($container->findTaggedServiceIds('catlyn_ecommerce.payment.provider') as $id => $tags) {
             $providerTypes[$tags[0]['key']] = $id;
         }
 
-        $paymentManager = $container->findDefinition(PimcoreEcommerceFrameworkExtension::SERVICE_ID_PAYMENT_MANAGER);
+        $paymentManager = $container->findDefinition(CatlynEcommerceExtension::SERVICE_ID_PAYMENT_MANAGER);
         $paymentManager->setArgument('$providerTypes', $providerTypes);
     }
 }

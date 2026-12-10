@@ -15,10 +15,10 @@ declare(strict_types=1);
  *  @license    http://www.pimcore.org/license     GPLv3 and PCL
  */
 
-namespace Pimcore\Bundle\EcommerceFrameworkBundle\PricingManager;
+namespace Catlyn\EcommerceBundle\PricingManager;
 
-use Pimcore\Bundle\EcommerceFrameworkBundle\DependencyInjection\ServiceLocator\CheckoutTenantAwareServiceLocator;
-use Pimcore\Bundle\EcommerceFrameworkBundle\Exception\UnsupportedException;
+use Catlyn\EcommerceBundle\DependencyInjection\ServiceLocator\CheckoutTenantAwareServiceLocator;
+use Catlyn\EcommerceBundle\Exception\UnsupportedException;
 
 class PricingManagerLocator extends CheckoutTenantAwareServiceLocator implements PricingManagerLocatorInterface
 {

@@ -15,19 +15,19 @@ declare(strict_types=1);
  *  @license    http://www.pimcore.org/license     GPLv3 and PCL
  */
 
-namespace Pimcore\Bundle\EcommerceFrameworkBundle\DependencyInjection\IndexService;
+namespace Catlyn\EcommerceBundle\DependencyInjection\IndexService;
 
-use Pimcore\Bundle\EcommerceFrameworkBundle\IndexService\Config\DefaultFindologic as DefaultFindologicConfig;
-use Pimcore\Bundle\EcommerceFrameworkBundle\IndexService\Config\DefaultMysql as DefaultMysqlConfig;
-use Pimcore\Bundle\EcommerceFrameworkBundle\IndexService\Config\DefaultMysqlSubTenantConfig;
-use Pimcore\Bundle\EcommerceFrameworkBundle\IndexService\Config\ElasticSearch;
-use Pimcore\Bundle\EcommerceFrameworkBundle\IndexService\Config\OpenSearch;
-use Pimcore\Bundle\EcommerceFrameworkBundle\IndexService\Config\OptimizedMysql as OptimizedMysqlConfig;
-use Pimcore\Bundle\EcommerceFrameworkBundle\IndexService\Worker\DefaultFindologic;
-use Pimcore\Bundle\EcommerceFrameworkBundle\IndexService\Worker\DefaultMysql;
-use Pimcore\Bundle\EcommerceFrameworkBundle\IndexService\Worker\ElasticSearch\DefaultElasticSearch8;
-use Pimcore\Bundle\EcommerceFrameworkBundle\IndexService\Worker\OpenSearch\DefaultOpenSearch;
-use Pimcore\Bundle\EcommerceFrameworkBundle\IndexService\Worker\OptimizedMysql;
+use Catlyn\EcommerceBundle\IndexService\Config\DefaultFindologic as DefaultFindologicConfig;
+use Catlyn\EcommerceBundle\IndexService\Config\DefaultMysql as DefaultMysqlConfig;
+use Catlyn\EcommerceBundle\IndexService\Config\DefaultMysqlSubTenantConfig;
+use Catlyn\EcommerceBundle\IndexService\Config\ElasticSearch;
+use Catlyn\EcommerceBundle\IndexService\Config\OpenSearch;
+use Catlyn\EcommerceBundle\IndexService\Config\OptimizedMysql as OptimizedMysqlConfig;
+use Catlyn\EcommerceBundle\IndexService\Worker\DefaultFindologic;
+use Catlyn\EcommerceBundle\IndexService\Worker\DefaultMysql;
+use Catlyn\EcommerceBundle\IndexService\Worker\ElasticSearch\DefaultElasticSearch8;
+use Catlyn\EcommerceBundle\IndexService\Worker\OpenSearch\DefaultOpenSearch;
+use Catlyn\EcommerceBundle\IndexService\Worker\OptimizedMysql;
 
 /**
  * Resolves default config or worker in case only config or worker is set

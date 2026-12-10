@@ -19,10 +19,10 @@ on:
             - 'src/Resources/public/**'
 
 env:
-    PIMCORE_PROJECT_ROOT: ${{ github.workspace }}
+    CATLYN_PROJECT_ROOT: ${{ github.workspace }}
     APP_ENV: test
-    PIMCORE_TEST: 1
-    PIMCORE_TEST_DB_DSN: "mysql://root@127.0.0.1:33006/pimcore_test"
+    CATLYN_TEST: 1
+    CATLYN_TEST_DB_DSN: "mysql://root@127.0.0.1:33006/catlyn_test"
 
 jobs:
     codeception-tests:
@@ -30,13 +30,13 @@ jobs:
         runs-on: "ubuntu-latest"
         continue-on-error: ${{ matrix.experimental }}
         env:
-            PIMCORE_TEST_DB_DSN: "mysql://root@127.0.0.1:33006/pimcore_test"
+            CATLYN_TEST_DB_DSN: "mysql://root@127.0.0.1:33006/catlyn_test"
         strategy:
             matrix:
                 include:
-                    - { php-version: 8.1, database: "mariadb:10.3", dependencies: lowest, pimcore_version: "", experimental: false }
-                    - { php-version: 8.2, database: "mariadb:10.11", dependencies: highest, pimcore_version: "", experimental: false }
-                    - { php-version: 8.3, database: "mariadb:10.11", dependencies: highest, pimcore_version: "", experimental: false }
+                    - { php-version: 8.1, database: "mariadb:10.3", dependencies: lowest, catlyn_version: "", experimental: false }
+                    - { php-version: 8.2, database: "mariadb:10.11", dependencies: highest, catlyn_version: "", experimental: false }
+                    - { php-version: 8.3, database: "mariadb:10.11", dependencies: highest, catlyn_version: "", experimental: false }
         services:
             mariadb:
                 image: "${{ matrix.database }}"
@@ -63,16 +63,16 @@ jobs:
                     while ! mysqladmin ping --silent; do
                       sleep 1
                     done
-            -   name: "Setup Pimcore environment"
+            -   name: "Setup Catlyn environment"
                 run: |
-                    mysql -e "CREATE DATABASE pimcore_test CHARSET=utf8mb4;"
-                    .github/ci/scripts/setup-pimcore-environment.sh
-            -   name: "Update Pimcore version"
+                    mysql -e "CREATE DATABASE catlyn_test CHARSET=utf8mb4;"
+                    .github/ci/scripts/setup-catlyn-environment.sh
+            -   name: "Update Catlyn version"
                 env:
-                    PIMCORE_VERSION: "${{ matrix.pimcore_version }}"
+                    CATLYN_VERSION: "${{ matrix.catlyn_version }}"
                 run: |
-                    if [ ! -z "$PIMCORE_VERSION" ]; then
-                          composer require --no-update pimcore/pimcore:"${PIMCORE_VERSION}"
+                    if [ ! -z "$CATLYN_VERSION" ]; then
+                          composer require --no-update catlyn/catlyn:"${CATLYN_VERSION}"
                     fi
             -   name: "Install dependencies with Composer"
                 uses: "ramsey/composer-install@v2"

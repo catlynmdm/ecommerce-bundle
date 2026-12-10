@@ -1,6 +1,6 @@
 {
     "key": null,
-    "parentClass": "\\Pimcore\\Bundle\\EcommerceFrameworkBundle\\Model\\CategoryFilterDefinitionType",
+    "parentClass": "\\Catlyn\\EcommerceBundle\\Model\\CategoryFilterDefinitionType",
     "implementsInterfaces": "",
     "title": "",
     "group": "FilterTypes",

@@ -1,9 +1,9 @@
 <?php
 
-namespace Pimcore\Model\DataObject\OnlineShopVoucherSeries;
+namespace Catlyn\Model\DataObject\OnlineShopVoucherSeries;
 
-use Pimcore\Model;
-use Pimcore\Model\DataObject;
+use Catlyn\Model;
+use Catlyn\Model\DataObject;
 
 /**
  * @method DataObject\OnlineShopVoucherSeries|false current()

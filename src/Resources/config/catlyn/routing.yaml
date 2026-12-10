@@ -1,0 +1,12 @@
+_catlyn_ecommerce_backend:
+    resource: "@CatlynEcommerceBundle/Controller/"
+    type:     annotation
+    prefix:   /admin/ecommerceframework
+    options:
+        expose: true
+
+_catlyn_ecommerce_findologic:
+  path: /ecommerceframework/findologic-export
+  defaults: { _controller: Catlyn\EcommerceBundle\Controller\FindologicController::exportAction }
+  options:
+      expose: true

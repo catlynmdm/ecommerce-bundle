@@ -14,19 +14,19 @@ declare(strict_types=1);
  *  @license    http://www.pimcore.org/license     GPLv3 and PCL
  */
 
-namespace Pimcore\Bundle\EcommerceFrameworkBundle\CartManager;
+namespace Catlyn\EcommerceBundle\CartManager;
 
-use Pimcore\Bundle\EcommerceFrameworkBundle\Exception\InvalidConfigException;
-use Pimcore\Bundle\EcommerceFrameworkBundle\Exception\VoucherServiceException;
-use Pimcore\Bundle\EcommerceFrameworkBundle\Factory;
-use Pimcore\Bundle\EcommerceFrameworkBundle\Model\AbstractSetProductEntry;
-use Pimcore\Bundle\EcommerceFrameworkBundle\Model\CheckoutableInterface;
-use Pimcore\Bundle\EcommerceFrameworkBundle\Model\MockProduct;
-use Pimcore\Bundle\EcommerceFrameworkBundle\VoucherService\PricingManagerTokenInformation;
-use Pimcore\Bundle\EcommerceFrameworkBundle\VoucherService\Reservation;
-use Pimcore\Logger;
-use Pimcore\Model\AbstractModel;
-use Pimcore\Model\DataObject\Concrete;
+use Catlyn\EcommerceBundle\Exception\InvalidConfigException;
+use Catlyn\EcommerceBundle\Exception\VoucherServiceException;
+use Catlyn\EcommerceBundle\Factory;
+use Catlyn\EcommerceBundle\Model\AbstractSetProductEntry;
+use Catlyn\EcommerceBundle\Model\CheckoutableInterface;
+use Catlyn\EcommerceBundle\Model\MockProduct;
+use Catlyn\EcommerceBundle\VoucherService\PricingManagerTokenInformation;
+use Catlyn\EcommerceBundle\VoucherService\Reservation;
+use Catlyn\Logger;
+use Catlyn\Model\AbstractModel;
+use Catlyn\Model\DataObject\Concrete;
 
 abstract class AbstractCart extends AbstractModel implements CartInterface
 {

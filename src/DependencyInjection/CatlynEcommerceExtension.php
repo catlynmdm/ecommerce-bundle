@@ -14,25 +14,25 @@ declare(strict_types=1);
  *  @license    http://www.pimcore.org/license     GPLv3 and PCL
  */
 
-namespace Pimcore\Bundle\EcommerceFrameworkBundle\DependencyInjection;
+namespace Catlyn\EcommerceBundle\DependencyInjection;
 
-use Pimcore\Bundle\EcommerceFrameworkBundle\AvailabilitySystem\AvailabilitySystemLocator;
-use Pimcore\Bundle\EcommerceFrameworkBundle\CartManager\CartManagerLocator;
-use Pimcore\Bundle\EcommerceFrameworkBundle\CartManager\CartManagerLocatorInterface;
-use Pimcore\Bundle\EcommerceFrameworkBundle\CheckoutManager\CheckoutManagerFactoryLocator;
-use Pimcore\Bundle\EcommerceFrameworkBundle\CheckoutManager\CheckoutManagerFactoryLocatorInterface;
-use Pimcore\Bundle\EcommerceFrameworkBundle\CheckoutManager\CommitOrderProcessorLocator;
-use Pimcore\Bundle\EcommerceFrameworkBundle\CheckoutManager\CommitOrderProcessorLocatorInterface;
-use Pimcore\Bundle\EcommerceFrameworkBundle\CheckoutManager\V7\HandlePendingPayments\CancelPaymentOrRecreateOrderStrategy;
-use Pimcore\Bundle\EcommerceFrameworkBundle\FilterService\FilterServiceLocator;
-use Pimcore\Bundle\EcommerceFrameworkBundle\FilterService\FilterServiceLocatorInterface;
-use Pimcore\Bundle\EcommerceFrameworkBundle\OrderManager\OrderManagerLocator;
-use Pimcore\Bundle\EcommerceFrameworkBundle\OrderManager\OrderManagerLocatorInterface;
-use Pimcore\Bundle\EcommerceFrameworkBundle\PriceSystem\PriceSystemLocator;
-use Pimcore\Bundle\EcommerceFrameworkBundle\PricingManager\PricingManagerLocator;
-use Pimcore\Bundle\EcommerceFrameworkBundle\PricingManager\PricingManagerLocatorInterface;
-use Pimcore\Bundle\ElasticsearchClientBundle\DependencyInjection\PimcoreElasticsearchClientExtension;
-use Pimcore\Bundle\OpenSearchClientBundle\DependencyInjection\PimcoreOpenSearchClientExtension;
+use Catlyn\EcommerceBundle\AvailabilitySystem\AvailabilitySystemLocator;
+use Catlyn\EcommerceBundle\CartManager\CartManagerLocator;
+use Catlyn\EcommerceBundle\CartManager\CartManagerLocatorInterface;
+use Catlyn\EcommerceBundle\CheckoutManager\CheckoutManagerFactoryLocator;
+use Catlyn\EcommerceBundle\CheckoutManager\CheckoutManagerFactoryLocatorInterface;
+use Catlyn\EcommerceBundle\CheckoutManager\CommitOrderProcessorLocator;
+use Catlyn\EcommerceBundle\CheckoutManager\CommitOrderProcessorLocatorInterface;
+use Catlyn\EcommerceBundle\CheckoutManager\V7\HandlePendingPayments\CancelPaymentOrRecreateOrderStrategy;
+use Catlyn\EcommerceBundle\FilterService\FilterServiceLocator;
+use Catlyn\EcommerceBundle\FilterService\FilterServiceLocatorInterface;
+use Catlyn\EcommerceBundle\OrderManager\OrderManagerLocator;
+use Catlyn\EcommerceBundle\OrderManager\OrderManagerLocatorInterface;
+use Catlyn\EcommerceBundle\PriceSystem\PriceSystemLocator;
+use Catlyn\EcommerceBundle\PricingManager\PricingManagerLocator;
+use Catlyn\EcommerceBundle\PricingManager\PricingManagerLocatorInterface;
+use Catlyn\Bundle\ElasticsearchClientBundle\DependencyInjection\CatlynElasticsearchClientExtension;
+use Catlyn\Bundle\OpenSearchClientBundle\DependencyInjection\CatlynOpenSearchClientExtension;
 use Symfony\Component\Config\Definition\Exception\InvalidConfigurationException;
 use Symfony\Component\Config\FileLocator;
 use Symfony\Component\DependencyInjection\ChildDefinition;
@@ -47,23 +47,23 @@ use Symfony\Component\HttpKernel\DependencyInjection\ConfigurableExtension;
 /**
  * @internal
  */
-final class PimcoreEcommerceFrameworkExtension extends ConfigurableExtension implements PrependExtensionInterface
+final class CatlynEcommerceExtension extends ConfigurableExtension implements PrependExtensionInterface
 {
-    const SERVICE_ID_FACTORY = 'pimcore_ecommerce.factory';
+    const SERVICE_ID_FACTORY = 'catlyn_ecommerce.factory';
 
-    const SERVICE_ID_ENVIRONMENT = 'pimcore_ecommerce.environment';
+    const SERVICE_ID_ENVIRONMENT = 'catlyn_ecommerce.environment';
 
-    const SERVICE_ID_PAYMENT_MANAGER = 'pimcore_ecommerce.payment_manager';
+    const SERVICE_ID_PAYMENT_MANAGER = 'catlyn_ecommerce.payment_manager';
 
-    const SERVICE_ID_INDEX_SERVICE = 'pimcore_ecommerce.index_service';
+    const SERVICE_ID_INDEX_SERVICE = 'catlyn_ecommerce.index_service';
 
-    const SERVICE_ID_VOUCHER_SERVICE = 'pimcore_ecommerce.voucher_service';
+    const SERVICE_ID_VOUCHER_SERVICE = 'catlyn_ecommerce.voucher_service';
 
-    const SERVICE_ID_TOKEN_MANAGER_FACTORY = 'pimcore_ecommerce.voucher_service.token_manager_factory';
+    const SERVICE_ID_TOKEN_MANAGER_FACTORY = 'catlyn_ecommerce.voucher_service.token_manager_factory';
 
-    const SERVICE_ID_OFFER_TOOL = 'pimcore_ecommerce.offer_tool';
+    const SERVICE_ID_OFFER_TOOL = 'catlyn_ecommerce.offer_tool';
 
-    const SERVICE_ID_TRACKING_MANAGER = 'pimcore_ecommerce.tracking.tracking_manager';
+    const SERVICE_ID_TRACKING_MANAGER = 'catlyn_ecommerce.tracking.tracking_manager';
 
     /**
      * The services below are defined as public as the Factory loads services via get() on
@@ -78,8 +78,8 @@ final class PimcoreEcommerceFrameworkExtension extends ConfigurableExtension imp
             new FileLocator(__DIR__ . '/../Resources/config')
         );
 
-        $container->setParameter('pimcore_ecommerce.pimcore.config', $config['pimcore']);
-        $container->setParameter('pimcore_ecommerce.decimal_scale', $config['decimal_scale']);
+        $container->setParameter('catlyn_ecommerce.catlyn.config', $config['catlyn']);
+        $container->setParameter('catlyn_ecommerce.decimal_scale', $config['decimal_scale']);
 
         $loader->load('services.yaml');
         $loader->load('event_listeners.yaml');
@@ -126,7 +126,7 @@ final class PimcoreEcommerceFrameworkExtension extends ConfigurableExtension imp
             ->setPublic(true);
 
         $container->setParameter(
-            'pimcore_ecommerce.factory.strict_tenants',
+            'catlyn_ecommerce.factory.strict_tenants',
             $config['strict_tenants']
         );
     }
@@ -140,7 +140,7 @@ final class PimcoreEcommerceFrameworkExtension extends ConfigurableExtension imp
             )
             ->setPublic(true);
 
-        $container->setParameter('pimcore_ecommerce.environment.options', $config['options']);
+        $container->setParameter('catlyn_ecommerce.environment.options', $config['options']);
     }
 
     private function registerCartManagerConfiguration(ContainerBuilder $container, array $config): void
@@ -173,7 +173,7 @@ final class PimcoreEcommerceFrameworkExtension extends ConfigurableExtension imp
             $cartManager->setArgument('$cartFactory', $cartFactory);
             $cartManager->setArgument('$cartPriceCalculatorFactory', $priceCalculatorFactory);
 
-            $aliasName = sprintf('pimcore_ecommerce.cart_manager.%s', $tenant);
+            $aliasName = sprintf('catlyn_ecommerce.cart_manager.%s', $tenant);
             $container->setDefinition($aliasName, $cartManager);
 
             $mapping[$tenant] = $aliasName;
@@ -185,7 +185,7 @@ final class PimcoreEcommerceFrameworkExtension extends ConfigurableExtension imp
             $mapping,
             CartManagerLocator::class,
             [
-                'pimcore_ecommerce.locator.cart_manager',
+                'catlyn_ecommerce.locator.cart_manager',
             ]
         );
     }
@@ -210,7 +210,7 @@ final class PimcoreEcommerceFrameworkExtension extends ConfigurableExtension imp
                 $orderManager->setArgument('$options', $tenantConfig['options']);
             }
 
-            $aliasName = sprintf('pimcore_ecommerce.order_manager.%s', $tenant);
+            $aliasName = sprintf('catlyn_ecommerce.order_manager.%s', $tenant);
             $container->setDefinition($aliasName, $orderManager);
 
             $mapping[$tenant] = $aliasName;
@@ -222,7 +222,7 @@ final class PimcoreEcommerceFrameworkExtension extends ConfigurableExtension imp
             $mapping,
             OrderManagerLocator::class,
             [
-                'pimcore_ecommerce.locator.order_manager',
+                'catlyn_ecommerce.locator.order_manager',
             ]
         );
     }
@@ -231,8 +231,8 @@ final class PimcoreEcommerceFrameworkExtension extends ConfigurableExtension imp
     {
         $mapping = [];
 
-        $container->setParameter('pimcore_ecommerce.pricing_manager.condition_mapping', $config['conditions']);
-        $container->setParameter('pimcore_ecommerce.pricing_manager.action_mapping', $config['actions']);
+        $container->setParameter('catlyn_ecommerce.pricing_manager.condition_mapping', $config['conditions']);
+        $container->setParameter('catlyn_ecommerce.pricing_manager.action_mapping', $config['actions']);
 
         foreach ($config['tenants'] as $tenant => $tenantConfig) {
             $pricingManager = new ChildDefinition($tenantConfig['pricing_manager_id']);
@@ -244,7 +244,7 @@ final class PimcoreEcommerceFrameworkExtension extends ConfigurableExtension imp
 
             $pricingManager->addMethodCall('setEnabled', [$tenantConfig['enabled']]);
 
-            $aliasName = sprintf('pimcore_ecommerce.pricing_manager.%s', $tenant);
+            $aliasName = sprintf('catlyn_ecommerce.pricing_manager.%s', $tenant);
             $container->setDefinition($aliasName, $pricingManager);
 
             $mapping[$tenant] = $aliasName;
@@ -256,7 +256,7 @@ final class PimcoreEcommerceFrameworkExtension extends ConfigurableExtension imp
             $mapping,
             PricingManagerLocator::class,
             [
-                'pimcore_ecommerce.locator.pricing_manager',
+                'catlyn_ecommerce.locator.pricing_manager',
             ]
         );
     }
@@ -266,7 +266,7 @@ final class PimcoreEcommerceFrameworkExtension extends ConfigurableExtension imp
         $mapping = [];
 
         foreach ($config as $name => $cfg) {
-            $aliasName = sprintf('pimcore_ecommerce.price_system.%s', $name);
+            $aliasName = sprintf('catlyn_ecommerce.price_system.%s', $name);
 
             $container->setAlias($aliasName, $cfg['id']);
             $mapping[$name] = $aliasName;
@@ -285,7 +285,7 @@ final class PimcoreEcommerceFrameworkExtension extends ConfigurableExtension imp
         $mapping = [];
 
         foreach ($config as $name => $cfg) {
-            $aliasName = sprintf('pimcore_ecommerce.availability_system.%s', $name);
+            $aliasName = sprintf('catlyn_ecommerce.availability_system.%s', $name);
 
             $container->setAlias($aliasName, $cfg['id']);
             $mapping[$name] = $aliasName;
@@ -331,22 +331,22 @@ final class PimcoreEcommerceFrameworkExtension extends ConfigurableExtension imp
             if (empty($paymentStrategyLocatorMapping)) {
                 $paymentStrategyLocatorMapping[CancelPaymentOrRecreateOrderStrategy::class] = CancelPaymentOrRecreateOrderStrategy::class;
             }
-            $checkoutManagerFactory->setArgument('$handlePendingPaymentStrategyLocator', $this->setupServiceLocator($container, 'pimcore_ecommerce.checkout_manager.handle_pending_payments_strategy_locator', $paymentStrategyLocatorMapping));
+            $checkoutManagerFactory->setArgument('$handlePendingPaymentStrategyLocator', $this->setupServiceLocator($container, 'catlyn_ecommerce.checkout_manager.handle_pending_payments_strategy_locator', $paymentStrategyLocatorMapping));
 
             if (null !== $tenantConfig['payment']['provider']) {
                 $checkoutManagerFactory->setArgument('$paymentProvider', new Reference(sprintf(
-                    'pimcore_ecommerce.payment_manager.provider.%s',
+                    'catlyn_ecommerce.payment_manager.provider.%s',
                     $tenantConfig['payment']['provider']
                 )));
             }
 
             $commitOrderProcessorAliasName = sprintf(
-                'pimcore_ecommerce.checkout_manager.%s.commit_order_processor',
+                'catlyn_ecommerce.checkout_manager.%s.commit_order_processor',
                 $tenant
             );
 
             $checkoutManagerFactoryAliasName = sprintf(
-                'pimcore_ecommerce.checkout_manager.%s.factory',
+                'catlyn_ecommerce.checkout_manager.%s.factory',
                 $tenant
             );
 
@@ -363,7 +363,7 @@ final class PimcoreEcommerceFrameworkExtension extends ConfigurableExtension imp
             $commitOrderProcessorMapping,
             CommitOrderProcessorLocator::class,
             [
-                'pimcore_ecommerce.locator.checkout_manager.commit_order_processor',
+                'catlyn_ecommerce.locator.checkout_manager.commit_order_processor',
             ]
         );
 
@@ -373,7 +373,7 @@ final class PimcoreEcommerceFrameworkExtension extends ConfigurableExtension imp
             $checkoutManagerFactoryMapping,
             CheckoutManagerFactoryLocator::class,
             [
-                'pimcore_ecommerce.locator.checkout_manager.factory',
+                'catlyn_ecommerce.locator.checkout_manager.factory',
             ]
         );
     }
@@ -406,7 +406,7 @@ final class PimcoreEcommerceFrameworkExtension extends ConfigurableExtension imp
             }
             $provider->addMethodCall('setConfigurationKey', [$name]);
 
-            $serviceId = sprintf('pimcore_ecommerce.payment_manager.provider.%s', $name);
+            $serviceId = sprintf('catlyn_ecommerce.payment_manager.provider.%s', $name);
             $container->setDefinition($serviceId, $provider);
 
             $mapping[$name] = $serviceId;
@@ -424,7 +424,7 @@ final class PimcoreEcommerceFrameworkExtension extends ConfigurableExtension imp
             )
             ->setPublic(true);
 
-        $container->setParameter('pimcore_ecommerce.index_service.default_tenant', $config['default_tenant']);
+        $container->setParameter('catlyn_ecommerce.index_service.default_tenant', $config['default_tenant']);
 
         $getterIds = [];
         $interpreterIds = [];
@@ -434,8 +434,8 @@ final class PimcoreEcommerceFrameworkExtension extends ConfigurableExtension imp
                 continue;
             }
 
-            $configId = sprintf('pimcore_ecommerce.index_service.%s.config', $tenant);
-            $workerId = sprintf('pimcore_ecommerce.index_service.%s.worker', $tenant);
+            $configId = sprintf('catlyn_ecommerce.index_service.%s.config', $tenant);
+            $workerId = sprintf('catlyn_ecommerce.index_service.%s.worker', $tenant);
 
             $attributes = $tenantConfig['attributes'];
 
@@ -467,19 +467,19 @@ final class PimcoreEcommerceFrameworkExtension extends ConfigurableExtension imp
 
             $worker = new ChildDefinition($tenantConfig['worker_id']);
             $worker->setArgument('$tenantConfig', new Reference($configId));
-            $worker->addTag('pimcore_ecommerce.index_service.worker', ['tenant' => $tenant]);
+            $worker->addTag('catlyn_ecommerce.index_service.worker', ['tenant' => $tenant]);
 
             if (!empty($tenantConfig['config_options']['es_client_name'])) {
                 $worker->addMethodCall(
                     'setElasticSearchClient',
-                    [new Reference(PimcoreElasticsearchClientExtension::CLIENT_SERVICE_PREFIX . $tenantConfig['config_options']['es_client_name'])]
+                    [new Reference(CatlynElasticsearchClientExtension::CLIENT_SERVICE_PREFIX . $tenantConfig['config_options']['es_client_name'])]
                 );
             }
 
             if (!empty($tenantConfig['config_options']['opensearch_client_name'])) {
                 $worker->addMethodCall(
                     'setOpenSearchClient',
-                    [new Reference(PimcoreOpenSearchClientExtension::CLIENT_SERVICE_PREFIX . $tenantConfig['config_options']['opensearch_client_name'])]
+                    [new Reference(CatlynOpenSearchClientExtension::CLIENT_SERVICE_PREFIX . $tenantConfig['config_options']['opensearch_client_name'])]
                 );
             }
 
@@ -539,7 +539,7 @@ final class PimcoreEcommerceFrameworkExtension extends ConfigurableExtension imp
             $filterService = new ChildDefinition($tenantConfig['service_id']);
             $filterService->setArgument('$filterTypes', $filterTypes);
 
-            $serviceId = sprintf('pimcore_ecommerce.filter_service.%s', $tenant);
+            $serviceId = sprintf('catlyn_ecommerce.filter_service.%s', $tenant);
             $container->setDefinition($serviceId, $filterService);
 
             $mapping[$tenant] = $serviceId;
@@ -551,7 +551,7 @@ final class PimcoreEcommerceFrameworkExtension extends ConfigurableExtension imp
             $mapping,
             FilterServiceLocator::class,
             [
-                'pimcore_ecommerce.locator.filter_service',
+                'catlyn_ecommerce.locator.filter_service',
             ]
         );
     }
@@ -560,7 +560,7 @@ final class PimcoreEcommerceFrameworkExtension extends ConfigurableExtension imp
     {
         // voucher service options are referenced in service definition
         $container->setParameter(
-            'pimcore_ecommerce.voucher_service.options',
+            'catlyn_ecommerce.voucher_service.options',
             $config['voucher_service_options']
         );
 
@@ -572,7 +572,7 @@ final class PimcoreEcommerceFrameworkExtension extends ConfigurableExtension imp
             ->setPublic(true);
 
         $container->setParameter(
-            'pimcore_ecommerce.voucher_service.token_manager.mapping',
+            'catlyn_ecommerce.voucher_service.token_manager.mapping',
             $config['token_managers']['mapping']
         );
 
@@ -594,17 +594,17 @@ final class PimcoreEcommerceFrameworkExtension extends ConfigurableExtension imp
             ->setPublic(true);
 
         $container->setParameter(
-            'pimcore_ecommerce.offer_tool.order_storage.offer_class',
+            'catlyn_ecommerce.offer_tool.order_storage.offer_class',
             $config['order_storage']['offer_class']
         );
 
         $container->setParameter(
-            'pimcore_ecommerce.offer_tool.order_storage.offer_item_class',
+            'catlyn_ecommerce.offer_tool.order_storage.offer_item_class',
             $config['order_storage']['offer_item_class']
         );
 
         $container->setParameter(
-            'pimcore_ecommerce.offer_tool.order_storage.parent_folder_path',
+            'catlyn_ecommerce.offer_tool.order_storage.parent_folder_path',
             $config['order_storage']['offer_parent_path'] ?? $config['order_storage']['parent_folder_path']
         );
     }
@@ -640,9 +640,9 @@ final class PimcoreEcommerceFrameworkExtension extends ConfigurableExtension imp
                 $tracker->setArgument('$options', $trackerConfig['options']);
             }
 
-            $tracker->addTag('pimcore_ecommerce.tracking.tracker', ['name' => $name]);
+            $tracker->addTag('catlyn_ecommerce.tracking.tracker', ['name' => $name]);
 
-            $container->setDefinition(sprintf('pimcore_ecommerce.tracking.tracker.%s', $name), $tracker);
+            $container->setDefinition(sprintf('catlyn_ecommerce.tracking.tracker.%s', $name), $tracker);
         }
     }
 
@@ -652,8 +652,8 @@ final class PimcoreEcommerceFrameworkExtension extends ConfigurableExtension imp
 
         $container->setDefinition($id, new Definition($class, [
             $serviceLocator,
-            new Reference('pimcore_ecommerce.environment'),
-            $container->getParameter('pimcore_ecommerce.factory.strict_tenants'),
+            new Reference('catlyn_ecommerce.environment'),
+            $container->getParameter('catlyn_ecommerce.factory.strict_tenants'),
         ]));
 
         foreach ($aliases as $alias) {
@@ -669,7 +669,7 @@ final class PimcoreEcommerceFrameworkExtension extends ConfigurableExtension imp
             $serviceLocator,
         ]);
 
-        $container->setDefinition(sprintf('pimcore_ecommerce.locator.%s', $id), $locator);
+        $container->setDefinition(sprintf('catlyn_ecommerce.locator.%s', $id), $locator);
     }
 
     private function setupServiceLocator(ContainerBuilder $container, string $id, array $mapping, bool $register = true): Definition
@@ -683,7 +683,7 @@ final class PimcoreEcommerceFrameworkExtension extends ConfigurableExtension imp
         $serviceLocator->addTag('container.service_locator');
 
         if ($register) {
-            $container->setDefinition(sprintf('pimcore_ecommerce.locator.%s', $id), $serviceLocator);
+            $container->setDefinition(sprintf('catlyn_ecommerce.locator.%s', $id), $serviceLocator);
         }
 
         return $serviceLocator;
@@ -692,7 +692,7 @@ final class PimcoreEcommerceFrameworkExtension extends ConfigurableExtension imp
     public function prepend(ContainerBuilder $container): void
     {
         $builds = [
-            'pimcoreEcommerceFramework' => realpath(__DIR__ . '/../Resources/public/build/ecommerceFramework'),
+            'catlynEcommerceFramework' => realpath(__DIR__ . '/../Resources/public/build/ecommerceFramework'),
         ];
 
         $container->prependExtensionConfig('webpack_encore', [

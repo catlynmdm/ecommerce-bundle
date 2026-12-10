@@ -14,15 +14,15 @@ declare(strict_types=1);
  *  @license    http://www.pimcore.org/license     GPLv3 and PCL
  */
 
-namespace Pimcore\Bundle\EcommerceFrameworkBundle\Tests\Ecommerce\PricingManager;
+namespace Catlyn\EcommerceBundle\Tests\Ecommerce\PricingManager;
 
-use Pimcore\Bundle\EcommerceFrameworkBundle\PricingManager\Action\CartDiscount;
-use Pimcore\Bundle\EcommerceFrameworkBundle\PricingManager\Action\FreeShipping;
-use Pimcore\Bundle\EcommerceFrameworkBundle\PricingManager\Action\ProductDiscount;
-use Pimcore\Bundle\EcommerceFrameworkBundle\PricingManager\Condition\Bracket;
-use Pimcore\Bundle\EcommerceFrameworkBundle\PricingManager\Condition\CartAmount;
-use Pimcore\Bundle\EcommerceFrameworkBundle\PricingManager\Condition\CatalogProduct;
-use Pimcore\Bundle\EcommerceFrameworkBundle\Tests\Ecommerce\PricingManager\Rule\AbstractRuleTest;
+use Catlyn\EcommerceBundle\PricingManager\Action\CartDiscount;
+use Catlyn\EcommerceBundle\PricingManager\Action\FreeShipping;
+use Catlyn\EcommerceBundle\PricingManager\Action\ProductDiscount;
+use Catlyn\EcommerceBundle\PricingManager\Condition\Bracket;
+use Catlyn\EcommerceBundle\PricingManager\Condition\CartAmount;
+use Catlyn\EcommerceBundle\PricingManager\Condition\CatalogProduct;
+use Catlyn\EcommerceBundle\Tests\Ecommerce\PricingManager\Rule\AbstractRuleTest;
 
 class CombinedRuleTest extends AbstractRuleTest
 {

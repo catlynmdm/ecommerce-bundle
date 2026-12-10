@@ -14,34 +14,34 @@ declare(strict_types=1);
  *  @license    http://www.pimcore.org/license     GPLv3 and PCL
  */
 
-namespace Pimcore\Bundle\EcommerceFrameworkBundle\Tests\Ecommerce\PricingManager\Rule;
+namespace Catlyn\EcommerceBundle\Tests\Ecommerce\PricingManager\Rule;
 
 use Codeception\Stub;
-use Pimcore\Bundle\EcommerceFrameworkBundle\CartManager\CartInterface;
-use Pimcore\Bundle\EcommerceFrameworkBundle\CartManager\CartPriceCalculator;
-use Pimcore\Bundle\EcommerceFrameworkBundle\CartManager\CartPriceModificator\Shipping;
-use Pimcore\Bundle\EcommerceFrameworkBundle\CartManager\SessionCart;
-use Pimcore\Bundle\EcommerceFrameworkBundle\EventListener\SessionBagListener;
-use Pimcore\Bundle\EcommerceFrameworkBundle\Model\AbstractProduct;
-use Pimcore\Bundle\EcommerceFrameworkBundle\Model\CheckoutableInterface;
-use Pimcore\Bundle\EcommerceFrameworkBundle\Model\Currency;
-use Pimcore\Bundle\EcommerceFrameworkBundle\PriceSystem\AttributePriceInfo;
-use Pimcore\Bundle\EcommerceFrameworkBundle\PriceSystem\AttributePriceSystem;
-use Pimcore\Bundle\EcommerceFrameworkBundle\PriceSystem\Price;
-use Pimcore\Bundle\EcommerceFrameworkBundle\PriceSystem\PriceInterface;
-use Pimcore\Bundle\EcommerceFrameworkBundle\PriceSystem\TaxManagement\TaxEntry;
-use Pimcore\Bundle\EcommerceFrameworkBundle\PricingManager\ActionInterface;
-use Pimcore\Bundle\EcommerceFrameworkBundle\PricingManager\Condition\Bracket;
-use Pimcore\Bundle\EcommerceFrameworkBundle\PricingManager\ConditionInterface;
-use Pimcore\Bundle\EcommerceFrameworkBundle\PricingManager\PricingManager;
-use Pimcore\Bundle\EcommerceFrameworkBundle\PricingManager\PricingManagerInterface;
-use Pimcore\Bundle\EcommerceFrameworkBundle\PricingManager\PricingManagerLocator;
-use Pimcore\Bundle\EcommerceFrameworkBundle\PricingManager\Rule;
-use Pimcore\Bundle\EcommerceFrameworkBundle\PricingManager\RuleInterface;
-use Pimcore\Bundle\EcommerceFrameworkBundle\Tests\Support\Test\EcommerceTestCase;
-use Pimcore\Bundle\EcommerceFrameworkBundle\Type\Decimal;
-use Pimcore\Model\DataObject\OnlineShopTaxClass;
-use Pimcore\Tests\Support\Helper\Pimcore;
+use Catlyn\EcommerceBundle\CartManager\CartInterface;
+use Catlyn\EcommerceBundle\CartManager\CartPriceCalculator;
+use Catlyn\EcommerceBundle\CartManager\CartPriceModificator\Shipping;
+use Catlyn\EcommerceBundle\CartManager\SessionCart;
+use Catlyn\EcommerceBundle\EventListener\SessionBagListener;
+use Catlyn\EcommerceBundle\Model\AbstractProduct;
+use Catlyn\EcommerceBundle\Model\CheckoutableInterface;
+use Catlyn\EcommerceBundle\Model\Currency;
+use Catlyn\EcommerceBundle\PriceSystem\AttributePriceInfo;
+use Catlyn\EcommerceBundle\PriceSystem\AttributePriceSystem;
+use Catlyn\EcommerceBundle\PriceSystem\Price;
+use Catlyn\EcommerceBundle\PriceSystem\PriceInterface;
+use Catlyn\EcommerceBundle\PriceSystem\TaxManagement\TaxEntry;
+use Catlyn\EcommerceBundle\PricingManager\ActionInterface;
+use Catlyn\EcommerceBundle\PricingManager\Condition\Bracket;
+use Catlyn\EcommerceBundle\PricingManager\ConditionInterface;
+use Catlyn\EcommerceBundle\PricingManager\PricingManager;
+use Catlyn\EcommerceBundle\PricingManager\PricingManagerInterface;
+use Catlyn\EcommerceBundle\PricingManager\PricingManagerLocator;
+use Catlyn\EcommerceBundle\PricingManager\Rule;
+use Catlyn\EcommerceBundle\PricingManager\RuleInterface;
+use Catlyn\EcommerceBundle\Tests\Support\Test\EcommerceTestCase;
+use Catlyn\EcommerceBundle\Type\Decimal;
+use Catlyn\Model\DataObject\OnlineShopTaxClass;
+use Catlyn\Tests\Support\Helper\Catlyn;
 
 class AbstractRuleTest extends EcommerceTestCase
 {
@@ -53,16 +53,16 @@ class AbstractRuleTest extends EcommerceTestCase
     {
         $rules = $this->buildRules($rules);
 
-        /** @var Pimcore $pimcoreModule */
-        $pimcoreModule = $this->getModule('\\' . Pimcore::class);
-        $container = $pimcoreModule->getContainer();
+        /** @var Catlyn $catlynModule */
+        $catlynModule = $this->getModule('\\' . Catlyn::class);
+        $container = $catlynModule->getContainer();
 
-        $conditionMapping = $container->getParameter('pimcore_ecommerce.pricing_manager.condition_mapping');
-        $actionMapping = $container->getParameter('pimcore_ecommerce.pricing_manager.action_mapping');
+        $conditionMapping = $container->getParameter('catlyn_ecommerce.pricing_manager.condition_mapping');
+        $actionMapping = $container->getParameter('catlyn_ecommerce.pricing_manager.action_mapping');
         $options = [
-            'rule_class' => "Pimcore\Bundle\EcommerceFrameworkBundle\PricingManager\Rule",
-            'price_info_class' => "Pimcore\Bundle\EcommerceFrameworkBundle\PricingManager\PriceInfo",
-            'environment_class' => "Pimcore\Bundle\EcommerceFrameworkBundle\PricingManager\Environment",
+            'rule_class' => "Catlyn\EcommerceBundle\PricingManager\Rule",
+            'price_info_class' => "Catlyn\EcommerceBundle\PricingManager\PriceInfo",
+            'environment_class' => "Catlyn\EcommerceBundle\PricingManager\Environment",
         ];
 
         return Stub::construct(PricingManager::class, [$conditionMapping, $actionMapping, $options], [
@@ -120,10 +120,10 @@ class AbstractRuleTest extends EcommerceTestCase
         $grossPrice = Decimal::create($grossPrice);
 
         $taxClass = new OnlineShopTaxClass();
-        $taxEntries = new \Pimcore\Model\DataObject\Fieldcollection();
+        $taxEntries = new \Catlyn\Model\DataObject\Fieldcollection();
 
         foreach ($taxes as $name => $tax) {
-            $entry = new \Pimcore\Model\DataObject\Fieldcollection\Data\TaxEntry();
+            $entry = new \Catlyn\Model\DataObject\Fieldcollection\Data\TaxEntry();
             $entry->setPercent($tax);
             $entry->setName($name);
             $taxEntries->add($entry);

@@ -14,22 +14,22 @@ declare(strict_types=1);
  *  @license    http://www.pimcore.org/license     GPLv3 and PCL
  */
 
-namespace Pimcore\Bundle\EcommerceFrameworkBundle\OfferTool;
+namespace Catlyn\EcommerceBundle\OfferTool;
 
-use Pimcore\Bundle\EcommerceFrameworkBundle\AvailabilitySystem\AvailabilityInterface;
-use Pimcore\Bundle\EcommerceFrameworkBundle\AvailabilitySystem\AvailabilitySystemInterface;
-use Pimcore\Bundle\EcommerceFrameworkBundle\Exception\UnsupportedException;
-use Pimcore\Bundle\EcommerceFrameworkBundle\Factory;
-use Pimcore\Bundle\EcommerceFrameworkBundle\Model\CheckoutableInterface;
-use Pimcore\Bundle\EcommerceFrameworkBundle\PriceSystem\PriceInfoInterface;
-use Pimcore\Bundle\EcommerceFrameworkBundle\PriceSystem\PriceInterface;
-use Pimcore\Bundle\EcommerceFrameworkBundle\PriceSystem\PriceSystemInterface;
-use Pimcore\Model\DataObject;
+use Catlyn\EcommerceBundle\AvailabilitySystem\AvailabilityInterface;
+use Catlyn\EcommerceBundle\AvailabilitySystem\AvailabilitySystemInterface;
+use Catlyn\EcommerceBundle\Exception\UnsupportedException;
+use Catlyn\EcommerceBundle\Factory;
+use Catlyn\EcommerceBundle\Model\CheckoutableInterface;
+use Catlyn\EcommerceBundle\PriceSystem\PriceInfoInterface;
+use Catlyn\EcommerceBundle\PriceSystem\PriceInterface;
+use Catlyn\EcommerceBundle\PriceSystem\PriceSystemInterface;
+use Catlyn\Model\DataObject;
 
 /**
- * Abstract base class for pimcore objects who should be used as custom products in the offer tool
+ * Abstract base class for catlyn objects who should be used as custom products in the offer tool
  */
-abstract class AbstractOfferToolProduct extends \Pimcore\Model\DataObject\Concrete implements CheckoutableInterface
+abstract class AbstractOfferToolProduct extends \Catlyn\Model\DataObject\Concrete implements CheckoutableInterface
 {
     // =============================================
     //     CheckoutableInterface Methods
@@ -121,7 +121,7 @@ abstract class AbstractOfferToolProduct extends \Pimcore\Model\DataObject\Concre
     {
         if (is_string($id)) {
             trigger_deprecation(
-                'pimcore/pimcore',
+                'catlyn/catlyn',
                 '11.0',
                 sprintf('Passing id as string to method %s is deprecated', __METHOD__)
             );

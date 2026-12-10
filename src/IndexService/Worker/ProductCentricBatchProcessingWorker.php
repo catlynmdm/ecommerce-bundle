@@ -14,20 +14,20 @@ declare(strict_types=1);
  *  @license    http://www.pimcore.org/license     GPLv3 and PCL
  */
 
-namespace Pimcore\Bundle\EcommerceFrameworkBundle\IndexService\Worker;
+namespace Catlyn\EcommerceBundle\IndexService\Worker;
 
-use Pimcore\Bundle\EcommerceFrameworkBundle\Event\IndexServiceEvents;
-use Pimcore\Bundle\EcommerceFrameworkBundle\Event\Model\IndexService\PreprocessAttributeErrorEvent;
-use Pimcore\Bundle\EcommerceFrameworkBundle\Event\Model\IndexService\PreprocessErrorEvent;
-use Pimcore\Bundle\EcommerceFrameworkBundle\IndexService\Interpreter\RelationInterpreterInterface;
-use Pimcore\Bundle\EcommerceFrameworkBundle\IndexService\ProductList\ProductListInterface;
-use Pimcore\Bundle\EcommerceFrameworkBundle\Model\AbstractCategory;
-use Pimcore\Bundle\EcommerceFrameworkBundle\Model\IndexableInterface;
-use Pimcore\Db\Helper;
-use Pimcore\Logger;
-use Pimcore\Model\DataObject;
-use Pimcore\Model\DataObject\Concrete;
-use Pimcore\Model\DataObject\Localizedfield;
+use Catlyn\EcommerceBundle\Event\IndexServiceEvents;
+use Catlyn\EcommerceBundle\Event\Model\IndexService\PreprocessAttributeErrorEvent;
+use Catlyn\EcommerceBundle\Event\Model\IndexService\PreprocessErrorEvent;
+use Catlyn\EcommerceBundle\IndexService\Interpreter\RelationInterpreterInterface;
+use Catlyn\EcommerceBundle\IndexService\ProductList\ProductListInterface;
+use Catlyn\EcommerceBundle\Model\AbstractCategory;
+use Catlyn\EcommerceBundle\Model\IndexableInterface;
+use Catlyn\Db\Helper;
+use Catlyn\Logger;
+use Catlyn\Model\DataObject;
+use Catlyn\Model\DataObject\Concrete;
+use Catlyn\Model\DataObject\Localizedfield;
 
 abstract class ProductCentricBatchProcessingWorker extends AbstractWorker implements BatchProcessingWorkerInterface
 {
@@ -226,9 +226,9 @@ abstract class ProductCentricBatchProcessingWorker extends AbstractWorker implem
              */
             $insertData = [];
             if ($object->getOSDoIndexProduct() && $this->tenantConfig->inIndex($object)) {
-                $a = \Pimcore::inAdmin();
+                $a = \Catlyn::inAdmin();
                 $b = DataObject::doGetInheritedValues();
-                \Pimcore::unsetAdminMode();
+                \Catlyn::unsetAdminMode();
                 DataObject::setGetInheritedValues(true);
                 $hidePublishedMemory = DataObject::doHideUnpublished();
                 DataObject::setHideUnpublished(false);
@@ -288,7 +288,7 @@ abstract class ProductCentricBatchProcessingWorker extends AbstractWorker implem
                 }
 
                 if ($a) {
-                    \Pimcore::setAdminMode();
+                    \Catlyn::setAdminMode();
                 }
                 DataObject::setGetInheritedValues($b);
                 DataObject::setHideUnpublished($hidePublishedMemory);

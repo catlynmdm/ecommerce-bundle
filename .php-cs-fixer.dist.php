@@ -12,7 +12,7 @@ $finder = PhpCsFixer\Finder::create()
     ])
 ;
 
-// do not enable self_accessor as it breaks pimcore models relying on get_called_class()
+// do not enable self_accessor as it breaks catlyn models relying on get_called_class()
 $config = new PhpCsFixer\Config();
 $config->setRules([
     '@PSR1'                  => true,
@@ -22,10 +22,10 @@ $config->setRules([
 
     'header_comment'         => [
         'comment_type' => 'PHPDoc',
-        'header' => 'Pimcore' . PHP_EOL . PHP_EOL .
+        'header' => 'Catlyn' . PHP_EOL . PHP_EOL .
             'This source file is available under two different licenses:' . PHP_EOL .
             '- GNU General Public License version 3 (GPLv3)' . PHP_EOL .
-            '- Pimcore Commercial License (PCL)' . PHP_EOL .
+            '- Catlyn Commercial License (PCL)' . PHP_EOL .
             'Full copyright and license information is available in' . PHP_EOL .
             'LICENSE.md which is distributed with this source code.' . PHP_EOL .
             PHP_EOL .

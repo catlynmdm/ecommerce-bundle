@@ -14,19 +14,19 @@ declare(strict_types=1);
  *  @license    http://www.pimcore.org/license     GPLv3 and PCL
  */
 
-namespace Pimcore\Bundle\EcommerceFrameworkBundle\Model;
+namespace Catlyn\EcommerceBundle\Model;
 
-use Pimcore\Bundle\EcommerceFrameworkBundle\AvailabilitySystem\AvailabilityInterface;
-use Pimcore\Bundle\EcommerceFrameworkBundle\AvailabilitySystem\AvailabilitySystemInterface;
-use Pimcore\Bundle\EcommerceFrameworkBundle\Exception\UnsupportedException;
-use Pimcore\Bundle\EcommerceFrameworkBundle\Factory;
-use Pimcore\Bundle\EcommerceFrameworkBundle\PriceSystem\PriceInfoInterface;
-use Pimcore\Bundle\EcommerceFrameworkBundle\PriceSystem\PriceInterface;
-use Pimcore\Bundle\EcommerceFrameworkBundle\PriceSystem\PriceSystemInterface;
-use Pimcore\Model\DataObject\Concrete;
+use Catlyn\EcommerceBundle\AvailabilitySystem\AvailabilityInterface;
+use Catlyn\EcommerceBundle\AvailabilitySystem\AvailabilitySystemInterface;
+use Catlyn\EcommerceBundle\Exception\UnsupportedException;
+use Catlyn\EcommerceBundle\Factory;
+use Catlyn\EcommerceBundle\PriceSystem\PriceInfoInterface;
+use Catlyn\EcommerceBundle\PriceSystem\PriceInterface;
+use Catlyn\EcommerceBundle\PriceSystem\PriceSystemInterface;
+use Catlyn\Model\DataObject\Concrete;
 
 /**
- * Abstract base class for pimcore objects who should be used as products in the online shop framework
+ * Abstract base class for catlyn objects who should be used as products in the online shop framework
  */
 class AbstractProduct extends Concrete implements ProductInterface, IndexableInterface, CheckoutableInterface
 {
@@ -86,7 +86,7 @@ class AbstractProduct extends Concrete implements ProductInterface, IndexableInt
 
     /**
      * returns array of categories.
-     * has to be overwritten either in pimcore object or mapped sub class.
+     * has to be overwritten either in catlyn object or mapped sub class.
      *
      * @throws UnsupportedException
      */

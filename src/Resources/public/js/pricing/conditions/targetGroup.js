@@ -12,14 +12,14 @@
  */
 
 //Add condition only when personalization bundle is enabled
-if (pimcore.bundle.personalization) {
+if (catlyn.bundle.personalization) {
     /**
      * @param panel
      * @param data
      * @param getName
      * @returns Ext.form.FormPanel
      */
-    pimcore.bundle.EcommerceFramework.pricing.conditions.conditionTargetGroup = function (panel, data, getName) {
+    catlyn.bundle.EcommerceFramework.pricing.conditions.conditionTargetGroup = function (panel, data, getName) {
         var niceName = t("bundle_ecommerce_pricing_config_condition_targetgroup");
         if (typeof getName !== "undefined" && getName) {
             return niceName;
@@ -35,7 +35,7 @@ if (pimcore.bundle.personalization) {
             autoLoad: true,
             proxy: {
                 type: 'ajax',
-                url: Routing.generate('pimcore_bundle_personalization_targeting_targetgrouplist')
+                url: Routing.generate('catlyn_bundle_personalization_targeting_targetgrouplist')
             },
             fields: ["id", "text"],
             listeners: {

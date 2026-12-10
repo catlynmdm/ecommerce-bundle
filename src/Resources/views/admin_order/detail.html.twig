@@ -1,4 +1,4 @@
-{% extends '@PimcoreEcommerceFramework/back-office.html.twig' %}
+{% extends '@CatlynEcommerce/back-office.html.twig' %}
 
 {% set order = orderAgent.getOrder() %}
 {% set currency = orderAgent.getCurrency() %}
@@ -13,7 +13,7 @@
                 <div class="card-header">
                     <div class="row fw-bold">
                         {% set urlParams = urlParams|merge({"id":null}) %}
-                        {% set urlList = path("pimcore_ecommerce_backend_admin-order_list",urlParams) %}
+                        {% set urlList = path("catlyn_ecommerce_backend_admin-order_list",urlParams) %}
                         <div class="col-sm-6">
                             <a href="{{ urlList }}">{{ ('bundle_ecommerce.back-office.order-list')|trans([],'admin') }}</a>
                             <span class="fa fa-chevron-right"></span>
@@ -112,7 +112,7 @@
 
                                 <!-- item actions -->
                                 {% if item.isEditAble() %}
-                                    {% set urlEdit = path("pimcore_ecommerce_backend_admin-order_item-edit", {'id': item.getId()}) %}
+                                    {% set urlEdit = path("catlyn_ecommerce_backend_admin-order_item-edit", {'id': item.getId()}) %}
 
                                 <div class="btn-group btn-group-sm">
                                     <button href="{{ urlEdit }}" class="popup-modal btn btn-secondary input-group-text"><span class="fa fa-pen"></span></button>
@@ -120,14 +120,14 @@
                                     <ul class="dropdown-menu" role="menu">
                                         <li>
                                             {% if (item.isCancelAble()) %}
-                                                {% set urlCancel = path("pimcore_ecommerce_backend_admin-order_item-cancel", {'id': item.getId()}) %}
+                                                {% set urlCancel = path("catlyn_ecommerce_backend_admin-order_item-cancel", {'id': item.getId()}) %}
                                                 <a class="dropdown-item popup-modal" href="{{ urlCancel }}" class="text-danger">
                                                     <span class="fa fa-times pe-2 text-danger"></span>
                                                     {{ ('bundle_ecommerce.back-office.order.cancel.item')|trans([],'admin') }}
                                                 </a>
                                             {% endif %}
                                             {% if (item.isComplaintAble()) %}
-                                                {% set urlComplaint = path("pimcore_ecommerce_backend_admin-order_item-complaint", {'id': item.getId()}) %}
+                                                {% set urlComplaint = path("catlyn_ecommerce_backend_admin-order_item-complaint", {'id': item.getId()}) %}
                                                 <a class="dropdown-item popup-modal" href="{{ urlComplaint }}" class="text-danger">
                                                     <span class="fa fa-share pe-1"></span>
                                                     {{ ('bundle_ecommerce.back-office.order.complaint.item')|trans([],'admin') }}
@@ -199,7 +199,7 @@
                             <tr>
                                 <td width="130">
                                     <small>
-                                        {{ (item.getPaymentFinish() ? formatter.formatDateTime(item.getPaymentFinish(), constant('\\Pimcore\\Localization\\IntlFormatter::DATETIME_MEDIUM')) : '') }}
+                                        {{ (item.getPaymentFinish() ? formatter.formatDateTime(item.getPaymentFinish(), constant('\\Catlyn\\Localization\\IntlFormatter::DATETIME_MEDIUM')) : '') }}
                                     </small>
                                 </td>
                                 <td width="100">
@@ -394,7 +394,7 @@
                 {% if order.getOrderdate() %}
                     <!-- Separator -->
                     <div class="separator text-muted">
-                        <time>{{ formatter.formatDateTime(order.getOrderdate(), constant('\\Pimcore\\Localization\\IntlFormatter::DATETIME_MEDIUM')) }}</time>
+                        <time>{{ formatter.formatDateTime(order.getOrderdate(), constant('\\Catlyn\\Localization\\IntlFormatter::DATETIME_MEDIUM')) }}</time>
                     </div>
                     <!-- /Separator -->
                 {% endif %}
@@ -413,10 +413,10 @@
 
     {% set inlineScript %}
         document.addEventListener("DOMContentLoaded", function(event) {
-            // pimcore open object
+            // catlyn open object
             document.querySelectorAll('[data-action=open]').forEach(function(el){
                 el.addEventListener('click', function() {
-                    pimcore.helpers.openObject(this.getAttribute('data-id') , "object");
+                    catlyn.helpers.openObject(this.getAttribute('data-id') , "object");
                 });
             });
 
@@ -430,7 +430,7 @@
                 })
             }
 
-            var tileLayerUrl = "{{ pimcoreSymfonyConfig['maps']['tile_layer_url_template'] }}";
+            var tileLayerUrl = "{{ catlynSymfonyConfig['maps']['tile_layer_url_template'] }}";
             {% if geoAddressInvoice %}
                 var leafletMapInvoice =  L.map("leafletmap-invoice").setView([{{ geoAddressInvoice.lat }}, {{  geoAddressInvoice.lon }}], 10);
                 L.tileLayer(tileLayerUrl).addTo(leafletMapInvoice);
@@ -449,5 +449,5 @@
 
         });
     {% endset %}
-    {% do pimcore_head_script().appendScript(inlineScript ~ "") %}
+    {% do catlyn_head_script().appendScript(inlineScript ~ "") %}
 {% endblock %}

@@ -14,12 +14,12 @@ declare(strict_types=1);
  *  @license    http://www.pimcore.org/license     GPLv3 and PCL
  */
 
-namespace Pimcore\Bundle\EcommerceFrameworkBundle\IndexService\Getter;
+namespace Catlyn\EcommerceBundle\IndexService\Getter;
 
-use Pimcore\Bundle\EcommerceFrameworkBundle\Traits\OptionsResolverTrait;
-use Pimcore\Model\Asset;
-use Pimcore\Model\Document;
-use Pimcore\Model\Element\Tag;
+use Catlyn\EcommerceBundle\Traits\OptionsResolverTrait;
+use Catlyn\Model\Asset;
+use Catlyn\Model\Document;
+use Catlyn\Model\Element\Tag;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 
 class TagsGetter implements GetterInterface

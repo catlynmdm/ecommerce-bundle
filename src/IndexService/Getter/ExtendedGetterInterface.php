@@ -14,9 +14,9 @@ declare(strict_types=1);
  *  @license    http://www.pimcore.org/license     GPLv3 and PCL
  */
 
-namespace Pimcore\Bundle\EcommerceFrameworkBundle\IndexService\Getter;
+namespace Catlyn\EcommerceBundle\IndexService\Getter;
 
-use Pimcore\Bundle\EcommerceFrameworkBundle\IndexService\Config\ConfigInterface;
+use Catlyn\EcommerceBundle\IndexService\Config\ConfigInterface;
 
 /**
  * Interface for getter of product index columns which consider sub object ids and tenant configs

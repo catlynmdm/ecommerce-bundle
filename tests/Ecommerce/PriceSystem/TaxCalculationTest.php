@@ -14,21 +14,21 @@ declare(strict_types=1);
  *  @license    http://www.pimcore.org/license     GPLv3 and PCL
  */
 
-namespace Pimcore\Bundle\EcommerceFrameworkBundle\Tests\Ecommerce\PriceSystem;
+namespace Catlyn\EcommerceBundle\Tests\Ecommerce\PriceSystem;
 
 use Codeception\Stub;
-use Pimcore\Bundle\EcommerceFrameworkBundle\Model\AbstractProduct;
-use Pimcore\Bundle\EcommerceFrameworkBundle\Model\Currency;
-use Pimcore\Bundle\EcommerceFrameworkBundle\PriceSystem\AttributePriceSystem;
-use Pimcore\Bundle\EcommerceFrameworkBundle\PriceSystem\Price;
-use Pimcore\Bundle\EcommerceFrameworkBundle\PriceSystem\PriceInterface;
-use Pimcore\Bundle\EcommerceFrameworkBundle\PriceSystem\TaxManagement\TaxCalculationService;
-use Pimcore\Bundle\EcommerceFrameworkBundle\PriceSystem\TaxManagement\TaxEntry;
-use Pimcore\Bundle\EcommerceFrameworkBundle\PricingManager\PricingManager;
-use Pimcore\Bundle\EcommerceFrameworkBundle\PricingManager\PricingManagerLocator;
-use Pimcore\Bundle\EcommerceFrameworkBundle\Tests\Support\Test\EcommerceTestCase;
-use Pimcore\Bundle\EcommerceFrameworkBundle\Type\Decimal;
-use Pimcore\Model\DataObject\OnlineShopTaxClass;
+use Catlyn\EcommerceBundle\Model\AbstractProduct;
+use Catlyn\EcommerceBundle\Model\Currency;
+use Catlyn\EcommerceBundle\PriceSystem\AttributePriceSystem;
+use Catlyn\EcommerceBundle\PriceSystem\Price;
+use Catlyn\EcommerceBundle\PriceSystem\PriceInterface;
+use Catlyn\EcommerceBundle\PriceSystem\TaxManagement\TaxCalculationService;
+use Catlyn\EcommerceBundle\PriceSystem\TaxManagement\TaxEntry;
+use Catlyn\EcommerceBundle\PricingManager\PricingManager;
+use Catlyn\EcommerceBundle\PricingManager\PricingManagerLocator;
+use Catlyn\EcommerceBundle\Tests\Support\Test\EcommerceTestCase;
+use Catlyn\EcommerceBundle\Type\Decimal;
+use Catlyn\Model\DataObject\OnlineShopTaxClass;
 
 class TaxCalculationTest extends EcommerceTestCase
 {

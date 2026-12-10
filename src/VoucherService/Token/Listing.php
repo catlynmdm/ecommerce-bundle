@@ -14,18 +14,18 @@ declare(strict_types=1);
  *  @license    http://www.pimcore.org/license     GPLv3 and PCL
  */
 
-namespace Pimcore\Bundle\EcommerceFrameworkBundle\VoucherService\Token;
+namespace Catlyn\EcommerceBundle\VoucherService\Token;
 
-use Pimcore\Bundle\EcommerceFrameworkBundle\VoucherService\Token;
-use Pimcore\Model\Paginator\PaginateListingInterface;
+use Catlyn\EcommerceBundle\VoucherService\Token;
+use Catlyn\Model\Paginator\PaginateListingInterface;
 
 /**
  * @method Token[] load()
  * @method Token|false current()
  * @method int getTotalCount()
- * @method \Pimcore\Bundle\EcommerceFrameworkBundle\VoucherService\Token\Listing\Dao getDao()
+ * @method \Catlyn\EcommerceBundle\VoucherService\Token\Listing\Dao getDao()
  */
-class Listing extends \Pimcore\Model\Listing\AbstractListing implements PaginateListingInterface
+class Listing extends \Catlyn\Model\Listing\AbstractListing implements PaginateListingInterface
 {
     public function isValidOrderKey(string $key): bool
     {
@@ -104,8 +104,8 @@ class Listing extends \Pimcore\Model\Listing\AbstractListing implements Paginate
 
     public static function getCodes(int $seriesId, ?array $params): bool|array
     {
-        $db = \Pimcore\Db::get();
-        $query = 'SELECT * FROM ' . \Pimcore\Bundle\EcommerceFrameworkBundle\VoucherService\Token\Dao::TABLE_NAME . ' WHERE voucherSeriesId = ?';
+        $db = \Catlyn\Db::get();
+        $query = 'SELECT * FROM ' . \Catlyn\EcommerceBundle\VoucherService\Token\Dao::TABLE_NAME . ' WHERE voucherSeriesId = ?';
         $queryParams[] = $seriesId;
 
         if (!empty($params['token'])) {
@@ -159,14 +159,14 @@ class Listing extends \Pimcore\Model\Listing\AbstractListing implements Paginate
 
     public static function getCountByUsages(int $usages = 1, ?int $seriesId = null): int|false
     {
-        $query = 'SELECT COUNT(*) as count FROM ' . \Pimcore\Bundle\EcommerceFrameworkBundle\VoucherService\Token\Dao::TABLE_NAME . ' WHERE usages >= ? ';
+        $query = 'SELECT COUNT(*) as count FROM ' . \Catlyn\EcommerceBundle\VoucherService\Token\Dao::TABLE_NAME . ' WHERE usages >= ? ';
         $params[] = $usages;
         if (isset($seriesId)) {
             $query .= ' AND voucherSeriesId = ?';
             $params[] = $seriesId;
         }
 
-        $db = \Pimcore\Db::get();
+        $db = \Catlyn\Db::get();
 
         try {
             return (int) $db->fetchOne($query, $params);
@@ -177,10 +177,10 @@ class Listing extends \Pimcore\Model\Listing\AbstractListing implements Paginate
 
     public static function getCountBySeriesId(int $seriesId): ?int
     {
-        $query = 'SELECT COUNT(*) as count FROM ' . \Pimcore\Bundle\EcommerceFrameworkBundle\VoucherService\Token\Dao::TABLE_NAME . ' WHERE voucherSeriesId = ?';
+        $query = 'SELECT COUNT(*) as count FROM ' . \Catlyn\EcommerceBundle\VoucherService\Token\Dao::TABLE_NAME . ' WHERE voucherSeriesId = ?';
         $params[] = $seriesId;
 
-        $db = \Pimcore\Db::get();
+        $db = \Catlyn\Db::get();
 
         try {
             return (int) $db->fetchOne($query, $params);
@@ -191,8 +191,8 @@ class Listing extends \Pimcore\Model\Listing\AbstractListing implements Paginate
 
     public static function getCountByReservation(?int $seriesId = null): ?int
     {
-        $query = 'SELECT COUNT(t.id) FROM ' . \Pimcore\Bundle\EcommerceFrameworkBundle\VoucherService\Token\Dao::TABLE_NAME . ' as t
-            INNER JOIN ' . \Pimcore\Bundle\EcommerceFrameworkBundle\VoucherService\Reservation\Dao::TABLE_NAME . ' as r ON t.token = r.token';
+        $query = 'SELECT COUNT(t.id) FROM ' . \Catlyn\EcommerceBundle\VoucherService\Token\Dao::TABLE_NAME . ' as t
+            INNER JOIN ' . \Catlyn\EcommerceBundle\VoucherService\Reservation\Dao::TABLE_NAME . ' as r ON t.token = r.token';
         $params = [];
 
         if (isset($seriesId)) {
@@ -200,7 +200,7 @@ class Listing extends \Pimcore\Model\Listing\AbstractListing implements Paginate
             $params[] = $seriesId;
         }
 
-        $db = \Pimcore\Db::get();
+        $db = \Catlyn\Db::get();
 
         try {
             return (int) $db->fetchOne($query, $params);
@@ -211,14 +211,14 @@ class Listing extends \Pimcore\Model\Listing\AbstractListing implements Paginate
 
     public static function getCountByLength(int $length, int $seriesId = null): ?int
     {
-        $query = 'SELECT COUNT(*) as count FROM ' . \Pimcore\Bundle\EcommerceFrameworkBundle\VoucherService\Token\Dao::TABLE_NAME . ' WHERE length = ?';
+        $query = 'SELECT COUNT(*) as count FROM ' . \Catlyn\EcommerceBundle\VoucherService\Token\Dao::TABLE_NAME . ' WHERE length = ?';
         $params = [$length];
         if (isset($seriesId)) {
             $query .= ' AND voucherSeriesId = ?';
             $params[] = $seriesId;
         }
 
-        $db = \Pimcore\Db::get();
+        $db = \Catlyn\Db::get();
 
         try {
             $result = $db->fetchOne($query, $params);
@@ -240,14 +240,14 @@ class Listing extends \Pimcore\Model\Listing\AbstractListing implements Paginate
 
     public static function cleanUpTokens(int $seriesId, array $filter = [], int $maxUsages = 1): bool
     {
-        $db = \Pimcore\Db::get();
+        $db = \Catlyn\Db::get();
 
-        $reservationsQuery = 'DELETE r FROM ' . \Pimcore\Bundle\EcommerceFrameworkBundle\VoucherService\Token\Dao::TABLE_NAME . ' AS t
-                        JOIN ' . \Pimcore\Bundle\EcommerceFrameworkBundle\VoucherService\Reservation\Dao::TABLE_NAME . ' AS r
+        $reservationsQuery = 'DELETE r FROM ' . \Catlyn\EcommerceBundle\VoucherService\Token\Dao::TABLE_NAME . ' AS t
+                        JOIN ' . \Catlyn\EcommerceBundle\VoucherService\Reservation\Dao::TABLE_NAME . ' AS r
                         ON t.token = r.token
                         WHERE t.voucherSeriesId = ?';
 
-        $tokensQuery = 'DELETE t FROM ' . \Pimcore\Bundle\EcommerceFrameworkBundle\VoucherService\Token\Dao::TABLE_NAME . ' AS t WHERE t.voucherSeriesId = ?';
+        $tokensQuery = 'DELETE t FROM ' . \Catlyn\EcommerceBundle\VoucherService\Token\Dao::TABLE_NAME . ' AS t WHERE t.voucherSeriesId = ?';
         $params[] = $seriesId;
 
         $queryParts = [];
@@ -292,13 +292,13 @@ class Listing extends \Pimcore\Model\Listing\AbstractListing implements Paginate
 
     public static function tokensExist(array|string $codes): bool
     {
-        $db = \Pimcore\Db::get();
+        $db = \Catlyn\Db::get();
 
         if (!is_array($codes)) {
             $token = [$codes];
         }
 
-        $query = 'SELECT EXISTS(SELECT id FROM ' . \Pimcore\Bundle\EcommerceFrameworkBundle\VoucherService\Token\Dao::TABLE_NAME . " WHERE token IN ('" . implode("', '", $codes) . "'))";
+        $query = 'SELECT EXISTS(SELECT id FROM ' . \Catlyn\EcommerceBundle\VoucherService\Token\Dao::TABLE_NAME . " WHERE token IN ('" . implode("', '", $codes) . "'))";
 
         $result = $db->fetchOne($query);
 

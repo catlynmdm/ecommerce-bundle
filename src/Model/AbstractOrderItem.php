@@ -14,14 +14,14 @@ declare(strict_types=1);
  *  @license    http://www.pimcore.org/license     GPLv3 and PCL
  */
 
-namespace Pimcore\Bundle\EcommerceFrameworkBundle\Model;
+namespace Catlyn\EcommerceBundle\Model;
 
-use Pimcore\Model\DataObject\Concrete;
-use Pimcore\Model\DataObject\Fieldcollection;
-use Pimcore\Model\Element\AbstractElement;
+use Catlyn\Model\DataObject\Concrete;
+use Catlyn\Model\DataObject\Fieldcollection;
+use Catlyn\Model\Element\AbstractElement;
 
 /**
- * Abstract base class for order item pimcore objects
+ * Abstract base class for order item catlyn objects
  */
 abstract class AbstractOrderItem extends Concrete
 {

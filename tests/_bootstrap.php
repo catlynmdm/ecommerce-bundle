@@ -13,43 +13,43 @@
  *  @license    http://www.pimcore.org/license     GPLv3 and PCL
  */
 
-use Pimcore\Tests\Support\Util\Autoloader;
+use Catlyn\Tests\Support\Util\Autoloader;
 
-$pimcoreTestsSupportDir = '';
+$catlynTestsSupportDir = '';
 
 if (file_exists(__DIR__ . '/../vendor/autoload.php')) {
     include __DIR__ . '/../vendor/autoload.php';
-    $pimcoreTestDir = __DIR__ . '/../vendor/pimcore/pimcore/tests';
+    $catlynTestDir = __DIR__ . '/../vendor/catlyn/catlyn/tests';
 } elseif (file_exists(__DIR__ . '/../../../../vendor/autoload.php')) {
     include __DIR__ . '/../../../../vendor/autoload.php';
-    $pimcoreTestDir = __DIR__ . '/../../../../vendor/pimcore/pimcore/tests';
-} elseif (getenv('PIMCORE_PROJECT_ROOT') != '' && file_exists(getenv('PIMCORE_PROJECT_ROOT') . '/vendor/autoload.php')) {
-    include getenv('PIMCORE_PROJECT_ROOT') . '/vendor/autoload.php';
-    $pimcoreTestDir = getenv('PIMCORE_PROJECT_ROOT') . '/vendor/pimcore/pimcore/tests';
-} elseif (getenv('PIMCORE_PROJECT_ROOT') != '') {
-    throw new \Exception('Invalid Pimcore project root "' . getenv('PIMCORE_PROJECT_ROOT') . '"');
+    $catlynTestDir = __DIR__ . '/../../../../vendor/catlyn/catlyn/tests';
+} elseif (getenv('CATLYN_PROJECT_ROOT') != '' && file_exists(getenv('CATLYN_PROJECT_ROOT') . '/vendor/autoload.php')) {
+    include getenv('CATLYN_PROJECT_ROOT') . '/vendor/autoload.php';
+    $catlynTestDir = getenv('CATLYN_PROJECT_ROOT') . '/vendor/catlyn/catlyn/tests';
+} elseif (getenv('CATLYN_PROJECT_ROOT') != '') {
+    throw new \Exception('Invalid Catlyn project root "' . getenv('CATLYN_PROJECT_ROOT') . '"');
 } else {
-    throw new \Exception('Unknown configuration! Pimcore project root not found, please set env variable PIMCORE_PROJECT_ROOT.');
+    throw new \Exception('Unknown configuration! Catlyn project root not found, please set env variable CATLYN_PROJECT_ROOT.');
 }
 
-$pimcoreTestsSupportDir = $pimcoreTestDir . '/Support';
+$catlynTestsSupportDir = $catlynTestDir . '/Support';
 
-include $pimcoreTestsSupportDir . '/Util/Autoloader.php';
+include $catlynTestsSupportDir . '/Util/Autoloader.php';
 
-\Pimcore\Bootstrap::setProjectRoot();
-\Pimcore\Bootstrap::bootstrap();
+\Catlyn\Bootstrap::setProjectRoot();
+\Catlyn\Bootstrap::bootstrap();
 
 //error_reporting(E_ALL & ~E_NOTICE & ~E_STRICT & ~E_WARNING);
-Autoloader::addNamespace('Pimcore\Tests\Support', $pimcoreTestsSupportDir);
+Autoloader::addNamespace('Catlyn\Tests\Support', $catlynTestsSupportDir);
 
-Autoloader::addNamespace('Pimcore\Model\DataObject', PIMCORE_CLASS_DIRECTORY . '/DataObject');
-Autoloader::addNamespace('Pimcore\Bundle\EcommerceFrameworkBundle\Tests', __DIR__);
-Autoloader::addNamespace('Pimcore\Bundle\EcommerceFrameworkBundle\Tests', __DIR__ . '/_support');
+Autoloader::addNamespace('Catlyn\Model\DataObject', CATLYN_CLASS_DIRECTORY . '/DataObject');
+Autoloader::addNamespace('Catlyn\EcommerceBundle\Tests', __DIR__);
+Autoloader::addNamespace('Catlyn\EcommerceBundle\Tests', __DIR__ . '/_support');
 
 if (!defined('TESTS_PATH')) {
     define('TESTS_PATH', __DIR__);
 }
 
-if (!defined('PIMCORE_TEST')) {
-    define('PIMCORE_TEST', true);
+if (!defined('CATLYN_TEST')) {
+    define('CATLYN_TEST', true);
 }

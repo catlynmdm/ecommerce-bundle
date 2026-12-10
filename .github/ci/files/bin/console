@@ -26,9 +26,9 @@ if (file_exists($a = getcwd() . '/vendor/autoload.php')) {
     exit(1);
 }
 
-\Pimcore\Bootstrap::setProjectRoot();
+\Catlyn\Bootstrap::setProjectRoot();
 
-define('PIMCORE_CONSOLE', true);
+define('CATLYN_CONSOLE', true);
 
 
 $input = new \Symfony\Component\Console\Input\ArgvInput();
@@ -40,7 +40,7 @@ if ($input->hasParameterOption('--no-debug', true)) {
     putenv('APP_DEBUG='.$_SERVER['APP_DEBUG'] = $_ENV['APP_DEBUG'] = '0');
 }
 
-/** @var \Pimcore\Kernel $kernel */
-$kernel = \Pimcore\Bootstrap::startupCli();
-$application = new \Pimcore\Console\Application($kernel);
+/** @var \Catlyn\Kernel $kernel */
+$kernel = \Catlyn\Bootstrap::startupCli();
+$application = new \Catlyn\Console\Application($kernel);
 $application->run();

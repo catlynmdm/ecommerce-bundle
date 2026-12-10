@@ -1,23 +1,23 @@
 <?php
 declare(strict_types=1);
 
-namespace Pimcore\Model\DataObject\OnlineShopOrder;
+namespace Catlyn\Model\DataObject\OnlineShopOrder;
 
-use Pimcore\Model\DataObject\Exception\InheritanceParentNotFoundException;
+use Catlyn\Model\DataObject\Exception\InheritanceParentNotFoundException;
 
-class PaymentProvider extends \Pimcore\Model\DataObject\Objectbrick {
+class PaymentProvider extends \Catlyn\Model\DataObject\Objectbrick {
 
 protected $brickGetters = ['PaymentProviderUnzer'];
 
 
-protected ?\Pimcore\Model\DataObject\Objectbrick\Data\PaymentProviderUnzer $PaymentProviderUnzer = null;
+protected ?\Catlyn\Model\DataObject\Objectbrick\Data\PaymentProviderUnzer $PaymentProviderUnzer = null;
 
-    public function getPaymentProviderUnzer(): ?\Pimcore\Model\DataObject\Objectbrick\Data\PaymentProviderUnzer
+    public function getPaymentProviderUnzer(): ?\Catlyn\Model\DataObject\Objectbrick\Data\PaymentProviderUnzer
 {
 	return $this->PaymentProviderUnzer;
 }
 
-    public function setPaymentProviderUnzer(\Pimcore\Model\DataObject\Objectbrick\Data\PaymentProviderUnzer $PaymentProviderUnzer): static
+    public function setPaymentProviderUnzer(\Catlyn\Model\DataObject\Objectbrick\Data\PaymentProviderUnzer $PaymentProviderUnzer): static
 {
 	$this->PaymentProviderUnzer = $PaymentProviderUnzer;
 	return $this;

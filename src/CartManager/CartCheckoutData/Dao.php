@@ -13,18 +13,18 @@
  *  @license    http://www.pimcore.org/license     GPLv3 and PCL
  */
 
-namespace Pimcore\Bundle\EcommerceFrameworkBundle\CartManager\CartCheckoutData;
+namespace Catlyn\EcommerceBundle\CartManager\CartCheckoutData;
 
-use Pimcore\Bundle\EcommerceFrameworkBundle\CartManager\CartCheckoutData;
-use Pimcore\Db\Helper;
-use Pimcore\Model\Exception\NotFoundException;
+use Catlyn\EcommerceBundle\CartManager\CartCheckoutData;
+use Catlyn\Db\Helper;
+use Catlyn\Model\Exception\NotFoundException;
 
 /**
  * @internal
  *
  * @property CartCheckoutData $model
  */
-class Dao extends \Pimcore\Model\Dao\AbstractDao
+class Dao extends \Catlyn\Model\Dao\AbstractDao
 {
     const TABLE_NAME = 'ecommerceframework_cartcheckoutdata';
 

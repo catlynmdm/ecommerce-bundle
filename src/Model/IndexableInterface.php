@@ -14,7 +14,7 @@ declare(strict_types=1);
  *  @license    http://www.pimcore.org/license     GPLv3 and PCL
  */
 
-namespace Pimcore\Bundle\EcommerceFrameworkBundle\Model;
+namespace Catlyn\EcommerceBundle\Model;
 
 /**
  * Interface IndexableInterface
@@ -62,9 +62,9 @@ interface IndexableInterface
 
     /**
      * returns array of categories.
-     * has to be overwritten either in pimcore object or mapped sub class.
+     * has to be overwritten either in catlyn object or mapped sub class.
      *
-     * @return \Pimcore\Bundle\EcommerceFrameworkBundle\Model\AbstractCategory[]|null
+     * @return \Catlyn\EcommerceBundle\Model\AbstractCategory[]|null
      */
     public function getCategories(): ?array;
 

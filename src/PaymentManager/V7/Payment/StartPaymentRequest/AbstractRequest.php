@@ -14,7 +14,7 @@ declare(strict_types=1);
  *  @license    http://www.pimcore.org/license     GPLv3 and PCL
  */
 
-namespace Pimcore\Bundle\EcommerceFrameworkBundle\PaymentManager\V7\Payment\StartPaymentRequest;
+namespace Catlyn\EcommerceBundle\PaymentManager\V7\Payment\StartPaymentRequest;
 
 class AbstractRequest implements \ArrayAccess
 {

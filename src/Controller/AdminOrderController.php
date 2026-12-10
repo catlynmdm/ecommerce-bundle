@@ -14,33 +14,33 @@ declare(strict_types=1);
  *  @license    http://www.pimcore.org/license     GPLv3 and PCL
  */
 
-namespace Pimcore\Bundle\EcommerceFrameworkBundle\Controller;
+namespace Catlyn\EcommerceBundle\Controller;
 
 use GuzzleHttp\ClientInterface;
 use Knp\Component\Pager\PaginatorInterface;
-use Pimcore\Bundle\AdminBundle\Security\CsrfProtectionHandler;
-use Pimcore\Bundle\EcommerceFrameworkBundle\Factory;
-use Pimcore\Bundle\EcommerceFrameworkBundle\Model\AbstractOrder;
-use Pimcore\Bundle\EcommerceFrameworkBundle\Model\AbstractOrderItem;
-use Pimcore\Bundle\EcommerceFrameworkBundle\Model\CheckoutableInterface;
-use Pimcore\Bundle\EcommerceFrameworkBundle\OrderManager\Order\Listing;
-use Pimcore\Bundle\EcommerceFrameworkBundle\OrderManager\Order\Listing\Filter\OrderDateTime;
-use Pimcore\Bundle\EcommerceFrameworkBundle\OrderManager\Order\Listing\Filter\OrderSearch;
-use Pimcore\Bundle\EcommerceFrameworkBundle\OrderManager\Order\Listing\Filter\ProductType;
-use Pimcore\Bundle\EcommerceFrameworkBundle\OrderManager\V7\OrderManagerInterface;
-use Pimcore\Bundle\EcommerceFrameworkBundle\PaymentManager\PaymentManagerInterface;
-use Pimcore\Cache;
-use Pimcore\Controller\KernelControllerEventInterface;
-use Pimcore\Controller\UserAwareController;
-use Pimcore\Localization\IntlFormatter;
-use Pimcore\Localization\LocaleServiceInterface;
-use Pimcore\Model\DataObject;
-use Pimcore\Model\DataObject\ClassDefinition\Data\ManyToOneRelation;
-use Pimcore\Model\DataObject\Concrete;
-use Pimcore\Model\DataObject\Localizedfield;
-use Pimcore\Model\DataObject\OnlineShopOrder;
-use Pimcore\Model\DataObject\OnlineShopOrderItem;
-use Pimcore\Model\User;
+use Catlyn\Bundle\AdminBundle\Security\CsrfProtectionHandler;
+use Catlyn\EcommerceBundle\Factory;
+use Catlyn\EcommerceBundle\Model\AbstractOrder;
+use Catlyn\EcommerceBundle\Model\AbstractOrderItem;
+use Catlyn\EcommerceBundle\Model\CheckoutableInterface;
+use Catlyn\EcommerceBundle\OrderManager\Order\Listing;
+use Catlyn\EcommerceBundle\OrderManager\Order\Listing\Filter\OrderDateTime;
+use Catlyn\EcommerceBundle\OrderManager\Order\Listing\Filter\OrderSearch;
+use Catlyn\EcommerceBundle\OrderManager\Order\Listing\Filter\ProductType;
+use Catlyn\EcommerceBundle\OrderManager\V7\OrderManagerInterface;
+use Catlyn\EcommerceBundle\PaymentManager\PaymentManagerInterface;
+use Catlyn\Cache;
+use Catlyn\Controller\KernelControllerEventInterface;
+use Catlyn\Controller\UserAwareController;
+use Catlyn\Localization\IntlFormatter;
+use Catlyn\Localization\LocaleServiceInterface;
+use Catlyn\Model\DataObject;
+use Catlyn\Model\DataObject\ClassDefinition\Data\ManyToOneRelation;
+use Catlyn\Model\DataObject\Concrete;
+use Catlyn\Model\DataObject\Localizedfield;
+use Catlyn\Model\DataObject\OnlineShopOrder;
+use Catlyn\Model\DataObject\OnlineShopOrderItem;
+use Catlyn\Model\User;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Event\ControllerEvent;
@@ -89,7 +89,7 @@ class AdminOrderController extends UserAwareController implements KernelControll
     }
 
     /**
-     * @Route("/list", name="pimcore_ecommerce_backend_admin-order_list", methods={"GET"})
+     * @Route("/list", name="catlyn_ecommerce_backend_admin-order_list", methods={"GET"})
      *
      *
      */
@@ -182,17 +182,17 @@ class AdminOrderController extends UserAwareController implements KernelControll
             10
         );
 
-        return $this->render('@PimcoreEcommerceFramework/admin_order/list.html.twig', [
+        return $this->render('@CatlynEcommerce/admin_order/list.html.twig', [
             'paginator' => $paginator,
-            'pimcoreUser' => \Pimcore\Tool\Admin::getCurrentUser(),
-            'listPricingRule' => new \Pimcore\Bundle\EcommerceFrameworkBundle\PricingManager\Rule\Listing(),
+            'catlynUser' => \Catlyn\Tool\Admin::getCurrentUser(),
+            'listPricingRule' => new \Catlyn\EcommerceBundle\PricingManager\Rule\Listing(),
             'defaultCurrency' => Factory::getInstance()->getEnvironment()->getDefaultCurrency(),
             'formatter' => $formatter,
         ]);
     }
 
     /**
-     * @Route("/detail", name="pimcore_ecommerce_backend_admin-order_detail", methods={"GET"})
+     * @Route("/detail", name="catlyn_ecommerce_backend_admin-order_detail", methods={"GET"})
      *
      *
      */
@@ -202,7 +202,7 @@ class AdminOrderController extends UserAwareController implements KernelControll
         IntlFormatter $formatter,
         LocaleServiceInterface $localeService
     ): Response {
-        $pimcoreSymfonyConfig = $this->getParameter('pimcore.config');
+        $catlynSymfonyConfig = $this->getParameter('catlyn.config');
 
         // init
         $order = OnlineShopOrder::getById((int) $request->get('id'));
@@ -216,8 +216,8 @@ class AdminOrderController extends UserAwareController implements KernelControll
          *
          * @return string
          */
-        $geoPoint = function (array $address) use ($pimcoreSymfonyConfig, $client) {
-            $baseUrl = $pimcoreSymfonyConfig['maps']['geocoding_url_template'];
+        $geoPoint = function (array $address) use ($catlynSymfonyConfig, $client) {
+            $baseUrl = $catlynSymfonyConfig['maps']['geocoding_url_template'];
             $url = str_replace(
                 '{q}',
                 urlencode(
@@ -247,7 +247,7 @@ class AdminOrderController extends UserAwareController implements KernelControll
         };
 
         // get geo points
-        $invoiceAddressCacheKey = 'pimcore_order_invoice_address_' . $order->getId();
+        $invoiceAddressCacheKey = 'catlyn_order_invoice_address_' . $order->getId();
         if (!$geoAddressInvoice = Cache::load($invoiceAddressCacheKey)) {
             $geoAddressInvoice = $geoPoint([$order->getCustomerStreet(), $order->getCustomerZip(), $order->getCustomerCity(), $order->getCustomerCountry()]);
             Cache::save(
@@ -259,7 +259,7 @@ class AdminOrderController extends UserAwareController implements KernelControll
 
         $geoAddressDelivery = null;
         if ($order->getDeliveryStreet() && $order->getDeliveryZip()) {
-            $deliveryAddressCacheKey = 'pimcore_order_delivery_address_' . $order->getId();
+            $deliveryAddressCacheKey = 'catlyn_order_delivery_address_' . $order->getId();
             if (!$geoAddressDelivery = Cache::load($deliveryAddressCacheKey)) {
                 $geoAddressDelivery = $geoPoint([$order->getDeliveryStreet(), $order->getDeliveryZip(), $order->getDeliveryCity(), $order->getDeliveryCountry()]);
                 Cache::save(
@@ -292,8 +292,8 @@ class AdminOrderController extends UserAwareController implements KernelControll
                 if ($field instanceof ManyToOneRelation) {
                     $classes = $field->getClasses();
                     if (count($classes) === 1) {
-                        /** @var \Pimcore\Model\DataObject\Concrete $class */
-                        $class = 'Pimcore\Model\DataObject\\' . reset($classes)['classes'];
+                        /** @var \Catlyn\Model\DataObject\Concrete $class */
+                        $class = 'Catlyn\Model\DataObject\\' . reset($classes)['classes'];
 
                         $orderList = $this->orderManager->createOrderList();
                         $orderList->joinCustomer($class::classId());
@@ -358,14 +358,14 @@ class AdminOrderController extends UserAwareController implements KernelControll
 
         $paymentProviders = $this->paymentManager->getProviderTypes();
 
-        return $this->render('@PimcoreEcommerceFramework/admin_order/detail.html.twig', [
-            'pimcoreUser' => \Pimcore\Tool\Admin::getCurrentUser(),
+        return $this->render('@CatlynEcommerce/admin_order/detail.html.twig', [
+            'catlynUser' => \Catlyn\Tool\Admin::getCurrentUser(),
             'orderAgent' => $orderAgent,
             'timeLine' => $arrTimeline,
             'geoAddressInvoice' => $geoAddressInvoice,
             'arrCustomerAccount' => $arrCustomerAccount,
             'geoAddressDelivery' => $geoAddressDelivery,
-            'pimcoreSymfonyConfig' => $pimcoreSymfonyConfig,
+            'catlynSymfonyConfig' => $catlynSymfonyConfig,
             'formatter' => $formatter,
             'locale' => $localeService,
             'paymentProviders' => $paymentProviders,
@@ -373,7 +373,7 @@ class AdminOrderController extends UserAwareController implements KernelControll
     }
 
     /**
-     * @Route("/item-cancel", name="pimcore_ecommerce_backend_admin-order_item-cancel", methods={"GET", "POST"})
+     * @Route("/item-cancel", name="catlyn_ecommerce_backend_admin-order_item-cancel", methods={"GET", "POST"})
      *
      *
      */
@@ -399,18 +399,18 @@ class AdminOrderController extends UserAwareController implements KernelControll
             $note->save();
 
             // redir
-            $url = $this->generateUrl('pimcore_ecommerce_backend_admin-order_detail', ['id' => $order->getId()]);
+            $url = $this->generateUrl('catlyn_ecommerce_backend_admin-order_detail', ['id' => $order->getId()]);
 
             return $this->redirect($url);
         }
 
-        return $this->render('@PimcoreEcommerceFramework/admin_order/item_cancel.html.twig', [
+        return $this->render('@CatlynEcommerce/admin_order/item_cancel.html.twig', [
             'orderItem' => $orderItem,
         ]);
     }
 
     /**
-     * @Route("/item-edit", name="pimcore_ecommerce_backend_admin-order_item-edit", methods={"GET", "POST"})
+     * @Route("/item-edit", name="catlyn_ecommerce_backend_admin-order_item-edit", methods={"GET", "POST"})
      *
      */
     public function itemEditAction(Request $request, CsrfProtectionHandler $csrfProtectionHandler): Response
@@ -434,18 +434,18 @@ class AdminOrderController extends UserAwareController implements KernelControll
             $note->save();
 
             // redir
-            $url = $this->generateUrl('pimcore_ecommerce_backend_admin-order_detail', ['id' => $order->getId()]);
+            $url = $this->generateUrl('catlyn_ecommerce_backend_admin-order_detail', ['id' => $order->getId()]);
 
             return $this->redirect($url);
         }
 
-        return $this->render('@PimcoreEcommerceFramework/admin_order/item_edit.html.twig', [
+        return $this->render('@CatlynEcommerce/admin_order/item_edit.html.twig', [
             'orderItem' => $orderItem,
         ]);
     }
 
     /**
-     * @Route("/item-complaint", name="pimcore_ecommerce_backend_admin-order_item-complaint", methods={"GET", "POST"})
+     * @Route("/item-complaint", name="catlyn_ecommerce_backend_admin-order_item-complaint", methods={"GET", "POST"})
      *
      */
     public function itemComplaintAction(Request $request, CsrfProtectionHandler $csrfProtectionHandler): Response
@@ -469,12 +469,12 @@ class AdminOrderController extends UserAwareController implements KernelControll
             $note->save();
 
             // redir
-            $url = $this->generateUrl('pimcore_ecommerce_backend_admin-order_detail', ['id' => $order->getId()]);
+            $url = $this->generateUrl('catlyn_ecommerce_backend_admin-order_detail', ['id' => $order->getId()]);
 
             return $this->redirect($url);
         }
 
-        return $this->render('@PimcoreEcommerceFramework/admin_order/item_complaint.html.twig', [
+        return $this->render('@CatlynEcommerce/admin_order/item_complaint.html.twig', [
             'orderItem' => $orderItem,
         ]);
     }

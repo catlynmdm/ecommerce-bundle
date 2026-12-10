@@ -2,34 +2,34 @@
 The Order Manager is responsible for all aspects of working with orders except committing them (which is the 
 responsibility of the Commit Order Processor). These aspects contain among other things:
 * Creating orders based on carts
-* Order Storage (by default as Pimcore objects)
+* Order Storage (by default as Catlyn objects)
 * Loading orders 
 * Loading order lists and filter them ([Order List](./01_Working_with_Order_Lists.md))
 * Working with orders after order commit ([Order Agent](./02_Working_with_Order_Agent.md)) 
 
 
 ## Configuration
-The configuration takes place in the `pimcore_ecommerce_framework.order_manager` config section and is [tenant aware](../04_Configuration/README.md).
+The configuration takes place in the `catlyn_ecommerce.order_manager` config section and is [tenant aware](../04_Configuration/README.md).
 
 ```yaml
-pimcore_ecommerce_framework:
+catlyn_ecommerce:
     order_manager:
         tenants:
             _defaults:
                 # service ID of order manager implementation
-                order_manager_id: Pimcore\Bundle\EcommerceFrameworkBundle\OrderManager\V7\OrderManager
+                order_manager_id: Catlyn\EcommerceBundle\OrderManager\V7\OrderManager
                 # options for oder manager
                 options:
-                    # Pimcore object class for orders
-                    order_class: \Pimcore\Model\DataObject\OnlineShopOrder
-                    # Pimcore object class for order items
-                    order_item_class: \Pimcore\Model\DataObject\OnlineShopOrderItem
+                    # Catlyn object class for orders
+                    order_class: \Catlyn\Model\DataObject\OnlineShopOrder
+                    # Catlyn object class for order items
+                    order_item_class: \Catlyn\Model\DataObject\OnlineShopOrderItem
                     # Class for order listing
-                    list_class: Pimcore\Bundle\EcommerceFrameworkBundle\OrderManager\Order\Listing
+                    list_class: Catlyn\EcommerceBundle\OrderManager\Order\Listing
                     # Class for order item listing
-                    list_item_class: Pimcore\Bundle\EcommerceFrameworkBundle\OrderManager\Order\Listing\Item
+                    list_item_class: Catlyn\EcommerceBundle\OrderManager\Order\Listing\Item
                     # Default parent folder for new orders, will be parsed by strftime()
-                    # @deprecated since pimcore/ecommerce-framework-bundle v1.1.0, please use `order_parent_path` instead 
+                    # @deprecated since catlyn/ecommerce-framework-bundle v1.1.0, please use `order_parent_path` instead 
                     # NB: this configuration node will be ignored when the new one is set
                     parent_order_folder: /order/%%Y/%%m/%%d # deprecated and discouraged
                     # Default parent folder for new order items, can use Carbon date format parameters wrapped by `*` eg. *D*
@@ -37,10 +37,10 @@ pimcore_ecommerce_framework:
                 # Options for oder agent
                 order_agent:
                     # service ID of order agent factory - builds order agents individual to each order
-                    factory_id: Pimcore\Bundle\EcommerceFrameworkBundle\OrderManager\Order\AgentFactory
+                    factory_id: Catlyn\EcommerceBundle\OrderManager\Order\AgentFactory
                     # options for order agent factory - available options vary by factory implementation
                     factory_options:
-                        agent_class: Pimcore\Bundle\EcommerceFrameworkBundle\OrderManager\V7\OrderAgent
+                        agent_class: Catlyn\EcommerceBundle\OrderManager\V7\OrderAgent
             
             # inherits from _defaults
             default: ~

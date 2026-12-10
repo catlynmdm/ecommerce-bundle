@@ -1,9 +1,9 @@
 <?php
 
-namespace Pimcore\Model\DataObject\OnlineShopOrder;
+namespace Catlyn\Model\DataObject\OnlineShopOrder;
 
-use Pimcore\Model;
-use Pimcore\Model\DataObject;
+use Catlyn\Model;
+use Catlyn\Model\DataObject;
 
 /**
  * @method DataObject\OnlineShopOrder|false current()

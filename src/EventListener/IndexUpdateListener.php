@@ -14,12 +14,12 @@ declare(strict_types=1);
  *  @license    http://www.pimcore.org/license     GPLv3 and PCL
  */
 
-namespace Pimcore\Bundle\EcommerceFrameworkBundle\EventListener;
+namespace Catlyn\EcommerceBundle\EventListener;
 
-use Pimcore\Bundle\EcommerceFrameworkBundle\Factory;
-use Pimcore\Bundle\EcommerceFrameworkBundle\Model\IndexableInterface;
-use Pimcore\Event\DataObjectEvents;
-use Pimcore\Event\Model\DataObjectEvent;
+use Catlyn\EcommerceBundle\Factory;
+use Catlyn\EcommerceBundle\Model\IndexableInterface;
+use Catlyn\Event\DataObjectEvents;
+use Catlyn\Event\Model\DataObjectEvent;
 use Symfony\Component\EventDispatcher\EventSubscriberInterface;
 
 class IndexUpdateListener implements EventSubscriberInterface
@@ -53,7 +53,7 @@ class IndexUpdateListener implements EventSubscriberInterface
         }
 
         // Delete tokens when a a configuration object gets removed.
-        if ($object instanceof \Pimcore\Model\DataObject\OnlineShopVoucherSeries) {
+        if ($object instanceof \Catlyn\Model\DataObject\OnlineShopVoucherSeries) {
             $voucherService = Factory::getInstance()->getVoucherService();
             $voucherService->cleanUpVoucherSeries($object);
         }

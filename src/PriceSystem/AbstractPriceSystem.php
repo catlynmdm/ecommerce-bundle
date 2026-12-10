@@ -15,16 +15,16 @@ declare(strict_types=1);
  *  @license    http://www.pimcore.org/license     GPLv3 and PCL
  */
 
-namespace Pimcore\Bundle\EcommerceFrameworkBundle\PriceSystem;
+namespace Catlyn\EcommerceBundle\PriceSystem;
 
-use Pimcore\Bundle\EcommerceFrameworkBundle\CartManager\CartPriceModificator\CartPriceModificatorInterface;
-use Pimcore\Bundle\EcommerceFrameworkBundle\Model\CheckoutableInterface;
-use Pimcore\Bundle\EcommerceFrameworkBundle\PriceSystem\TaxManagement\TaxCalculationService;
-use Pimcore\Bundle\EcommerceFrameworkBundle\PriceSystem\TaxManagement\TaxEntry;
-use Pimcore\Bundle\EcommerceFrameworkBundle\PricingManager\PricingManagerInterface;
-use Pimcore\Bundle\EcommerceFrameworkBundle\PricingManager\PricingManagerLocatorInterface;
-use Pimcore\Model\DataObject\OnlineShopTaxClass;
-use Pimcore\Model\WebsiteSetting;
+use Catlyn\EcommerceBundle\CartManager\CartPriceModificator\CartPriceModificatorInterface;
+use Catlyn\EcommerceBundle\Model\CheckoutableInterface;
+use Catlyn\EcommerceBundle\PriceSystem\TaxManagement\TaxCalculationService;
+use Catlyn\EcommerceBundle\PriceSystem\TaxManagement\TaxEntry;
+use Catlyn\EcommerceBundle\PricingManager\PricingManagerInterface;
+use Catlyn\EcommerceBundle\PricingManager\PricingManagerLocatorInterface;
+use Catlyn\Model\DataObject\OnlineShopTaxClass;
+use Catlyn\Model\WebsiteSetting;
 
 abstract class AbstractPriceSystem implements PriceSystemInterface
 {

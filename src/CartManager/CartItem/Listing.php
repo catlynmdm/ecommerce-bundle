@@ -14,18 +14,18 @@ declare(strict_types=1);
  *  @license    http://www.pimcore.org/license     GPLv3 and PCL
  */
 
-namespace Pimcore\Bundle\EcommerceFrameworkBundle\CartManager\CartItem;
+namespace Catlyn\EcommerceBundle\CartManager\CartItem;
 
-use Pimcore\Bundle\EcommerceFrameworkBundle\CartManager\CartItemInterface;
+use Catlyn\EcommerceBundle\CartManager\CartItemInterface;
 
 /**
  * @method CartItemInterface[] load()
  * @method CartItemInterface|false current()
  * @method int getTotalCount()
  * @method int getTotalAmount()
- * @method \Pimcore\Bundle\EcommerceFrameworkBundle\CartManager\CartItem\Listing\Dao getDao()
+ * @method \Catlyn\EcommerceBundle\CartManager\CartItem\Listing\Dao getDao()
  */
-class Listing extends \Pimcore\Model\Listing\AbstractListing
+class Listing extends \Catlyn\Model\Listing\AbstractListing
 {
     protected array $order = ['ASC'];
 

@@ -14,12 +14,12 @@ declare(strict_types=1);
  *  @license    http://www.pimcore.org/license     GPLv3 and PCL
  */
 
-namespace Pimcore\Bundle\EcommerceFrameworkBundle\IndexService\Config;
+namespace Catlyn\EcommerceBundle\IndexService\Config;
 
-use Pimcore\Bundle\EcommerceFrameworkBundle\IndexService\Config\Definition\Attribute;
-use Pimcore\Bundle\EcommerceFrameworkBundle\IndexService\Worker\WorkerInterface;
-use Pimcore\Bundle\EcommerceFrameworkBundle\Model\IndexableInterface;
-use Pimcore\Model\DataObject;
+use Catlyn\EcommerceBundle\IndexService\Config\Definition\Attribute;
+use Catlyn\EcommerceBundle\IndexService\Worker\WorkerInterface;
+use Catlyn\EcommerceBundle\Model\IndexableInterface;
+use Catlyn\Model\DataObject;
 
 /**
  * Interface for IndexService Tenant Configurations
@@ -70,7 +70,7 @@ interface ConfigInterface
      * Possible hook to filter categories for specific tenants.
      *
      *
-     * @return \Pimcore\Bundle\EcommerceFrameworkBundle\Model\AbstractCategory[]
+     * @return \Catlyn\EcommerceBundle\Model\AbstractCategory[]
      */
     public function getCategories(IndexableInterface $object, int $subObjectId = null): array;
 

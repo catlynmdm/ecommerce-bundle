@@ -14,9 +14,9 @@ declare(strict_types=1);
  *  @license    http://www.pimcore.org/license     GPLv3 and PCL
  */
 
-namespace Pimcore\Bundle\EcommerceFrameworkBundle\CartManager;
+namespace Catlyn\EcommerceBundle\CartManager;
 
-use Pimcore\Bundle\EcommerceFrameworkBundle\EventListener\SessionBagListener;
+use Catlyn\EcommerceBundle\EventListener\SessionBagListener;
 use Symfony\Component\HttpFoundation\Exception\SessionNotFoundException;
 use Symfony\Component\HttpFoundation\Session\Attribute\AttributeBagInterface;
 
@@ -40,12 +40,12 @@ class SessionCart extends AbstractCart implements CartInterface
     protected static function getSessionBag(): AttributeBagInterface
     {
         try {
-            $session = \Pimcore::getContainer()->get('request_stack')->getSession();
+            $session = \Catlyn::getContainer()->get('request_stack')->getSession();
         } catch (SessionNotFoundException $e) {
-            trigger_deprecation('pimcore/pimcore', '10.5',
-                sprintf('Session used with non existing request stack in %s, that will not be possible in Pimcore 11.', __CLASS__));
+            trigger_deprecation('catlyn/catlyn', '10.5',
+                sprintf('Session used with non existing request stack in %s, that will not be possible in Catlyn 11.', __CLASS__));
 
-            $session = \Pimcore::getContainer()->get('session');
+            $session = \Catlyn::getContainer()->get('session');
         }
 
         /** @var AttributeBagInterface $sessionBag */

@@ -14,16 +14,16 @@ declare(strict_types=1);
  *  @license    http://www.pimcore.org/license     GPLv3 and PCL
  */
 
-namespace Pimcore\Bundle\EcommerceFrameworkBundle\IndexService\ProductList\ElasticSearch;
+namespace Catlyn\EcommerceBundle\IndexService\ProductList\ElasticSearch;
 
 use Elastic\Elasticsearch\Client;
-use Pimcore\Bundle\EcommerceFrameworkBundle\Exception\InvalidConfigException;
-use Pimcore\Bundle\EcommerceFrameworkBundle\Factory;
-use Pimcore\Bundle\EcommerceFrameworkBundle\IndexService\Config\ElasticSearch;
-use Pimcore\Bundle\EcommerceFrameworkBundle\IndexService\Config\ElasticSearchConfigInterface;
-use Pimcore\Bundle\EcommerceFrameworkBundle\IndexService\ProductList\ProductListInterface;
-use Pimcore\Bundle\EcommerceFrameworkBundle\Model\AbstractCategory;
-use Pimcore\Bundle\EcommerceFrameworkBundle\Model\IndexableInterface;
+use Catlyn\EcommerceBundle\Exception\InvalidConfigException;
+use Catlyn\EcommerceBundle\Factory;
+use Catlyn\EcommerceBundle\IndexService\Config\ElasticSearch;
+use Catlyn\EcommerceBundle\IndexService\Config\ElasticSearchConfigInterface;
+use Catlyn\EcommerceBundle\IndexService\ProductList\ProductListInterface;
+use Catlyn\EcommerceBundle\Model\AbstractCategory;
+use Catlyn\EcommerceBundle\Model\IndexableInterface;
 
 abstract class AbstractElasticSearch implements ProductListInterface
 {
@@ -716,7 +716,7 @@ abstract class AbstractElasticSearch implements ProductListInterface
      *
      *
      */
-    protected function loadElementById(int $elementId): ?\Pimcore\Bundle\EcommerceFrameworkBundle\Model\DefaultMockup
+    protected function loadElementById(int $elementId): ?\Catlyn\EcommerceBundle\Model\DefaultMockup
     {
         /** @var ElasticSearch $tenantConfig */
         $tenantConfig = $this->getTenantConfig();
@@ -726,12 +726,12 @@ abstract class AbstractElasticSearch implements ProductListInterface
             $sourceData = $hitData['_source'];
 
             //mapping of relations
-            $relationFormatPimcore = [];
+            $relationFormatCatlyn = [];
             foreach ($sourceData['relations'] ?? [] as $name => $relation) {
-                $relationFormatPimcore[] = ['fieldname' => $name, 'dest' => $relation[0], 'type' => 'object'];
+                $relationFormatCatlyn[] = ['fieldname' => $name, 'dest' => $relation[0], 'type' => 'object'];
             }
             $mergedAttributes = array_merge($sourceData['system'], $sourceData['attributes']);
-            $mockup = $tenantConfig->createMockupObject($elementId, $mergedAttributes, $relationFormatPimcore);
+            $mockup = $tenantConfig->createMockupObject($elementId, $mergedAttributes, $relationFormatCatlyn);
         }
 
         return $mockup;
@@ -1100,7 +1100,7 @@ abstract class AbstractElasticSearch implements ProductListInterface
     protected function sendRequest(array $params): array
     {
         $worker = $this->tenantConfig->getTenantWorker();
-        if (!$worker instanceof \Pimcore\Bundle\EcommerceFrameworkBundle\IndexService\Worker\ElasticSearch\AbstractElasticSearch) {
+        if (!$worker instanceof \Catlyn\EcommerceBundle\IndexService\Worker\ElasticSearch\AbstractElasticSearch) {
             throw new InvalidConfigException('Invalid worker configured, AbstractElasticSearch compatible worker expected.');
         }
 
@@ -1211,9 +1211,9 @@ abstract class AbstractElasticSearch implements ProductListInterface
     }
 
     /**
-     * Get the score from a loaded product list based on a (Pimcore) product Id.
+     * Get the score from a loaded product list based on a (Catlyn) product Id.
      *
-     * @param int $productId the Pimcore product Id.
+     * @param int $productId the Catlyn product Id.
      *
      * @return float the score returned by Elastic Search.
      *

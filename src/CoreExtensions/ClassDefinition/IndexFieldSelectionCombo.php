@@ -14,14 +14,14 @@ declare(strict_types=1);
  *  @license    http://www.pimcore.org/license     GPLv3 and PCL
  */
 
-namespace Pimcore\Bundle\EcommerceFrameworkBundle\CoreExtensions\ClassDefinition;
+namespace Catlyn\EcommerceBundle\CoreExtensions\ClassDefinition;
 
-use Pimcore\Bundle\EcommerceFrameworkBundle\DependencyInjection\PimcoreEcommerceFrameworkExtension;
-use Pimcore\Bundle\EcommerceFrameworkBundle\Factory;
-use Pimcore\Bundle\EcommerceFrameworkBundle\IndexService\ProductList\ProductListInterface;
-use Pimcore\Logger;
-use Pimcore\Model\DataObject\ClassDefinition\Data\Select;
-use Pimcore\Model\DataObject\ClassDefinition\Service;
+use Catlyn\EcommerceBundle\DependencyInjection\CatlynEcommerceExtension;
+use Catlyn\EcommerceBundle\Factory;
+use Catlyn\EcommerceBundle\IndexService\ProductList\ProductListInterface;
+use Catlyn\Logger;
+use Catlyn\Model\DataObject\ClassDefinition\Data\Select;
+use Catlyn\Model\DataObject\ClassDefinition\Service;
 
 class IndexFieldSelectionCombo extends Select
 {
@@ -45,7 +45,7 @@ class IndexFieldSelectionCombo extends Select
     {
         $options = [];
 
-        if (\Pimcore::getContainer()->has(PimcoreEcommerceFrameworkExtension::SERVICE_ID_FACTORY)) {
+        if (\Catlyn::getContainer()->has(CatlynEcommerceExtension::SERVICE_ID_FACTORY)) {
             try {
                 $indexService = Factory::getInstance()->getIndexService();
                 $indexColumns = $indexService->getIndexAttributes(true);

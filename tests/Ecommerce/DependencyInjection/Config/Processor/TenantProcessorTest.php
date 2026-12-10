@@ -15,10 +15,10 @@ declare(strict_types=1);
  *  @license    http://www.pimcore.org/license     GPLv3 and PCL
  */
 
-namespace Pimcore\Bundle\EcommerceFrameworkBundle\Tests\Ecommerce\DependencyInjection\Config\Processor;
+namespace Catlyn\EcommerceBundle\Tests\Ecommerce\DependencyInjection\Config\Processor;
 
-use Pimcore\Bundle\EcommerceFrameworkBundle\DependencyInjection\Config\Processor\TenantProcessor;
-use Pimcore\Tests\Support\Test\TestCase;
+use Catlyn\EcommerceBundle\DependencyInjection\Config\Processor\TenantProcessor;
+use Catlyn\Tests\Support\Test\TestCase;
 use Symfony\Component\Config\Definition\Exception\InvalidConfigurationException;
 
 class TenantProcessorTest extends TestCase

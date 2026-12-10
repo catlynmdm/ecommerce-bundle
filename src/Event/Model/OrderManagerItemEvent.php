@@ -14,11 +14,11 @@ declare(strict_types=1);
  *  @license    http://www.pimcore.org/license     GPLv3 and PCL
  */
 
-namespace Pimcore\Bundle\EcommerceFrameworkBundle\Event\Model;
+namespace Catlyn\EcommerceBundle\Event\Model;
 
-use Pimcore\Bundle\EcommerceFrameworkBundle\CartManager\CartItemInterface;
-use Pimcore\Bundle\EcommerceFrameworkBundle\Model\AbstractOrderItem;
-use Pimcore\Event\Traits\ArgumentsAwareTrait;
+use Catlyn\EcommerceBundle\CartManager\CartItemInterface;
+use Catlyn\EcommerceBundle\Model\AbstractOrderItem;
+use Catlyn\Event\Traits\ArgumentsAwareTrait;
 use Symfony\Contracts\EventDispatcher\Event;
 
 class OrderManagerItemEvent extends Event

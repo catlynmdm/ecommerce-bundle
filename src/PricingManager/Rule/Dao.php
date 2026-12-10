@@ -13,12 +13,12 @@
  *  @license    http://www.pimcore.org/license     GPLv3 and PCL
  */
 
-namespace Pimcore\Bundle\EcommerceFrameworkBundle\PricingManager\Rule;
+namespace Catlyn\EcommerceBundle\PricingManager\Rule;
 
-use Pimcore\Bundle\EcommerceFrameworkBundle\PricingManager\Rule;
-use Pimcore\Db\Helper;
-use Pimcore\Model\Dao\AbstractDao;
-use Pimcore\Model\Exception\NotFoundException;
+use Catlyn\EcommerceBundle\PricingManager\Rule;
+use Catlyn\Db\Helper;
+use Catlyn\Model\Dao\AbstractDao;
+use Catlyn\Model\Exception\NotFoundException;
 
 /**
  * @internal
@@ -97,7 +97,7 @@ class Dao extends AbstractDao
                 if (in_array($field, $this->localizedFields)) {
                     // handle localized Fields
                     $localizedValues = [];
-                    foreach (\Pimcore\Tool::getValidLanguages() as $lang) {
+                    foreach (\Catlyn\Tool::getValidLanguages() as $lang) {
                         $localizedValues[$lang] = $value = $this->model->$getter($lang);
                     }
                     $value = $localizedValues;

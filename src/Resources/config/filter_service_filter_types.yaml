@@ -5,15 +5,15 @@ services:
     # Defined in an extra file as we can't define parent/child definitions in a file with _defaults
     #
 
-    Pimcore\Bundle\EcommerceFrameworkBundle\FilterService\FilterType\AbstractFilterType:
-        class: Pimcore\Bundle\EcommerceFrameworkBundle\FilterService\FilterType\AbstractFilterType
+    Catlyn\EcommerceBundle\FilterService\FilterType\AbstractFilterType:
+        class: Catlyn\EcommerceBundle\FilterService\FilterType\AbstractFilterType
         abstract: true
         public: false
         arguments:
             - '@translator'
-            - '@pimcore.templating.engine.delegating'
+            - '@catlyn.templating.engine.delegating'
             - '@request_stack'
 
-    Pimcore\Bundle\EcommerceFrameworkBundle\FilterService\FilterType\:
+    Catlyn\EcommerceBundle\FilterService\FilterType\:
         resource: '../../FilterService/FilterType'
-        parent: Pimcore\Bundle\EcommerceFrameworkBundle\FilterService\FilterType\AbstractFilterType
+        parent: Catlyn\EcommerceBundle\FilterService\FilterType\AbstractFilterType

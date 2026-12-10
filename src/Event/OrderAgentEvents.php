@@ -14,70 +14,70 @@ declare(strict_types=1);
  *  @license    http://www.pimcore.org/license     GPLv3 and PCL
  */
 
-namespace Pimcore\Bundle\EcommerceFrameworkBundle\Event;
+namespace Catlyn\EcommerceBundle\Event;
 
 final class OrderAgentEvents
 {
     /**
-     * @Event("Pimcore\Bundle\EcommerceFrameworkBundle\Event\Model\OrderAgentEvent")
+     * @Event("Catlyn\EcommerceBundle\Event\Model\OrderAgentEvent")
      *
      * @var string
      */
-    const PRE_INIT_PAYMENT = 'pimcore.ecommerce.orderagent.preInitPayment';
+    const PRE_INIT_PAYMENT = 'catlyn.ecommerce.orderagent.preInitPayment';
 
     /**
-     * @Event("Pimcore\Bundle\EcommerceFrameworkBundle\Event\Model\OrderAgentEvent")
+     * @Event("Catlyn\EcommerceBundle\Event\Model\OrderAgentEvent")
      *
      * @var string
      */
-    const POST_INIT_PAYMENT = 'pimcore.ecommerce.orderagent.postInitPayment';
+    const POST_INIT_PAYMENT = 'catlyn.ecommerce.orderagent.postInitPayment';
 
     /**
-     * @Event("Pimcore\Bundle\EcommerceFrameworkBundle\Event\Model\OrderAgentEvent")
+     * @Event("Catlyn\EcommerceBundle\Event\Model\OrderAgentEvent")
      *
      * @var string
      */
-    const PRE_START_PAYMENT = 'pimcore.ecommerce.orderagent.preStartPayment';
+    const PRE_START_PAYMENT = 'catlyn.ecommerce.orderagent.preStartPayment';
 
     /**
-     * @Event("Pimcore\Bundle\EcommerceFrameworkBundle\Event\Model\OrderAgentEvent")
+     * @Event("Catlyn\EcommerceBundle\Event\Model\OrderAgentEvent")
      *
      * @var string
      */
-    const POST_START_PAYMENT = 'pimcore.ecommerce.orderagent.postStartPayment';
+    const POST_START_PAYMENT = 'catlyn.ecommerce.orderagent.postStartPayment';
 
     /**
-     * @Event("Pimcore\Bundle\EcommerceFrameworkBundle\Event\Model\OrderAgentEvent")
+     * @Event("Catlyn\EcommerceBundle\Event\Model\OrderAgentEvent")
      *
      * @var string
      */
-    const PRE_CANCEL_PAYMENT = 'pimcore.ecommerce.orderagent.preCancelPayment';
+    const PRE_CANCEL_PAYMENT = 'catlyn.ecommerce.orderagent.preCancelPayment';
 
     /**
-     * @Event("Pimcore\Bundle\EcommerceFrameworkBundle\Event\Model\OrderAgentEvent")
+     * @Event("Catlyn\EcommerceBundle\Event\Model\OrderAgentEvent")
      *
      * @var string
      */
-    const POST_CANCEL_PAYMENT = 'pimcore.ecommerce.orderagent.postCancelPayment';
+    const POST_CANCEL_PAYMENT = 'catlyn.ecommerce.orderagent.postCancelPayment';
 
     /**
-     * @Event("Pimcore\Bundle\EcommerceFrameworkBundle\Event\Model\OrderAgentEvent")
+     * @Event("Catlyn\EcommerceBundle\Event\Model\OrderAgentEvent")
      *
      * @var string
      */
-    const FINGERPRINT_GENERATED = 'pimcore.ecommerce.orderagent.fingerPrintGenerated';
+    const FINGERPRINT_GENERATED = 'catlyn.ecommerce.orderagent.fingerPrintGenerated';
 
     /**
-     * @Event("Pimcore\Bundle\EcommerceFrameworkBundle\Event\Model\OrderAgentEvent")
+     * @Event("Catlyn\EcommerceBundle\Event\Model\OrderAgentEvent")
      *
      * @var string
      */
-    const PRE_UPDATE_PAYMENT = 'pimcore.ecommerce.orderagent.preUpdatePayment';
+    const PRE_UPDATE_PAYMENT = 'catlyn.ecommerce.orderagent.preUpdatePayment';
 
     /**
-     * @Event("Pimcore\Bundle\EcommerceFrameworkBundle\Event\Model\OrderAgentEvent")
+     * @Event("Catlyn\EcommerceBundle\Event\Model\OrderAgentEvent")
      *
      * @var string
      */
-    const POST_UPDATE_PAYMENT = 'pimcore.ecommerce.orderagent.postUpdatePayment';
+    const POST_UPDATE_PAYMENT = 'catlyn.ecommerce.orderagent.postUpdatePayment';
 }

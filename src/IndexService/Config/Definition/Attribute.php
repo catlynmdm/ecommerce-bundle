@@ -15,13 +15,13 @@ declare(strict_types=1);
  *  @license    http://www.pimcore.org/license     GPLv3 and PCL
  */
 
-namespace Pimcore\Bundle\EcommerceFrameworkBundle\IndexService\Config\Definition;
+namespace Catlyn\EcommerceBundle\IndexService\Config\Definition;
 
-use Pimcore\Bundle\EcommerceFrameworkBundle\IndexService\Config\ConfigInterface;
-use Pimcore\Bundle\EcommerceFrameworkBundle\IndexService\Getter\ExtendedGetterInterface;
-use Pimcore\Bundle\EcommerceFrameworkBundle\IndexService\Getter\GetterInterface;
-use Pimcore\Bundle\EcommerceFrameworkBundle\IndexService\Interpreter\InterpreterInterface;
-use Pimcore\Bundle\EcommerceFrameworkBundle\Model\IndexableInterface;
+use Catlyn\EcommerceBundle\IndexService\Config\ConfigInterface;
+use Catlyn\EcommerceBundle\IndexService\Getter\ExtendedGetterInterface;
+use Catlyn\EcommerceBundle\IndexService\Getter\GetterInterface;
+use Catlyn\EcommerceBundle\IndexService\Interpreter\InterpreterInterface;
+use Catlyn\EcommerceBundle\Model\IndexableInterface;
 
 class Attribute
 {

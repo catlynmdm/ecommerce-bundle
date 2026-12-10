@@ -14,15 +14,15 @@ declare(strict_types=1);
  *  @license    http://www.pimcore.org/license     GPLv3 and PCL
  */
 
-namespace Pimcore\Bundle\EcommerceFrameworkBundle\OrderManager\Order;
+namespace Catlyn\EcommerceBundle\OrderManager\Order;
 
 use Doctrine\DBAL\Query\QueryBuilder as DoctrineQueryBuilder;
-use Pimcore\Bundle\EcommerceFrameworkBundle\OrderManager\AbstractOrderList;
-use Pimcore\Bundle\EcommerceFrameworkBundle\OrderManager\OrderListFilterInterface;
-use Pimcore\Bundle\EcommerceFrameworkBundle\OrderManager\OrderListInterface;
-use Pimcore\Db;
-use Pimcore\Model\DataObject\OnlineShopOrder;
-use Pimcore\Model\DataObject\OnlineShopOrderItem;
+use Catlyn\EcommerceBundle\OrderManager\AbstractOrderList;
+use Catlyn\EcommerceBundle\OrderManager\OrderListFilterInterface;
+use Catlyn\EcommerceBundle\OrderManager\OrderListInterface;
+use Catlyn\Db;
+use Catlyn\Model\DataObject\OnlineShopOrder;
+use Catlyn\Model\DataObject\OnlineShopOrderItem;
 
 class Listing extends AbstractOrderList implements OrderListInterface
 {

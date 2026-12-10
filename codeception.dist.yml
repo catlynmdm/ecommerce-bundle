@@ -1,4 +1,4 @@
-namespace: Pimcore\Bundle\EcommerceFrameworkBundle\Tests\Support
+namespace: Catlyn\EcommerceBundle\Tests\Support
 actor_suffix: Tester
 paths:
     tests: tests

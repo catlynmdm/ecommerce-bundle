@@ -1,8 +1,8 @@
 services:
-    Pimcore\Bundle\EcommerceFrameworkBundle\Maintenance\CleanupPendingOrdersTask:
+    Catlyn\EcommerceBundle\Maintenance\CleanupPendingOrdersTask:
         tags:
-            - { name: pimcore.maintenance.task, type: ecommerce_pending_orders }
+            - { name: catlyn.maintenance.task, type: ecommerce_pending_orders }
 
-    Pimcore\Bundle\EcommerceFrameworkBundle\Maintenance\CleanupVouchersTask:
+    Catlyn\EcommerceBundle\Maintenance\CleanupVouchersTask:
         tags:
-            - { name: pimcore.maintenance.task, type: ecommerce_vouchers }
+            - { name: catlyn.maintenance.task, type: ecommerce_vouchers }

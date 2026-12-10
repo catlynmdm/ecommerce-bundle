@@ -14,11 +14,11 @@ declare(strict_types=1);
  *  @license    http://www.pimcore.org/license     GPLv3 and PCL
  */
 
-namespace Pimcore\Bundle\EcommerceFrameworkBundle;
+namespace Catlyn\EcommerceBundle;
 
-use Pimcore\Bundle\EcommerceFrameworkBundle\Model\Currency;
-use Pimcore\Localization\LocaleServiceInterface;
-use Pimcore\Tool;
+use Catlyn\EcommerceBundle\Model\Currency;
+use Catlyn\Localization\LocaleServiceInterface;
+use Catlyn\Tool;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 
 class Environment implements EnvironmentInterface

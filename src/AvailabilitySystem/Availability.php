@@ -15,9 +15,9 @@ declare(strict_types=1);
  *  @license    http://www.pimcore.org/license     GPLv3 and PCL
  */
 
-namespace Pimcore\Bundle\EcommerceFrameworkBundle\AvailabilitySystem;
+namespace Catlyn\EcommerceBundle\AvailabilitySystem;
 
-use Pimcore\Bundle\EcommerceFrameworkBundle\Model\CheckoutableInterface;
+use Catlyn\EcommerceBundle\Model\CheckoutableInterface;
 
 class Availability implements AvailabilityInterface
 {

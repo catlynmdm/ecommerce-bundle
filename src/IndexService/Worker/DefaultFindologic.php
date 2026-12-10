@@ -14,14 +14,14 @@ declare(strict_types=1);
  *  @license    http://www.pimcore.org/license     GPLv3 and PCL
  */
 
-namespace Pimcore\Bundle\EcommerceFrameworkBundle\IndexService\Worker;
+namespace Catlyn\EcommerceBundle\IndexService\Worker;
 
 use Doctrine\DBAL\Connection;
-use Pimcore\Bundle\EcommerceFrameworkBundle\IndexService\Config\FindologicConfigInterface;
-use Pimcore\Bundle\EcommerceFrameworkBundle\Model\AbstractCategory;
-use Pimcore\Bundle\EcommerceFrameworkBundle\Model\IndexableInterface;
-use Pimcore\Logger;
-use Pimcore\Model\DataObject\Concrete;
+use Catlyn\EcommerceBundle\IndexService\Config\FindologicConfigInterface;
+use Catlyn\EcommerceBundle\Model\AbstractCategory;
+use Catlyn\EcommerceBundle\Model\IndexableInterface;
+use Catlyn\Logger;
+use Catlyn\Model\DataObject\Concrete;
 use Psr\Log\LoggerInterface;
 use Symfony\Component\EventDispatcher\EventDispatcherInterface;
 
@@ -50,9 +50,9 @@ class DefaultFindologic extends AbstractMockupCacheWorker implements WorkerInter
 
     protected LoggerInterface $logger;
 
-    public function __construct(FindologicConfigInterface $tenantConfig, Connection $db, EventDispatcherInterface $eventDispatcher, LoggerInterface $pimcoreEcommerceFindologic)
+    public function __construct(FindologicConfigInterface $tenantConfig, Connection $db, EventDispatcherInterface $eventDispatcher, LoggerInterface $catlynEcommerceFindologic)
     {
-        $this->logger = $pimcoreEcommerceFindologic;
+        $this->logger = $catlynEcommerceFindologic;
         parent::__construct($tenantConfig, $db, $eventDispatcher);
     }
 
@@ -297,8 +297,8 @@ SQL;
         return new \SimpleXMLElement('<?xml version="1.0"?><item />');
     }
 
-    public function getProductList(): \Pimcore\Bundle\EcommerceFrameworkBundle\IndexService\ProductList\DefaultFindologic
+    public function getProductList(): \Catlyn\EcommerceBundle\IndexService\ProductList\DefaultFindologic
     {
-        return new \Pimcore\Bundle\EcommerceFrameworkBundle\IndexService\ProductList\DefaultFindologic($this->getTenantConfig(), $this->logger);
+        return new \Catlyn\EcommerceBundle\IndexService\ProductList\DefaultFindologic($this->getTenantConfig(), $this->logger);
     }
 }

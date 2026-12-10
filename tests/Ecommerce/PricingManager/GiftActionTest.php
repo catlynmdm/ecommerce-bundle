@@ -14,11 +14,11 @@ declare(strict_types=1);
  *  @license    http://www.pimcore.org/license     GPLv3 and PCL
  */
 
-namespace Pimcore\Bundle\EcommerceFrameworkBundle\Tests\Ecommerce\PricingManager;
+namespace Catlyn\EcommerceBundle\Tests\Ecommerce\PricingManager;
 
-use Pimcore\Bundle\EcommerceFrameworkBundle\PricingManager\Action\Gift;
-use Pimcore\Bundle\EcommerceFrameworkBundle\PricingManager\Condition\CartAmount;
-use Pimcore\Bundle\EcommerceFrameworkBundle\Tests\Ecommerce\PricingManager\Rule\AbstractRuleTest;
+use Catlyn\EcommerceBundle\PricingManager\Action\Gift;
+use Catlyn\EcommerceBundle\PricingManager\Condition\CartAmount;
+use Catlyn\EcommerceBundle\Tests\Ecommerce\PricingManager\Rule\AbstractRuleTest;
 
 class GiftActionTest extends AbstractRuleTest
 {

@@ -14,10 +14,10 @@ declare(strict_types=1);
  *  @license    http://www.pimcore.org/license     GPLv3 and PCL
  */
 
-namespace Pimcore\Bundle\EcommerceFrameworkBundle\IndexService\Interpreter;
+namespace Catlyn\EcommerceBundle\IndexService\Interpreter;
 
-use Pimcore\Bundle\EcommerceFrameworkBundle\Traits\OptionsResolverTrait;
-use Pimcore\Model\DataObject\QuantityValue\Unit;
+use Catlyn\EcommerceBundle\Traits\OptionsResolverTrait;
+use Catlyn\Model\DataObject\QuantityValue\Unit;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 
 class QuantityValue implements InterpreterInterface

@@ -13,23 +13,23 @@
  *  @license    http://www.pimcore.org/license     GPLv3 and PCL
  */
 
-namespace Pimcore\Bundle\EcommerceFrameworkBundle\VoucherService\Token\Listing;
+namespace Catlyn\EcommerceBundle\VoucherService\Token\Listing;
 
-use Pimcore\Bundle\EcommerceFrameworkBundle\VoucherService\Token\Listing;
+use Catlyn\EcommerceBundle\VoucherService\Token\Listing;
 
 /**
  * @internal
  *
  * @property Listing $model
  */
-class Dao extends \Pimcore\Model\Listing\Dao\AbstractDao
+class Dao extends \Catlyn\Model\Listing\Dao\AbstractDao
 {
     public function load(): array
     {
         $tokens = [];
 
         $unitIds = $this->db->fetchAllAssociative('SELECT * FROM ' .
-            \Pimcore\Bundle\EcommerceFrameworkBundle\VoucherService\Token\Dao::TABLE_NAME .
+            \Catlyn\EcommerceBundle\VoucherService\Token\Dao::TABLE_NAME .
               $this->getCondition() .
               $this->getOrder() .
               $this->getOffsetLimit(),
@@ -38,7 +38,7 @@ class Dao extends \Pimcore\Model\Listing\Dao\AbstractDao
         );
 
         foreach ($unitIds as $row) {
-            $item = new \Pimcore\Bundle\EcommerceFrameworkBundle\VoucherService\Token();
+            $item = new \Catlyn\EcommerceBundle\VoucherService\Token();
             $item->getDao()->assignVariablesToModel($row);
             $tokens[] = $item;
         }
@@ -53,7 +53,7 @@ class Dao extends \Pimcore\Model\Listing\Dao\AbstractDao
         try {
             return (int)$this->db->fetchOne(
                 'SELECT COUNT(*) as amount FROM ' .
-                \Pimcore\Bundle\EcommerceFrameworkBundle\VoucherService\Token\Dao::TABLE_NAME .
+                \Catlyn\EcommerceBundle\VoucherService\Token\Dao::TABLE_NAME .
                 $this->getCondition(),
                 $this->model->getConditionVariables(),
                 $this->model->getConditionVariableTypes(),

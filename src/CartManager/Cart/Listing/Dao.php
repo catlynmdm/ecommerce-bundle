@@ -13,23 +13,23 @@
  *  @license    http://www.pimcore.org/license     GPLv3 and PCL
  */
 
-namespace Pimcore\Bundle\EcommerceFrameworkBundle\CartManager\Cart\Listing;
+namespace Catlyn\EcommerceBundle\CartManager\Cart\Listing;
 
 /**
  * @internal
  *
- * @property \Pimcore\Bundle\EcommerceFrameworkBundle\CartManager\Cart\Listing $model
+ * @property \Catlyn\EcommerceBundle\CartManager\Cart\Listing $model
  */
-class Dao extends \Pimcore\Model\Listing\Dao\AbstractDao
+class Dao extends \Catlyn\Model\Listing\Dao\AbstractDao
 {
-    protected string $cartClass = '\Pimcore\Bundle\EcommerceFrameworkBundle\CartManager\Cart';
+    protected string $cartClass = '\Catlyn\EcommerceBundle\CartManager\Cart';
 
     public function load(): array
     {
         $carts = [];
         $cartIds = $this->db->fetchFirstColumn(
             'SELECT id FROM '
-            . \Pimcore\Bundle\EcommerceFrameworkBundle\CartManager\Cart\Dao::TABLE_NAME
+            . \Catlyn\EcommerceBundle\CartManager\Cart\Dao::TABLE_NAME
             . $this->getCondition() . $this->getOrder() . $this->getOffsetLimit(),
             $this->model->getConditionVariables(),
             $this->model->getConditionVariableTypes(),
@@ -49,7 +49,7 @@ class Dao extends \Pimcore\Model\Listing\Dao\AbstractDao
         try {
             return (int) $this->db->fetchOne(
                 'SELECT COUNT(*) FROM `'
-                . \Pimcore\Bundle\EcommerceFrameworkBundle\CartManager\Cart\Dao::TABLE_NAME
+                . \Catlyn\EcommerceBundle\CartManager\Cart\Dao::TABLE_NAME
                 . '`' . $this->getCondition(),
                 $this->model->getConditionVariables(),
                 $this->model->getConditionVariableTypes(),

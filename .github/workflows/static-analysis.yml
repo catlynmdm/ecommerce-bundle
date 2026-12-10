@@ -36,15 +36,15 @@ jobs:
                   coverage: "none"
                   php-version: "${{ matrix.php-version }}"
 
-            - name: "Setup Pimcore environment"
+            - name: "Setup Catlyn environment"
               run: |
-                  .github/ci/scripts/setup-pimcore-environment.sh
-            - name: "Update Pimcore version"
+                  .github/ci/scripts/setup-catlyn-environment.sh
+            - name: "Update Catlyn version"
               env:
-                  PIMCORE_VERSION: "${{ matrix.pimcore_version }}"
+                  CATLYN_VERSION: "${{ matrix.catlyn_version }}"
               run: |
-                  if [ ! -z "$PIMCORE_VERSION" ]; then
-                        composer require --no-update pimcore/pimcore:"${PIMCORE_VERSION}"
+                  if [ ! -z "$CATLYN_VERSION" ]; then
+                        composer require --no-update catlyn/catlyn:"${CATLYN_VERSION}"
                   fi
             - name: "Install dependencies with Composer"
               uses: ramsey/composer-install@v3

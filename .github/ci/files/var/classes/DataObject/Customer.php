@@ -8,13 +8,13 @@ declare(strict_types=1);
  * Fields Summary:
  */
 
-namespace Pimcore\Model\DataObject;
+namespace Catlyn\Model\DataObject;
 
-use Pimcore\Model\DataObject\Exception\InheritanceParentNotFoundException;
-use Pimcore\Model\DataObject\PreGetValueHookInterface;
+use Catlyn\Model\DataObject\Exception\InheritanceParentNotFoundException;
+use Catlyn\Model\DataObject\PreGetValueHookInterface;
 
 /**
-* @method static \Pimcore\Model\DataObject\Customer\Listing getList(array $config = [])
+* @method static \Catlyn\Model\DataObject\Customer\Listing getList(array $config = [])
 */
 
 class Customer extends Concrete

@@ -15,13 +15,13 @@ declare(strict_types=1);
  *  @license    http://www.pimcore.org/license     GPLv3 and PCL
  */
 
-namespace Pimcore\Bundle\EcommerceFrameworkBundle\Tests\Support\Test;
+namespace Catlyn\EcommerceBundle\Tests\Support\Test;
 
-use Pimcore\Bundle\EcommerceFrameworkBundle\Environment;
-use Pimcore\Bundle\EcommerceFrameworkBundle\EnvironmentInterface;
-use Pimcore\Bundle\EcommerceFrameworkBundle\EventListener\SessionBagListener;
-use Pimcore\Localization\LocaleService;
-use Pimcore\Tests\Support\Test\TestCase;
+use Catlyn\EcommerceBundle\Environment;
+use Catlyn\EcommerceBundle\EnvironmentInterface;
+use Catlyn\EcommerceBundle\EventListener\SessionBagListener;
+use Catlyn\Localization\LocaleService;
+use Catlyn\Tests\Support\Test\TestCase;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Session\Session;
 use Symfony\Component\HttpFoundation\Session\SessionInterface;
@@ -52,7 +52,7 @@ abstract class EcommerceTestCase extends TestCase
 
             $this->session->getBag(SessionBagListener::ATTRIBUTE_BAG_CART)->set('carts', []);
 
-            $requestStack = \Pimcore::getContainer()->get('request_stack');
+            $requestStack = \Catlyn::getContainer()->get('request_stack');
             if (!$request = $requestStack->getCurrentRequest()) {
                 $request = new Request();
                 $requestStack->push($request);

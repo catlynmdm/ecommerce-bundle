@@ -14,11 +14,11 @@ declare(strict_types=1);
  *  @license    http://www.pimcore.org/license     GPLv3 and PCL
  */
 
-namespace Pimcore\Bundle\EcommerceFrameworkBundle\Event\Model;
+namespace Catlyn\EcommerceBundle\Event\Model;
 
-use Pimcore\Bundle\EcommerceFrameworkBundle\CheckoutManager\CheckoutStepInterface;
-use Pimcore\Bundle\EcommerceFrameworkBundle\CheckoutManager\V7\CheckoutManagerInterface;
-use Pimcore\Event\Traits\ArgumentsAwareTrait;
+use Catlyn\EcommerceBundle\CheckoutManager\CheckoutStepInterface;
+use Catlyn\EcommerceBundle\CheckoutManager\V7\CheckoutManagerInterface;
+use Catlyn\Event\Traits\ArgumentsAwareTrait;
 use Symfony\Contracts\EventDispatcher\Event;
 
 class CheckoutManagerStepsEvent extends Event

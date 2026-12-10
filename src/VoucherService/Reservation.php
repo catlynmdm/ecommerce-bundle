@@ -14,12 +14,12 @@ declare(strict_types=1);
  *  @license    http://www.pimcore.org/license     GPLv3 and PCL
  */
 
-namespace Pimcore\Bundle\EcommerceFrameworkBundle\VoucherService;
+namespace Catlyn\EcommerceBundle\VoucherService;
 
-use Pimcore\Bundle\EcommerceFrameworkBundle\CartManager\CartInterface;
-use Pimcore\Bundle\EcommerceFrameworkBundle\VoucherService\Reservation\Dao;
-use Pimcore\Model\AbstractModel;
-use Pimcore\Model\Exception\NotFoundException;
+use Catlyn\EcommerceBundle\CartManager\CartInterface;
+use Catlyn\EcommerceBundle\VoucherService\Reservation\Dao;
+use Catlyn\Model\AbstractModel;
+use Catlyn\Model\Exception\NotFoundException;
 
 /**
  * @method Dao getDao()
@@ -62,9 +62,9 @@ class Reservation extends AbstractModel
 
     public static function releaseToken(string $code, CartInterface $cart = null): bool
     {
-        $db = \Pimcore\Db::get();
+        $db = \Catlyn\Db::get();
 
-        $query = 'DELETE FROM ' . \Pimcore\Bundle\EcommerceFrameworkBundle\VoucherService\Reservation\Dao::TABLE_NAME . ' WHERE token = ?';
+        $query = 'DELETE FROM ' . \Catlyn\EcommerceBundle\VoucherService\Reservation\Dao::TABLE_NAME . ' WHERE token = ?';
         $params[] = $code;
 
         if (isset($cart)) {
@@ -91,15 +91,15 @@ class Reservation extends AbstractModel
      */
     public static function cleanUpReservations(int $duration, ?int $seriesId = null): bool
     {
-        $query = 'DELETE FROM ' . \Pimcore\Bundle\EcommerceFrameworkBundle\VoucherService\Reservation\Dao::TABLE_NAME . ' WHERE TIMESTAMPDIFF(MINUTE, timestamp , NOW())  >= ?';
+        $query = 'DELETE FROM ' . \Catlyn\EcommerceBundle\VoucherService\Reservation\Dao::TABLE_NAME . ' WHERE TIMESTAMPDIFF(MINUTE, timestamp , NOW())  >= ?';
         $params[] = $duration;
 
         if (isset($seriesId)) {
-            $query .= ' AND token in (SELECT token FROM ' . \Pimcore\Bundle\EcommerceFrameworkBundle\VoucherService\Token\Dao::TABLE_NAME . ' WHERE voucherSeriesId = ?)';
+            $query .= ' AND token in (SELECT token FROM ' . \Catlyn\EcommerceBundle\VoucherService\Token\Dao::TABLE_NAME . ' WHERE voucherSeriesId = ?)';
             $params[] = $seriesId;
         }
 
-        $db = \Pimcore\Db::get();
+        $db = \Catlyn\Db::get();
 
         try {
             $db->executeQuery($query, $params);
@@ -112,8 +112,8 @@ class Reservation extends AbstractModel
 
     public static function reservationExists(string $code, CartInterface $cart): bool
     {
-        $db = \Pimcore\Db::get();
-        $query = 'SELECT EXISTS(SELECT id FROM ' . \Pimcore\Bundle\EcommerceFrameworkBundle\VoucherService\Reservation\Dao::TABLE_NAME . ' WHERE token = ? and cart_id = ?)';
+        $db = \Catlyn\Db::get();
+        $query = 'SELECT EXISTS(SELECT id FROM ' . \Catlyn\EcommerceBundle\VoucherService\Reservation\Dao::TABLE_NAME . ' WHERE token = ? and cart_id = ?)';
 
         try {
             return (bool)$db->fetchOne($query, [$code, $cart->getId()]);
@@ -124,8 +124,8 @@ class Reservation extends AbstractModel
 
     public static function getReservationCount(string $code): bool|int
     {
-        $db = \Pimcore\Db::get();
-        $query = 'SELECT COUNT(*) FROM ' . \Pimcore\Bundle\EcommerceFrameworkBundle\VoucherService\Reservation\Dao::TABLE_NAME . ' WHERE token = ? ';
+        $db = \Catlyn\Db::get();
+        $query = 'SELECT COUNT(*) FROM ' . \Catlyn\EcommerceBundle\VoucherService\Reservation\Dao::TABLE_NAME . ' WHERE token = ? ';
 
         try {
             $count = $db->fetchOne($query, [$code]);

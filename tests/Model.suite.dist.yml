@@ -1,7 +1,7 @@
 actor: ModelTester
 modules:
   enabled:
-    - \Pimcore\Tests\Support\Helper\Pimcore:
+    - \Catlyn\Tests\Support\Helper\Catlyn:
         connect_db: true
-    - \Pimcore\Tests\Support\Helper\ClassManager
-    - \Pimcore\Bundle\EcommerceFrameworkBundle\Tests\Support\Helper\EcommerceModel
+    - \Catlyn\Tests\Support\Helper\ClassManager
+    - \Catlyn\EcommerceBundle\Tests\Support\Helper\EcommerceModel

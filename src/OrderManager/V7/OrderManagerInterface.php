@@ -14,15 +14,15 @@ declare(strict_types=1);
  *  @license    http://www.pimcore.org/license     GPLv3 and PCL
  */
 
-namespace Pimcore\Bundle\EcommerceFrameworkBundle\OrderManager\V7;
+namespace Catlyn\EcommerceBundle\OrderManager\V7;
 
-use Pimcore\Bundle\EcommerceFrameworkBundle\CartManager\CartInterface;
-use Pimcore\Bundle\EcommerceFrameworkBundle\Exception\UnsupportedException;
-use Pimcore\Bundle\EcommerceFrameworkBundle\Model\AbstractOrder;
-use Pimcore\Bundle\EcommerceFrameworkBundle\OrderManager\OrderAgentInterface;
-use Pimcore\Bundle\EcommerceFrameworkBundle\OrderManager\OrderListInterface;
-use Pimcore\Bundle\EcommerceFrameworkBundle\PaymentManager\StatusInterface;
-use Pimcore\Model\DataObject\Folder;
+use Catlyn\EcommerceBundle\CartManager\CartInterface;
+use Catlyn\EcommerceBundle\Exception\UnsupportedException;
+use Catlyn\EcommerceBundle\Model\AbstractOrder;
+use Catlyn\EcommerceBundle\OrderManager\OrderAgentInterface;
+use Catlyn\EcommerceBundle\OrderManager\OrderListInterface;
+use Catlyn\EcommerceBundle\PaymentManager\StatusInterface;
+use Catlyn\Model\DataObject\Folder;
 
 interface OrderManagerInterface
 {
@@ -66,7 +66,7 @@ interface OrderManagerInterface
      *
      * @throws \Exception
      */
-    public function buildOrderList(): \Pimcore\Model\DataObject\Listing\Concrete;
+    public function buildOrderList(): \Catlyn\Model\DataObject\Listing\Concrete;
 
     /**
      * Build order item listing
@@ -74,7 +74,7 @@ interface OrderManagerInterface
      *
      * @throws \Exception
      */
-    public function buildOrderItemList(): \Pimcore\Model\DataObject\Listing\Concrete;
+    public function buildOrderItemList(): \Catlyn\Model\DataObject\Listing\Concrete;
 
     public function cartHasPendingPayments(CartInterface $cart): bool;
 

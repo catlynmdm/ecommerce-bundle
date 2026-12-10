@@ -19,7 +19,7 @@ Currently there are two types of vouchers supported - Single and Pattern.
 
 
 #### Create tokens based on the `OnlineShopVoucherSeries`
-In the Pimcore Backend UI, each `OnlineShopVoucherSeries` object has an additional tab for managing the voucher tokens. 
+In the Catlyn Backend UI, each `OnlineShopVoucherSeries` object has an additional tab for managing the voucher tokens. 
 Depending on the token type there are different functions for managing the tokens and some statistics concerning the voucher. 
 - Simple: 'Activate' the token and specify how often it may be used. 
 - Pattern: Create tokens based on the defined pattern, export created tokens as csv and get an overview of created tokens 

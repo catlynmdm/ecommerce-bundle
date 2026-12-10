@@ -14,12 +14,12 @@ declare(strict_types=1);
  *  @license    http://www.pimcore.org/license     GPLv3 and PCL
  */
 
-namespace Pimcore\Bundle\EcommerceFrameworkBundle\Model;
+namespace Catlyn\EcommerceBundle\Model;
 
 /**
- * Abstract base class for pimcore objects who should be used as product categories in the online shop framework
+ * Abstract base class for catlyn objects who should be used as product categories in the online shop framework
  */
-class AbstractCategory extends \Pimcore\Model\DataObject\Concrete
+class AbstractCategory extends \Catlyn\Model\DataObject\Concrete
 {
     /**
      * defines if product is visible in product index queries for parent categories of product category.

@@ -14,14 +14,14 @@ declare(strict_types=1);
  *  @license    http://www.pimcore.org/license     GPLv3 and PCL
  */
 
-namespace Pimcore\Bundle\EcommerceFrameworkBundle\OfferTool;
+namespace Catlyn\EcommerceBundle\OfferTool;
 
-use Pimcore\Bundle\EcommerceFrameworkBundle\Exception\UnsupportedException;
-use Pimcore\Bundle\EcommerceFrameworkBundle\Factory;
-use Pimcore\Model\DataObject\Concrete;
+use Catlyn\EcommerceBundle\Exception\UnsupportedException;
+use Catlyn\EcommerceBundle\Factory;
+use Catlyn\Model\DataObject\Concrete;
 
 /**
- * Abstract base class for offer pimcore objects
+ * Abstract base class for offer catlyn objects
  */
 abstract class AbstractOffer extends Concrete
 {

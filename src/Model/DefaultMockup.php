@@ -14,10 +14,10 @@ declare(strict_types=1);
  *  @license    http://www.pimcore.org/license     GPLv3 and PCL
  */
 
-namespace Pimcore\Bundle\EcommerceFrameworkBundle\Model;
+namespace Catlyn\EcommerceBundle\Model;
 
-use Pimcore\Logger;
-use Pimcore\Model\DataObject;
+use Catlyn\Logger;
+use Catlyn\Model\DataObject;
 
 class DefaultMockup implements ProductInterface, LinkGeneratorAwareInterface, IndexableInterface
 {
@@ -98,7 +98,7 @@ class DefaultMockup implements ProductInterface, LinkGeneratorAwareInterface, In
         $relationObjectArray = [];
         if ($this->relations[$attributeName]) {
             foreach ($this->relations[$attributeName] as $relation) {
-                $relationObject = \Pimcore\Model\Element\Service::getElementById($relation['type'], $relation['id']);
+                $relationObject = \Catlyn\Model\Element\Service::getElementById($relation['type'], $relation['id']);
                 if ($relationObject) {
                     $relationObjectArray[] = $relationObject;
                 }
@@ -138,7 +138,7 @@ class DefaultMockup implements ProductInterface, LinkGeneratorAwareInterface, In
         }
         $msg = "Method $method not in Mockup implemented, delegating to object with id {$this->id}.";
 
-        if (\Pimcore::inDebugMode()) {
+        if (\Catlyn::inDebugMode()) {
             Logger::warn($msg);
         } else {
             Logger::info($msg);
@@ -163,7 +163,7 @@ class DefaultMockup implements ProductInterface, LinkGeneratorAwareInterface, In
     {
         Logger::notice("Getting original object {$this->id}.");
 
-        return \Pimcore\Model\DataObject::getById($this->id);
+        return \Catlyn\Model\DataObject::getById($this->id);
     }
 
     /**

@@ -14,16 +14,16 @@ declare(strict_types=1);
  *  @license    http://www.pimcore.org/license     GPLv3 and PCL
  */
 
-namespace Pimcore\Bundle\EcommerceFrameworkBundle\FilterService\FilterType\Findologic;
+namespace Catlyn\EcommerceBundle\FilterService\FilterType\Findologic;
 
-use Pimcore\Bundle\EcommerceFrameworkBundle\FilterService\FilterType\AbstractFilterType;
-use Pimcore\Bundle\EcommerceFrameworkBundle\IndexService\ProductList\ProductListInterface;
-use Pimcore\Bundle\EcommerceFrameworkBundle\Model\AbstractCategory;
-use Pimcore\Bundle\EcommerceFrameworkBundle\Model\AbstractFilterDefinitionType;
-use Pimcore\Model\DataObject\Fieldcollection\Data\FilterCategory;
-use Pimcore\Model\Element\ElementInterface;
+use Catlyn\EcommerceBundle\FilterService\FilterType\AbstractFilterType;
+use Catlyn\EcommerceBundle\IndexService\ProductList\ProductListInterface;
+use Catlyn\EcommerceBundle\Model\AbstractCategory;
+use Catlyn\EcommerceBundle\Model\AbstractFilterDefinitionType;
+use Catlyn\Model\DataObject\Fieldcollection\Data\FilterCategory;
+use Catlyn\Model\Element\ElementInterface;
 
-class SelectCategory extends \Pimcore\Bundle\EcommerceFrameworkBundle\FilterService\FilterType\SelectCategory
+class SelectCategory extends \Catlyn\EcommerceBundle\FilterService\FilterType\SelectCategory
 {
     const FIELDNAME = 'cat';
 

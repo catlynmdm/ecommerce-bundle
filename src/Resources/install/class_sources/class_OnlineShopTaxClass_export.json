@@ -12,7 +12,7 @@
         "fieldtype": "panel",
         "layout": null,
         "border": false,
-        "name": "pimcore_root",
+        "name": "catlyn_root",
         "type": null,
         "region": null,
         "title": null,
@@ -135,7 +135,7 @@
         "labelWidth": 100,
         "labelAlign": "left"
     },
-    "icon": "\/bundles\/pimcoreadmin\/img\/twemoji\/1f4b6.svg",
+    "icon": "\/bundles\/catlynadmin\/img\/twemoji\/1f4b6.svg",
     "group": "E-Commerce",
     "showAppLoggerTab": false,
     "linkGeneratorReference": "",

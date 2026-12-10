@@ -15,12 +15,12 @@ declare(strict_types=1);
  *  @license    http://www.pimcore.org/license     GPLv3 and PCL
  */
 
-namespace Pimcore\Bundle\EcommerceFrameworkBundle\Tracking\Tracker\Analytics;
+namespace Catlyn\EcommerceBundle\Tracking\Tracker\Analytics;
 
-use Pimcore\Bundle\EcommerceFrameworkBundle\Tracking\Tracker as EcommerceTracker;
+use Catlyn\EcommerceBundle\Tracking\Tracker as EcommerceTracker;
 
-use Pimcore\Bundle\EcommerceFrameworkBundle\Tracking\TrackingItemBuilderInterface;
-use Pimcore\Bundle\GoogleMarketingBundle\Tracker\TrackerInterface;
+use Catlyn\EcommerceBundle\Tracking\TrackingItemBuilderInterface;
+use Catlyn\Bundle\GoogleMarketingBundle\Tracker\TrackerInterface;
 use Twig\Environment;
 
 abstract class AbstractAnalyticsTracker extends EcommerceTracker

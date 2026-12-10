@@ -5,7 +5,7 @@ Currently, Elasticsearch 8 is supported.
 ## Installation
 
 ### Elasticsearch 8
-To work properly Pimcore requires the Elasticsearch client, install them with: `composer require pimcore/elasticsearch-client`.
+To work properly Catlyn requires the Elasticsearch client, install them with: `composer require catlyn/elasticsearch-client`.
 
 ## Index Configuration
 Elasticsearch provides a couple of additional configuration options for the index to utilize elasticsearch features. 
@@ -40,5 +40,5 @@ For details see [Filter Classification Store](../../../07_Filter_Service/03_Elas
 in Filter Service documentation. 
 
 ## Synonyms 
-Pimcore provides an out-of-the box integration for synonyms in elasticsearch. 
+Catlyn provides an out-of-the box integration for synonyms in elasticsearch. 
 See [Synonyms](./02_Synonyms.md) for details. 

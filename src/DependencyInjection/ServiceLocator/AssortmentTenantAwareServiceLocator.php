@@ -15,7 +15,7 @@ declare(strict_types=1);
  *  @license    http://www.pimcore.org/license     GPLv3 and PCL
  */
 
-namespace Pimcore\Bundle\EcommerceFrameworkBundle\DependencyInjection\ServiceLocator;
+namespace Catlyn\EcommerceBundle\DependencyInjection\ServiceLocator;
 
 abstract class AssortmentTenantAwareServiceLocator extends TenantAwareServiceLocator
 {

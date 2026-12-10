@@ -14,14 +14,14 @@ declare(strict_types=1);
  *  @license    http://www.pimcore.org/license     GPLv3 and PCL
  */
 
-namespace Pimcore\Bundle\EcommerceFrameworkBundle\Model;
+namespace Catlyn\EcommerceBundle\Model;
 
 use Carbon\Carbon;
 
 /**
  * Abstract base class for payment information field collection
  */
-abstract class AbstractPaymentInformation extends \Pimcore\Model\DataObject\Fieldcollection\Data\AbstractData
+abstract class AbstractPaymentInformation extends \Catlyn\Model\DataObject\Fieldcollection\Data\AbstractData
 {
     abstract public function getPaymentStart(): ?Carbon;
 

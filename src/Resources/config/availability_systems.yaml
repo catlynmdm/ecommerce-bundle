@@ -8,4 +8,4 @@ services:
     # AVAILABILITY SYSTEMS
     #
 
-    Pimcore\Bundle\EcommerceFrameworkBundle\AvailabilitySystem\AvailabilitySystem: ~
+    Catlyn\EcommerceBundle\AvailabilitySystem\AvailabilitySystem: ~

@@ -1,0 +1,93 @@
+imports:
+    - { resource: ../doctrine_migrations.yaml }
+
+# Monolog Configuration
+monolog:
+    channels: ['catlyn_ecommerce_sql', 'catlyn_ecommerce_es', 'catlyn_ecommerce_findologic']
+    handlers:
+        update_payment:
+            type: stream
+            path: "%kernel.logs_dir%/update_payment.log"
+            level: debug
+            channels: [ 'update_payment' ]
+
+catlyn:
+    objects:
+        class_definitions:
+            data:
+                map:
+                    indexFieldSelection: Catlyn\EcommerceBundle\CoreExtensions\ClassDefinition\IndexFieldSelection
+                    indexFieldSelectionCombo: Catlyn\EcommerceBundle\CoreExtensions\ClassDefinition\IndexFieldSelectionCombo
+                    indexFieldSelectionField: Catlyn\EcommerceBundle\CoreExtensions\ClassDefinition\IndexFieldSelectionField
+
+catlyn_ecommerce:
+    cart_manager:
+        tenants:
+            default: ~
+
+    order_manager:
+        tenants:
+            default: ~
+
+    pricing_manager:
+        tenants:
+            default: ~
+
+        conditions:
+            Bracket: \Catlyn\EcommerceBundle\PricingManager\Condition\Bracket
+            DateRange: \Catlyn\EcommerceBundle\PricingManager\Condition\DateRange
+            CartAmount: \Catlyn\EcommerceBundle\PricingManager\Condition\CartAmount
+            CatalogProduct: \Catlyn\EcommerceBundle\PricingManager\Condition\CatalogProduct
+            CatalogCategory: \Catlyn\EcommerceBundle\PricingManager\Condition\CatalogCategory
+            Sold: \Catlyn\EcommerceBundle\PricingManager\Condition\Sold
+            Sales: \Catlyn\EcommerceBundle\PricingManager\Condition\Sales
+            ClientIp: \Catlyn\EcommerceBundle\PricingManager\Condition\ClientIp
+            VoucherToken: \Catlyn\EcommerceBundle\PricingManager\Condition\VoucherToken
+            Tenant: \Catlyn\EcommerceBundle\PricingManager\Condition\Tenant
+            TargetGroup: \Catlyn\EcommerceBundle\PricingManager\Condition\TargetGroup
+        actions:
+            ProductDiscount: \Catlyn\EcommerceBundle\PricingManager\Action\ProductDiscount
+            CartDiscount: \Catlyn\EcommerceBundle\PricingManager\Action\CartDiscount
+            Gift: \Catlyn\EcommerceBundle\PricingManager\Action\Gift
+            FreeShipping: \Catlyn\EcommerceBundle\PricingManager\Action\FreeShipping
+
+    price_systems:
+        default:
+            id: Catlyn\EcommerceBundle\PriceSystem\AttributePriceSystem
+
+    availability_systems:
+        default:
+            id: Catlyn\EcommerceBundle\AvailabilitySystem\AvailabilitySystem
+
+    checkout_manager:
+        tenants:
+            default: ~
+
+    index_service:
+        tenants:
+            default: ~
+
+    filter_service:
+        tenants:
+            default: ~
+
+    voucher_service:
+        token_managers:
+            mapping:
+                VoucherTokenTypePattern: \Catlyn\EcommerceBundle\VoucherService\TokenManager\Pattern
+                VoucherTokenTypeSingle: \Catlyn\EcommerceBundle\VoucherService\TokenManager\Single
+
+    tracking_manager:
+        trackers:
+            enhanced_ecommerce:
+                id: Catlyn\EcommerceBundle\Tracking\Tracker\Analytics\EnhancedEcommerce
+                enabled: false
+            universal_ecommerce:
+                id: Catlyn\EcommerceBundle\Tracking\Tracker\Analytics\UniversalEcommerce
+                enabled: false
+            ecommerce:
+                id: Catlyn\EcommerceBundle\Tracking\Tracker\Analytics\Ecommerce
+                enabled: false
+            tag_manager:
+                id: Catlyn\EcommerceBundle\Tracking\Tracker\GoogleTagManager
+                enabled: false

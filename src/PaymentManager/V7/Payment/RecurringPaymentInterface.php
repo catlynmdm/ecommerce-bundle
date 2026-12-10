@@ -14,10 +14,10 @@ declare(strict_types=1);
  *  @license    http://www.pimcore.org/license     GPLv3 and PCL
  */
 
-namespace Pimcore\Bundle\EcommerceFrameworkBundle\PaymentManager\V7\Payment;
+namespace Catlyn\EcommerceBundle\PaymentManager\V7\Payment;
 
-use Pimcore\Bundle\EcommerceFrameworkBundle\Model\AbstractOrder;
-use Pimcore\Model\DataObject\Listing\Concrete;
+use Catlyn\EcommerceBundle\Model\AbstractOrder;
+use Catlyn\Model\DataObject\Listing\Concrete;
 
 interface RecurringPaymentInterface extends PaymentInterface
 {

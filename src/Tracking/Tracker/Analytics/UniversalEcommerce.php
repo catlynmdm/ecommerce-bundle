@@ -14,13 +14,13 @@ declare(strict_types=1);
  *  @license    http://www.pimcore.org/license     GPLv3 and PCL
  */
 
-namespace Pimcore\Bundle\EcommerceFrameworkBundle\Tracking\Tracker\Analytics;
+namespace Catlyn\EcommerceBundle\Tracking\Tracker\Analytics;
 
-use Pimcore\Bundle\EcommerceFrameworkBundle\Model\AbstractOrder;
-use Pimcore\Bundle\EcommerceFrameworkBundle\Tracking\CheckoutCompleteInterface;
-use Pimcore\Bundle\EcommerceFrameworkBundle\Tracking\ProductAction;
-use Pimcore\Bundle\EcommerceFrameworkBundle\Tracking\Transaction;
-use Pimcore\Bundle\GoogleMarketingBundle\Tracker\Tracker as GoogleTracker;
+use Catlyn\EcommerceBundle\Model\AbstractOrder;
+use Catlyn\EcommerceBundle\Tracking\CheckoutCompleteInterface;
+use Catlyn\EcommerceBundle\Tracking\ProductAction;
+use Catlyn\EcommerceBundle\Tracking\Transaction;
+use Catlyn\Bundle\GoogleMarketingBundle\Tracker\Tracker as GoogleTracker;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 
 class UniversalEcommerce extends AbstractAnalyticsTracker implements CheckoutCompleteInterface
@@ -30,7 +30,7 @@ class UniversalEcommerce extends AbstractAnalyticsTracker implements CheckoutCom
         parent::configureOptions($resolver);
 
         $resolver->setDefaults([
-            'template_prefix' => '@PimcoreEcommerceFramework/Tracking/analytics/universal',
+            'template_prefix' => '@CatlynEcommerce/Tracking/analytics/universal',
         ]);
     }
 

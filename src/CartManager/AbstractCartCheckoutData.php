@@ -14,9 +14,9 @@ declare(strict_types=1);
  *  @license    http://www.pimcore.org/license     GPLv3 and PCL
  */
 
-namespace Pimcore\Bundle\EcommerceFrameworkBundle\CartManager;
+namespace Catlyn\EcommerceBundle\CartManager;
 
-abstract class AbstractCartCheckoutData extends \Pimcore\Model\AbstractModel
+abstract class AbstractCartCheckoutData extends \Catlyn\Model\AbstractModel
 {
     protected string $key;
 

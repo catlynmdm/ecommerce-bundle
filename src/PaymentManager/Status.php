@@ -14,18 +14,18 @@ declare(strict_types=1);
  *  @license    http://www.pimcore.org/license     GPLv3 and PCL
  */
 
-namespace Pimcore\Bundle\EcommerceFrameworkBundle\PaymentManager;
+namespace Catlyn\EcommerceBundle\PaymentManager;
 
 class Status implements StatusInterface
 {
     /**
-     * internal pimcore order status - see also constants \Pimcore\Bundle\EcommerceFrameworkBundle\Model\AbstractOrder::ORDER_STATE_*
+     * internal catlyn order status - see also constants \Catlyn\EcommerceBundle\Model\AbstractOrder::ORDER_STATE_*
      *
      */
     protected string $status;
 
     /**
-     * pimcore internal payment id, necessary to identify payment information in order object
+     * catlyn internal payment id, necessary to identify payment information in order object
      *
      */
     protected string $internalPaymentId;

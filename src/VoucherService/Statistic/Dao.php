@@ -13,20 +13,20 @@
  *  @license    http://www.pimcore.org/license     GPLv3 and PCL
  */
 
-namespace Pimcore\Bundle\EcommerceFrameworkBundle\VoucherService\Statistic;
+namespace Catlyn\EcommerceBundle\VoucherService\Statistic;
 
-use Pimcore\Model\Exception\NotFoundException;
+use Catlyn\Model\Exception\NotFoundException;
 
 /**
  * @internal
  */
-class Dao extends \Pimcore\Model\Dao\AbstractDao
+class Dao extends \Catlyn\Model\Dao\AbstractDao
 {
     const TABLE_NAME = 'ecommerceframework_vouchertoolkit_statistics';
 
     public function __construct()
     {
-        $this->db = \Pimcore\Db::get();
+        $this->db = \Catlyn\Db::get();
     }
 
     /**

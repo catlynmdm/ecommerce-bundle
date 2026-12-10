@@ -14,11 +14,11 @@ declare(strict_types=1);
  *  @license    http://www.pimcore.org/license     GPLv3 and PCL
  */
 
-namespace Pimcore\Bundle\EcommerceFrameworkBundle\VoucherService;
+namespace Catlyn\EcommerceBundle\VoucherService;
 
-use Pimcore\Bundle\EcommerceFrameworkBundle\CartManager\CartInterface;
-use Pimcore\Bundle\EcommerceFrameworkBundle\Exception\VoucherServiceException;
-use Pimcore\Bundle\EcommerceFrameworkBundle\Model\AbstractOrder;
+use Catlyn\EcommerceBundle\CartManager\CartInterface;
+use Catlyn\EcommerceBundle\Exception\VoucherServiceException;
+use Catlyn\EcommerceBundle\Model\AbstractOrder;
 
 interface VoucherServiceInterface
 {
@@ -60,7 +60,7 @@ interface VoucherServiceInterface
      *
      *
      */
-    public function removeAppliedTokenFromOrder(\Pimcore\Model\DataObject\OnlineShopVoucherToken $tokenObject, AbstractOrder $order): mixed;
+    public function removeAppliedTokenFromOrder(\Catlyn\Model\DataObject\OnlineShopVoucherToken $tokenObject, AbstractOrder $order): mixed;
 
     /**
      * Returns detail information of added voucher codes and if they are considered by pricing rules
@@ -82,7 +82,7 @@ interface VoucherServiceInterface
      *
      *
      */
-    public function cleanUpVoucherSeries(\Pimcore\Model\DataObject\OnlineShopVoucherSeries $series): bool;
+    public function cleanUpVoucherSeries(\Catlyn\Model\DataObject\OnlineShopVoucherSeries $series): bool;
 
     /**
      * Removes all statistics, optionally a seriesId can be passed, to only remove from one series.
