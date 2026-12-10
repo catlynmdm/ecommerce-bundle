@@ -7,3 +7,5 @@ services:
     Catlyn\EcommerceBundle\PaymentManager\PaymentManager:
         arguments:
             - '@catlyn_ecommerce.locator.payment_manager.provider'
+
+    Catlyn\EcommerceBundle\PaymentManager\Payment\TestPayment: ~

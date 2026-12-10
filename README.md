@@ -45,12 +45,22 @@ catlyn_ecommerce:
                 attributes:
                     name: { type: varchar(255), locale: en }
                     price: { type: double }
+    payment_manager:
+        providers:
+            test:
+                provider_id: Catlyn\EcommerceBundle\PaymentManager\Payment\TestPayment
+                profile: default
+                profiles:
+                    default: ~
     checkout_manager:
         tenants:
             _defaults:
                 payment:
                     provider: test
 ```
+
+`TestPayment` is a payment provider for development and demo shops: it moves no money and sends the
+customer straight back to the `return_url` of the start payment request. Use a real provider in a live shop.
 
 The full reference is in [Configuration](./doc/04_Configuration/README.md); `bin/console config:dump-reference catlyn_ecommerce`
 prints every option.
