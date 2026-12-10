@@ -42,6 +42,8 @@ class StripeCheckout extends AbstractPayment
     /** @var list<string> */
     private array $paymentMethodTypes;
 
+    private ?string $submitMessage;
+
     private array $authorizedData = [];
 
     private HttpClientInterface $httpClient;
@@ -58,6 +60,7 @@ class StripeCheckout extends AbstractPayment
         $this->secretKey = $options['secret_key'];
         $this->apiBase = rtrim($options['api_base'], '/');
         $this->paymentMethodTypes = $options['payment_method_types'];
+        $this->submitMessage = $options['submit_message'];
     }
 
     protected function configureOptions(OptionsResolver $resolver): OptionsResolver
@@ -69,7 +72,10 @@ class StripeCheckout extends AbstractPayment
             ->setDefault('api_base', 'https://api.stripe.com')
             ->setAllowedTypes('api_base', 'string')
             ->setDefault('payment_method_types', [])
-            ->setAllowedTypes('payment_method_types', 'string[]');
+            ->setAllowedTypes('payment_method_types', 'string[]')
+            // shown above the pay button, e.g. test card details on a demo shop
+            ->setDefault('submit_message', null)
+            ->setAllowedTypes('submit_message', ['null', 'string']);
 
         return $resolver;
     }
@@ -109,6 +115,9 @@ class StripeCheckout extends AbstractPayment
             'success_url' => $returnUrl . $glue . 'internal_id=' . rawurlencode($internalId) . '&session_id={CHECKOUT_SESSION_ID}',
             'cancel_url' => $returnUrl . $glue . 'internal_id=' . rawurlencode($internalId) . '&' . self::CANCEL_PARAM . '=1',
         ];
+        if ($this->submitMessage) {
+            $params['custom_text'] = ['submit' => ['message' => $this->submitMessage]];
+        }
         if ($this->paymentMethodTypes) {
             $params['payment_method_types'] = $this->paymentMethodTypes;
         }

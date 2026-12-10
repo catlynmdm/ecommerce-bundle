@@ -38,7 +38,7 @@ class StripeCheckoutTest extends TestCase
             return array_shift($responses);
         });
 
-        return new StripeCheckout(['secret_key' => 'sk_test_x'], $client);
+        return new StripeCheckout(['secret_key' => 'sk_test_x', 'submit_message' => 'Test mode'], $client);
     }
 
     private function agent(): OrderAgentInterface
@@ -72,6 +72,7 @@ class StripeCheckoutTest extends TestCase
         $this->assertSame('payment_12-34', $body['client_reference_id']);
         $this->assertSame('103399', $body['line_items'][0]['price_data']['unit_amount']);
         $this->assertSame('eur', $body['line_items'][0]['price_data']['currency']);
+        $this->assertSame('Test mode', $body['custom_text']['submit']['message']);
         $this->assertSame('https://shop.test/checkout/paid?internal_id=payment_12-34&session_id={CHECKOUT_SESSION_ID}', $body['success_url']);
         $this->assertStringContainsString(StripeCheckout::CANCEL_PARAM . '=1', $body['cancel_url']);
         $this->assertContains('Authorization: Bearer sk_test_x', $this->requests[0]['headers']);

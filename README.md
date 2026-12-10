@@ -79,6 +79,7 @@ catlyn_ecommerce:
                     default:
                         secret_key: '%env(STRIPE_SECRET_KEY)%'
                         # payment_method_types: [card]   # default: what the Stripe dashboard allows
+                        # submit_message: 'Test mode: use card 4242 4242 4242 4242'   # shown above the pay button
 ```
 
 Start the payment with a `return_url`, as for `TestPayment`. The payment is captured right away, so the
