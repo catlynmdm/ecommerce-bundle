@@ -16,6 +16,7 @@ declare(strict_types=1);
 
 namespace Catlyn\EcommerceBundle\Model;
 
+use Catlyn\Model\DataObject\ClassDefinition\Data\PreGetDataInterface;
 use Catlyn\Model\DataObject;
 use Catlyn\Model\DataObject\Exception\InheritanceParentNotFoundException;
 use Catlyn\Model\DataObject\Fieldcollection;
@@ -85,8 +86,9 @@ abstract class AbstractFilterDefinition extends DataObject\Concrete implements D
                 }
 
                 $data = $this->$key;
-                if (!$data) {
-                    $data = $this->getClass()->getFieldDefinition($key)->preGetData($this);
+                $definition = $this->getClass()->getFieldDefinition($key);
+                if (!$data && $definition instanceof PreGetDataInterface) {
+                    $data = $definition->preGetData($this);
                 }
                 if (!$data) {
                     return $parentValue;

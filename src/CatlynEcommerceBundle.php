@@ -18,6 +18,7 @@ namespace Catlyn\EcommerceBundle;
 
 use Catlyn\Bundle\ApplicationLoggerBundle\CatlynApplicationLoggerBundle;
 use Catlyn\EcommerceBundle\DependencyInjection\Compiler\RegisterConfiguredServicesPass;
+use Catlyn\EcommerceBundle\DependencyInjection\LegacyConfigExtension;
 use Catlyn\EcommerceBundle\Tools\Installer;
 use Catlyn\EcommerceBundle\Type\Decimal;
 use Catlyn\Extension\Bundle\AbstractCatlynBundle;
@@ -41,6 +42,7 @@ class CatlynEcommerceBundle extends AbstractCatlynBundle implements DependentBun
     public function build(ContainerBuilder $container): void
     {
         $container->addCompilerPass(new RegisterConfiguredServicesPass());
+        $container->registerExtension(new LegacyConfigExtension());
     }
 
     public function getCssPaths(): array

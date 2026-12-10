@@ -2,13 +2,13 @@ parameters:
     level: 6
     paths:
         - src
+        - compat
     bootstrapFiles:
         - phpstan-bootstrap.php
 
-    checkGenericClassInNonGenericObjectType: false
-    checkMissingIterableValueType: false
-
     ignoreErrors:
+        - identifier: missingType.iterableValue
+        - identifier: missingType.generics
         - '~^Unsafe usage of new static\(\)~'
 
 includes:

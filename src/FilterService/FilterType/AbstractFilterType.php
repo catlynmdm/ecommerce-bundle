@@ -16,13 +16,13 @@ declare(strict_types=1);
 
 namespace Catlyn\EcommerceBundle\FilterService\FilterType;
 
+use Catlyn\Templating\TwigDefaultDelegatingEngine;
 use Catlyn\EcommerceBundle\CoreExtensions\ObjectData\IndexFieldSelection;
 use Catlyn\EcommerceBundle\Exception\InvalidConfigException;
 use Catlyn\EcommerceBundle\IndexService\ProductList\ProductListInterface;
 use Catlyn\EcommerceBundle\Model\AbstractFilterDefinitionType;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\RequestStack;
-use Symfony\Component\Templating\EngineInterface;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
 abstract class AbstractFilterType
@@ -31,7 +31,7 @@ abstract class AbstractFilterType
 
     protected TranslatorInterface $translator;
 
-    protected EngineInterface $templatingEngine;
+    protected TwigDefaultDelegatingEngine $templatingEngine;
 
     protected string $template;
 
@@ -43,7 +43,7 @@ abstract class AbstractFilterType
      */
     public function __construct(
         TranslatorInterface $translator,
-        EngineInterface $templatingEngine,
+        TwigDefaultDelegatingEngine $templatingEngine,
         RequestStack $requestStack,
         string $template,
         array $options = []

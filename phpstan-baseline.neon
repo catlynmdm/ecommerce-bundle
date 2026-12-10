@@ -1,32 +1,349 @@
 parameters:
 	ignoreErrors:
 		-
-			message: "#^Method Catlyn\\\\EcommerceBundle\\\\OfferTool\\\\AbstractOfferToolProduct\\:\\:getById\\(\\) should return static\\(Catlyn\\\\EcommerceBundle\\\\OfferTool\\\\AbstractOfferToolProduct\\)\\|null but returns Catlyn\\\\EcommerceBundle\\\\OfferTool\\\\AbstractOfferToolProduct\\.$#"
-			reportUnmatched: false
+			message: '#^Instanceof between Catlyn\\EcommerceBundle\\Model\\CheckoutableInterface and Catlyn\\EcommerceBundle\\Model\\CheckoutableInterface will always evaluate to true\.$#'
+			identifier: instanceof.alwaysTrue
+			count: 1
+			path: src/CartManager/AbstractCart.php
+
+		-
+			message: '#^Call to function is_object\(\) with Catlyn\\EcommerceBundle\\PriceSystem\\PriceInterface will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: src/CartManager/CartPriceCalculator.php
+
+		-
+			message: '#^PHPDoc tag @var with type Catlyn\\EcommerceBundle\\CartManager\\CartPriceModificator\\CartPriceModificatorInterface is not subtype of native type null\.$#'
+			identifier: varTag.nativeType
+			count: 1
+			path: src/CartManager/CartPriceCalculator.php
+
+		-
+			message: '#^Instanceof between Catlyn\\EcommerceBundle\\IndexService\\Worker\\ProductCentricBatchProcessingWorker and Catlyn\\EcommerceBundle\\IndexService\\Worker\\ProductCentricBatchProcessingWorker will always evaluate to true\.$#'
+			identifier: instanceof.alwaysTrue
+			count: 1
+			path: src/Command/IndexService/ResetQueueCommand.php
+
+		-
+			message: '#^PHPDoc tag @var with type Catlyn\\Model\\DataObject\\Concrete is not subtype of native type non\-falsy\-string\.$#'
+			identifier: varTag.nativeType
+			count: 1
+			path: src/Controller/AdminOrderController.php
+
+		-
+			message: '#^Strict comparison using \!\=\= between null and ''csv''\|''txt'' will always evaluate to true\.$#'
+			identifier: notIdentical.alwaysTrue
+			count: 1
+			path: src/Controller/VoucherController.php
+
+		-
+			message: '#^Call to function is_array\(\) with array will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: src/EventListener/Frontend/TrackingCodeFlashMessageListener.php
+
+		-
+			message: '#^Call to function is_array\(\) with array will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: src/FilterService/FilterType/ElasticSearch/MultiSelectRelation.php
+
+		-
+			message: '#^Call to function method_exists\(\) with Catlyn\\Model\\DataObject\\Fieldcollection\\Data\\FilterCategory and ''getPreSelect'' will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: src/FilterService/FilterType/ElasticSearch/SelectCategory.php
+
+		-
+			message: '#^Call to function method_exists\(\) with Catlyn\\Model\\DataObject\\Fieldcollection\\Data\\FilterCategory and ''getRootCategory'' will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: src/FilterService/FilterType/ElasticSearch/SelectCategory.php
+
+		-
+			message: '#^Call to function is_array\(\) with array will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: src/FilterService/FilterType/Findologic/MultiSelectRelation.php
+
+		-
+			message: '#^Call to function method_exists\(\) with Catlyn\\Model\\DataObject\\Fieldcollection\\Data\\FilterNumberRangeSelection and ''getPreSelectFrom'' will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: src/FilterService/FilterType/Findologic/NumberRangeSelection.php
+
+		-
+			message: '#^Call to function method_exists\(\) with Catlyn\\Model\\DataObject\\Fieldcollection\\Data\\FilterNumberRangeSelection and ''getPreSelectTo'' will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: src/FilterService/FilterType/Findologic/NumberRangeSelection.php
+
+		-
+			message: '#^Call to function method_exists\(\) with Catlyn\\Model\\DataObject\\Fieldcollection\\Data\\FilterCategory and ''getRootCategory'' will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: src/FilterService/FilterType/Findologic/SelectCategory.php
+
+		-
+			message: '#^Instanceof between Catlyn\\Model\\DataObject\\Fieldcollection\\Data\\FilterCategory and Catlyn\\Model\\DataObject\\Fieldcollection\\Data\\FilterCategory will always evaluate to true\.$#'
+			identifier: instanceof.alwaysTrue
+			count: 1
+			path: src/FilterService/FilterType/Findologic/SelectCategory.php
+
+		-
+			message: '#^Call to function method_exists\(\) with Catlyn\\Model\\DataObject\\Fieldcollection\\Data\\FilterCategoryMultiselect and ''getAvailableCategor…'' will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: src/FilterService/FilterType/MultiSelectCategory.php
+
+		-
+			message: '#^Call to function is_array\(\) with array will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: src/FilterService/FilterType/MultiSelectRelation.php
+
+		-
+			message: '#^Call to function method_exists\(\) with Catlyn\\Model\\DataObject\\Fieldcollection\\Data\\FilterNumberRangeSelection and ''getPreSelectFrom'' will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: src/FilterService/FilterType/NumberRangeSelection.php
+
+		-
+			message: '#^Call to function method_exists\(\) with Catlyn\\Model\\DataObject\\Fieldcollection\\Data\\FilterNumberRangeSelection and ''getPreSelectTo'' will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: src/FilterService/FilterType/NumberRangeSelection.php
+
+		-
+			message: '#^Call to function is_array\(\) with array will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: src/FilterService/FilterType/SearchIndex/MultiSelectRelation.php
+
+		-
+			message: '#^Call to function method_exists\(\) with Catlyn\\Model\\DataObject\\Fieldcollection\\Data\\FilterCategory and ''getPreSelect'' will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: src/FilterService/FilterType/SearchIndex/SelectCategory.php
+
+		-
+			message: '#^Call to function method_exists\(\) with Catlyn\\Model\\DataObject\\Fieldcollection\\Data\\FilterCategory and ''getRootCategory'' will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: src/FilterService/FilterType/SearchIndex/SelectCategory.php
+
+		-
+			message: '#^Call to function method_exists\(\) with Catlyn\\Model\\DataObject\\Fieldcollection\\Data\\FilterCategory and ''getPreSelect'' will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: src/FilterService/FilterType/SelectCategory.php
+
+		-
+			message: '#^Strict comparison using \!\=\= between null and string will always evaluate to true\.$#'
+			identifier: notIdentical.alwaysTrue
+			count: 1
+			path: src/IndexService/IndexService.php
+
+		-
+			message: '#^Instanceof between Elastic\\Elasticsearch\\Client and Elastic\\Elasticsearch\\Client will always evaluate to true\.$#'
+			identifier: instanceof.alwaysTrue
+			count: 1
+			path: src/IndexService/ProductList/ElasticSearch/AbstractElasticSearch.php
+
+		-
+			message: '#^Instanceof between OpenSearch\\Client and OpenSearch\\Client will always evaluate to true\.$#'
+			identifier: instanceof.alwaysTrue
+			count: 1
+			path: src/IndexService/ProductList/OpenSearch/AbstractOpenSearch.php
+
+		-
+			message: '#^Instanceof between Catlyn\\EcommerceBundle\\Model\\AbstractCategory and Catlyn\\EcommerceBundle\\Model\\AbstractCategory will always evaluate to true\.$#'
+			identifier: instanceof.alwaysTrue
+			count: 1
+			path: src/IndexService/Worker/DefaultMysql.php
+
+		-
+			message: '#^Call to function is_array\(\) with array will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: src/IndexService/Worker/ElasticSearch/AbstractElasticSearch.php
+
+		-
+			message: '#^Call to function is_array\(\) with array\<string\> will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 2
+			path: src/IndexService/Worker/ElasticSearch/AbstractElasticSearch.php
+
+		-
+			message: '#^Offset ''acknowledged'' does not exist on array\<mixed, mixed\>\.$#'
+			identifier: offsetAccess.notFound
+			count: 1
+			path: src/IndexService/Worker/ElasticSearch/AbstractElasticSearch.php
+
+		-
+			message: '#^Call to function is_array\(\) with array\<string\> will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 2
+			path: src/IndexService/Worker/OpenSearch/AbstractOpenSearch.php
+
+		-
+			message: '#^Offset ''acknowledged'' does not exist on array\<mixed, mixed\>\.$#'
+			identifier: offsetAccess.notFound
+			count: 1
+			path: src/IndexService/Worker/OpenSearch/AbstractOpenSearch.php
+
+		-
+			message: '#^Instanceof between Catlyn\\EcommerceBundle\\Model\\AbstractCategory and Catlyn\\EcommerceBundle\\Model\\AbstractCategory will always evaluate to true\.$#'
+			identifier: instanceof.alwaysTrue
+			count: 1
+			path: src/IndexService/Worker/ProductCentricBatchProcessingWorker.php
+
+		-
+			message: '#^Loose comparison using \!\= between Catlyn\\EcommerceBundle\\PriceSystem\\PriceInfoInterface and null will always evaluate to true\.$#'
+			identifier: notEqual.alwaysTrue
+			count: 1
+			path: src/Model/AbstractSetProduct.php
+
+		-
+			message: '#^Call to function is_array\(\) with array will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 2
+			path: src/Model/DefaultMockup.php
+
+		-
+			message: '#^Method Catlyn\\EcommerceBundle\\OfferTool\\AbstractOfferToolProduct\:\:getById\(\) should return static\(Catlyn\\EcommerceBundle\\OfferTool\\AbstractOfferToolProduct\)\|null but returns Catlyn\\EcommerceBundle\\OfferTool\\AbstractOfferToolProduct\.$#'
+			identifier: return.type
 			count: 1
 			path: src/OfferTool/AbstractOfferToolProduct.php
 
 		-
-			message: "#^Parameter \\#1 \\$product of method Catlyn\\\\EcommerceBundle\\\\OfferTool\\\\AbstractOfferItem\\:\\:setProduct\\(\\) expects Catlyn\\\\Model\\\\Element\\\\AbstractElement\\|null, Catlyn\\\\EcommerceBundle\\\\Model\\\\CheckoutableInterface given\\.$#"
+			message: '#^Instanceof between Catlyn\\EcommerceBundle\\Model\\CheckoutableInterface and Catlyn\\EcommerceBundle\\Model\\CheckoutableInterface will always evaluate to true\.$#'
+			identifier: instanceof.alwaysTrue
+			count: 1
+			path: src/OfferTool/DefaultService.php
+
+		-
+			message: '#^Parameter \#1 \$product of method Catlyn\\EcommerceBundle\\OfferTool\\AbstractOfferItem\:\:setProduct\(\) expects Catlyn\\Model\\Element\\AbstractElement\|null, Catlyn\\EcommerceBundle\\Model\\CheckoutableInterface given\.$#'
+			identifier: argument.type
 			count: 2
 			path: src/OfferTool/DefaultService.php
 
 		-
-			message: "#^Parameter \\#1 \\$product of method Catlyn\\\\EcommerceBundle\\\\Model\\\\AbstractOrderItem\\:\\:setProduct\\(\\) expects Catlyn\\\\Model\\\\Element\\\\AbstractElement\\|null, Catlyn\\\\EcommerceBundle\\\\Model\\\\CheckoutableInterface given\\.$#"
+			message: '#^PHPDoc tag @var with type Catlyn\\EcommerceBundle\\PaymentManager\\V7\\Payment\\PaymentInterface is not subtype of native type Catlyn\\Model\\DataObject\\Objectbrick\|null\.$#'
+			identifier: varTag.nativeType
+			count: 1
+			path: src/OrderManager/V7/OrderAgent.php
+
+		-
+			message: '#^Call to function is_array\(\) with array\<string\> will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
 			count: 1
 			path: src/OrderManager/V7/OrderManager.php
 
 		-
-			message: "#^Parameter \\#1 \\$categories of method Catlyn\\\\EcommerceBundle\\\\PricingManager\\\\Condition\\\\CatalogCategory\\:\\:setCategories\\(\\) expects array\\<Catlyn\\\\EcommerceBundle\\\\Model\\\\AbstractCategory\\>, array\\<int\\<0, max\\>, Catlyn\\\\Model\\\\DataObject\\\\Concrete\\> given\\.$#"
+			message: '#^Call to function is_object\(\) with Catlyn\\EcommerceBundle\\PriceSystem\\PriceInterface will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: src/OrderManager/V7/OrderManager.php
+
+		-
+			message: '#^Call to function method_exists\(\) with Catlyn\\EcommerceBundle\\Model\\AbstractOrderItem and ''setPricingRules'' will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: src/OrderManager/V7/OrderManager.php
+
+		-
+			message: '#^Instanceof between Catlyn\\EcommerceBundle\\Model\\CheckoutableInterface and Catlyn\\EcommerceBundle\\Model\\CheckoutableInterface will always evaluate to true\.$#'
+			identifier: instanceof.alwaysTrue
+			count: 1
+			path: src/OrderManager/V7/OrderManager.php
+
+		-
+			message: '#^Parameter \#1 \$product of method Catlyn\\EcommerceBundle\\Model\\AbstractOrderItem\:\:setProduct\(\) expects Catlyn\\Model\\Element\\AbstractElement\|null, Catlyn\\EcommerceBundle\\Model\\CheckoutableInterface given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/OrderManager/V7/OrderManager.php
+
+		-
+			message: '#^Parameter \#1 \$categories of method Catlyn\\EcommerceBundle\\PricingManager\\Condition\\CatalogCategory\:\:setCategories\(\) expects array\<Catlyn\\EcommerceBundle\\Model\\AbstractCategory\>, list\<Catlyn\\Model\\DataObject\\Concrete\> given\.$#'
+			identifier: argument.type
 			count: 1
 			path: src/PricingManager/Condition/CatalogCategory.php
 
 		-
-			message: "#^Parameter \\#1 \\$products of method Catlyn\\\\EcommerceBundle\\\\PricingManager\\\\Condition\\\\CatalogProduct\\:\\:setProducts\\(\\) expects array\\<Catlyn\\\\EcommerceBundle\\\\Model\\\\AbstractProduct\\>, array\\<int\\<0, max\\>, Catlyn\\\\Model\\\\DataObject\\\\Concrete\\> given\\.$#"
+			message: '#^Cannot unset property Catlyn\\EcommerceBundle\\PricingManager\\Condition\\CatalogProduct\:\:\$products because it might have hooks in a subclass\.$#'
+			identifier: unset.possiblyHookedProperty
 			count: 1
 			path: src/PricingManager/Condition/CatalogProduct.php
 
 		-
-			message: "#^Parameter \\#3 \\$mode of function round expects 1\\|2\\|3\\|4, int given\\.$#"
+			message: '#^Parameter \#1 \$products of method Catlyn\\EcommerceBundle\\PricingManager\\Condition\\CatalogProduct\:\:setProducts\(\) expects array\<Catlyn\\EcommerceBundle\\Model\\AbstractProduct\>, list\<Catlyn\\Model\\DataObject\\Concrete\> given\.$#'
+			identifier: argument.type
 			count: 1
-			path: src/Type/Decimal.php
+			path: src/PricingManager/Condition/CatalogProduct.php
+
+		-
+			message: '#^Property Catlyn\\EcommerceBundle\\PricingManager\\Condition\\CatalogProduct\:\:\$products \(array\<Catlyn\\EcommerceBundle\\Model\\AbstractProduct\>\) in isset\(\) is not nullable\.$#'
+			identifier: isset.property
+			count: 1
+			path: src/PricingManager/Condition/CatalogProduct.php
+
+		-
+			message: '#^Unreachable statement \- code above always terminates\.$#'
+			identifier: deadCode.unreachable
+			count: 1
+			path: src/PricingManager/Condition/CatalogProduct.php
+
+		-
+			message: '#^Call to function is_array\(\) with array\<string\> will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: src/PricingManager/Condition/VoucherToken.php
+
+		-
+			message: '#^Instanceof between Catlyn\\EcommerceBundle\\Model\\CheckoutableInterface and Catlyn\\EcommerceBundle\\Model\\CheckoutableInterface will always evaluate to true\.$#'
+			identifier: instanceof.alwaysTrue
+			count: 1
+			path: src/PricingManager/PricingManager.php
+
+		-
+			message: '#^Call to function is_array\(\) with array will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: src/Tracking/AbstractProductData.php
+
+		-
+			message: '#^PHPDoc tag @var with type Catlyn\\EcommerceBundle\\Model\\ProductInterface is not subtype of native type Catlyn\\Model\\Element\\AbstractElement\|null\.$#'
+			identifier: varTag.nativeType
+			count: 1
+			path: src/Tracking/TrackingItemBuilder.php
+
+		-
+			message: '#^PHPDoc tag @var with type Catlyn\\EcommerceBundle\\Model\\ProductInterface\|Catlyn\\Model\\DataObject\\AbstractObject is not subtype of native type Catlyn\\EcommerceBundle\\Model\\CheckoutableInterface\.$#'
+			identifier: varTag.nativeType
+			count: 1
+			path: src/Tracking/TrackingItemBuilder.php
+
+		-
+			message: '#^Parameter \#1 \$array \(list\{0\: int, 1\?\: mixed, 2\?\: mixed, 3\?\: mixed\}\) of array_values is already a list, call has no effect\.$#'
+			identifier: arrayValues.list
+			count: 1
+			path: src/VoucherService/Token/Listing.php
+
+		-
+			message: '#^Call to function is_array\(\) with array will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 2
+			path: src/VoucherService/TokenManager/AbstractTokenManager.php
+
+		-
+			message: '#^Call to function is_array\(\) with array\<string\> will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: src/VoucherService/TokenManager/AbstractTokenManager.php
+
+		-
+			message: '#^Call to function method_exists\(\) with Catlyn\\EcommerceBundle\\Model\\AbstractVoucherTokenType and ''getOnlyTokenPerCart'' will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: src/VoucherService/TokenManager/AbstractTokenManager.php

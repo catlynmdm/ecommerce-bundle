@@ -46,6 +46,7 @@ class Listing extends AbstractOrderList implements OrderListInterface
 
         // reset query
         $this->queryBuilder = null;
+        $this->joined = [];
 
         return $this;
     }
@@ -101,17 +102,30 @@ class Listing extends AbstractOrderList implements OrderListInterface
 
     public function setOrder(string $order): static
     {
-        $this->getQueryBuilder()->add('orderBy', $order, false);
+        $this->getQueryBuilder()->orderBy($order);
 
         return $this;
+    }
+
+    /** @var array<string, true> aliases joined so far */
+    private array $joined = [];
+
+    /** True the first time an alias is asked for, false once it is joined. */
+    private function markJoined(string $alias): bool
+    {
+        if (isset($this->joined[$alias])) {
+            return false;
+        }
+        $this->joined[$alias] = true;
+
+        return true;
     }
 
     public function joinPricingRule(): static
     {
         $queryBuilder = $this->getQueryBuilder();
-        $joins = $queryBuilder->getQueryPart('from');
 
-        if (!array_key_exists('pricingRule', $joins)) {
+        if ($this->markJoined('pricingRule')) {
             $queryBuilder->leftJoin(
                 'orderItem',
                 'object_collection_PricingRule_' . OnlineShopOrderItem::classId(),
@@ -127,9 +141,7 @@ class Listing extends AbstractOrderList implements OrderListInterface
     {
         $queryBuilder = $this->getQueryBuilder();
 
-        $joins = $queryBuilder->getQueryPart('from');
-
-        if (!array_key_exists('OrderPriceModifications', $joins)) {
+        if ($this->markJoined('OrderPriceModifications')) {
             $queryBuilder->leftJoin(
                 '`order`',
                 'object_collection_OrderPriceModifications_' . OnlineShopOrder::classId(),
@@ -145,9 +157,7 @@ class Listing extends AbstractOrderList implements OrderListInterface
     {
         $queryBuilder = $this->getQueryBuilder();
 
-        $joins = $queryBuilder->getQueryPart('from');
-
-        if (!array_key_exists('paymentInfo', $joins)) {
+        if ($this->markJoined('paymentInfo')) {
             // create sub select
             $paymentQueryBuilder = Db::getConnection()->createQueryBuilder();
 
@@ -166,9 +176,7 @@ class Listing extends AbstractOrderList implements OrderListInterface
     {
         $queryBuilder = $this->getQueryBuilder();
 
-        $joins = $queryBuilder->getQueryPart('from');
-
-        if (!array_key_exists('orderItemObjects', $joins)) {
+        if ($this->markJoined('orderItemObjects')) {
             $queryBuilder->join('orderItem', 'objects', 'orderItemObjects',
                 'orderItemObjects.id = orderItem.product__id');
         }
@@ -180,9 +188,7 @@ class Listing extends AbstractOrderList implements OrderListInterface
     {
         $queryBuilder = $this->getQueryBuilder();
 
-        $joins = $queryBuilder->getQueryPart('from');
-
-        if (!array_key_exists('product', $joins)) {
+        if ($this->markJoined('product')) {
             $queryBuilder->join(
                 'orderItem',
                 'object_query_' . $classId,
@@ -204,9 +210,7 @@ class Listing extends AbstractOrderList implements OrderListInterface
     {
         $queryBuilder = $this->getQueryBuilder();
 
-        $joins = $queryBuilder->getQueryPart('from');
-
-        if (!array_key_exists('customer', $joins)) {
+        if ($this->markJoined('customer')) {
             $queryBuilder->join('`order`', 'object_' . $classId, 'customer',
                 'customer.id = order.customer__id'
             );
