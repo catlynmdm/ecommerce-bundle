@@ -13,6 +13,8 @@ First release as the Catlyn Ecommerce Bundle, based on `pimcore/ecommerce-framew
 - Removed: the target group pricing condition, the Universal Analytics trackers and the dependencies on the
   personalization and Google marketing bundles.
 - New: `TestPayment`, a payment provider for development and demo shops.
+- Payment providers no longer need a `PaymentProvider<Name>` brick on the order; without one their
+  authorization data is simply not stored there.
 - New: `catlyn_ecommerce_tracking_codes()` Twig function for the Tag Manager tracker.
 - Elasticsearch and OpenSearch tenants take the service id of a client (`es_client_name`,
   `opensearch_client_name`).
