@@ -3,6 +3,13 @@
 All notable changes to `catlyn/ecommerce-bundle`. The versions before 1.0.0 are those of
 `pimcore/ecommerce-framework-bundle`, see its own release notes.
 
+## 1.0.1 LTS
+
+- LICENSE.md is now the Catlyn license: GPLv3 only, with the copyright and trademark notices of the
+  original work. Those notices appear only there.
+- The per-file source headers were consolidated into one Catlyn GPLv3 header, as in Catlyn itself.
+- No code changes.
+
 ## 1.0.0 LTS
 
 First stable release, for Catlyn 1.0. It contains everything from the betas below.
