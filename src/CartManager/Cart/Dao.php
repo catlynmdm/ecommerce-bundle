@@ -54,7 +54,8 @@ class Dao extends \Catlyn\Model\Dao\AbstractDao
 
     public function create(): void
     {
-        $this->db->insert(self::TABLE_NAME, []);
+        // insert the whole row: strict SQL mode refuses NOT NULL columns without a value
+        $this->db->insert(self::TABLE_NAME, $this->collectData());
         $this->model->setId($this->db->lastInsertId());
     }
 
@@ -62,12 +63,24 @@ class Dao extends \Catlyn\Model\Dao\AbstractDao
     {
         if (!$this->model->getId()) {
             $this->create();
+
+            return;
         }
 
         $this->update();
     }
 
     public function update(): void
+    {
+        $this->db->update(self::TABLE_NAME, $this->collectData(), ['id' => $this->model->getId()]);
+    }
+
+    /**
+     * The row of the model: the fields to save, serialized where needed.
+     *
+     * @return array<string, mixed>
+     */
+    private function collectData(): array
     {
         $data = [];
         foreach ($this->fieldsToSave as $field) {
@@ -79,12 +92,15 @@ class Dao extends \Catlyn\Model\Dao\AbstractDao
                     $value = serialize($value);
                 } elseif (is_bool($value)) {
                     $value = (int)$value;
+                } elseif ($value === null && in_array($field, ['creationDateTimestamp', 'modificationDateTimestamp'], true)) {
+                    // NOT NULL columns
+                    $value = time();
                 }
                 $data[$field] = $value;
             }
         }
 
-        $this->db->update(self::TABLE_NAME, $data, ['id' => $this->model->getId()]);
+        return $data;
     }
 
     /**
