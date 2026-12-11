@@ -2,7 +2,7 @@
   "name": "catlyn/ecommerce-bundle",
   "description": "E-commerce framework for Catlyn: product index and filters, cart, pricing rules, vouchers, checkout, payment and orders",
   "type": "catlyn-bundle",
-  "license": "GPL-3.0-or-later",
+  "license": "GPL-3.0-only",
   "homepage": "https://catlyn.io",
   "keywords": [
     "catlyn",
