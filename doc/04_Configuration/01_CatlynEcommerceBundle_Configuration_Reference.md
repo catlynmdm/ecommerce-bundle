@@ -15,6 +15,9 @@ catlyn_ecommerce:
     # Default scale used for Decimal objects
     decimal_scale:        4
 
+    # Extra classes or interfaces (with their subclasses and implementations) that may be restored from serialized carts, pricing rules and mockup caches
+    unserialize_allowed_classes: []
+
     # Configuration of Catlyn backend menu entries
     catlyn:
         menu:

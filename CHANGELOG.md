@@ -3,6 +3,23 @@
 All notable changes to `catlyn/ecommerce-bundle`. The versions before 1.0.0 are those of
 `pimcore/ecommerce-framework-bundle`, see its own release notes.
 
+## 1.0.2 LTS
+
+- Security: pricing rules, session carts, mockup cache entries and index queue items no longer restore
+  arbitrary PHP classes when unserialized (PHP object injection). Only these are restored:
+  - pricing rule conditions and actions: classes implementing `ConditionInterface` or `ActionInterface`
+    and the classes configured under `pricing_manager.conditions` / `actions`;
+  - session carts: classes implementing `CartInterface` or `CartItemInterface`, subclasses of
+    `AbstractCartCheckoutData` and the configured cart classes;
+  - mockups: `DefaultMockup` and its subclasses;
+  - in all three: `stdClass`, `DateTime`, `DateTimeImmutable`, `DateTimeZone`, `DateInterval`, Carbon and
+    `Decimal`, plus anything listed in the new `unserialize_allowed_classes` option.
+  Rule labels and descriptions restore no objects; index queue items are passed as JSON.
+- A pricing rule whose stored conditions or actions hold another class is disabled and logged; saving it in
+  the admin again makes it usable. Such a session cart is dropped, such a mockup is rebuilt.
+- Existing rules, carts and caches stay readable, also with the old `Pimcore\Bundle\EcommerceFrameworkBundle`
+  class names.
+
 ## 1.0.1 LTS
 
 - LICENSE.md is now the Catlyn license: GPLv3 only, with the copyright and trademark notices of the

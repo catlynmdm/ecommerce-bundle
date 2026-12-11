@@ -69,8 +69,9 @@ class ProcessPreparationQueueCommand extends AbstractIndexServiceCommand
     {
         $tenantNameFilterList = $input->getOption('tenant');
         $combinedRows = $this->indexUpdateService->fetchProductIdsForPreparation($tenantNameFilterList);
+        // the parallelization passes items as strings: plain rows, so JSON is enough
         $rowsWithSerializedItems = array_map(function ($row) {
-            return serialize($row);
+            return json_encode($row, JSON_THROW_ON_ERROR);
         }, $combinedRows);
 
         return $rowsWithSerializedItems;
@@ -78,7 +79,7 @@ class ProcessPreparationQueueCommand extends AbstractIndexServiceCommand
 
     protected function runSingleCommand(string $serializedRow, InputInterface $input, OutputInterface $output): void
     {
-        $row = unserialize($serializedRow);
+        $row = self::decodeRow($serializedRow);
         $id = $row['id'];
         $openTenants = $row['tenants'];
 

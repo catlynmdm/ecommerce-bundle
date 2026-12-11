@@ -106,6 +106,10 @@ final class Configuration implements ConfigurationInterface
                     ->min(0)
                     ->defaultValue(4)
                 ->end()
+                ->arrayNode('unserialize_allowed_classes')
+                    ->info('Extra classes or interfaces (with their subclasses and implementations) that may be restored from serialized carts, pricing rules and mockup caches')
+                    ->scalarPrototype()->cannotBeEmpty()->end()
+                ->end()
             ->end();
     }
 

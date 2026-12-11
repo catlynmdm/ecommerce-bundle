@@ -10,11 +10,13 @@
 
 namespace Catlyn\EcommerceBundle\PricingManager;
 
+use Catlyn\EcommerceBundle\Exception\UnserializeException;
 use Catlyn\EcommerceBundle\Factory;
 use Catlyn\EcommerceBundle\PricingManager\Action\CartActionInterface;
 use Catlyn\EcommerceBundle\PricingManager\Action\ProductActionInterface;
 use Catlyn\EcommerceBundle\PricingManager\Condition\BracketInterface;
 use Catlyn\EcommerceBundle\PricingManager\Rule\Dao;
+use Catlyn\EcommerceBundle\Tools\SafeUnserializer;
 use Catlyn\Cache\RuntimeCache;
 use Catlyn\Logger;
 use Catlyn\Model\AbstractModel;
@@ -56,6 +58,13 @@ class Rule extends AbstractModel implements RuleInterface
 
     protected int $prio = 0;
 
+    /**
+     * Stored parts (condition, actions) that could not be restored safely; while any is set the rule never applies.
+     *
+     * @var array<string, true>
+     */
+    protected array $unreadable = [];
+
     public static function getById(int $id): Rule|RuleInterface|null
     {
         $cacheKey = Dao::TABLE_NAME . '_' . $id;
@@ -92,24 +101,50 @@ class Rule extends AbstractModel implements RuleInterface
     {
         $method = 'set' . $key;
         if (method_exists($this, $method)) {
-            switch ($method) {
-                // localized fields
+            switch (strtolower($method)) {
+                // localized fields: arrays of strings, no objects
                 case 'setlabel':
                 case 'setdescription':
-                    $value = unserialize($value);
-                    if ($value === false) {
-                        return $this;
-                    } else {
+                    try {
+                        $value = is_string($value) ? SafeUnserializer::unserializeScalars($value) : null;
+                    } catch (UnserializeException $e) {
+                        Logger::error(sprintf('Pricing rule %s: %s of the rule is not readable: %s', $this->getId(), $key, $e->getMessage()));
+                        $value = null;
+                    }
+                    if (is_array($value)) {
                         $this->$key = $value;
                     }
 
                     return $this;
 
-                    // objects
+                    // conditions and actions: only condition, action and value classes
                 case 'setactions':
                 case 'setcondition':
-                    $value = unserialize($value);
-                    if ($value === false) {
+                    if (!is_string($value) || $value === '') {
+                        return $this;
+                    }
+
+                    try {
+                        $value = SafeUnserializer::unserializePricingRule($value);
+                    } catch (UnserializeException $e) {
+                        // never run a rule with a dropped condition or action: it could apply to everything
+                        Logger::error(sprintf('Pricing rule %s is disabled, its %s are not readable: %s', $this->getId(), $key, $e->getMessage()));
+                        $this->unreadable[$key] = true;
+
+                        return $this;
+                    }
+
+                    if ($value === false || $value === null) {
+                        return $this;
+                    }
+
+                    $valid = strtolower($method) === 'setcondition'
+                        ? $value instanceof ConditionInterface
+                        : is_array($value) && array_filter($value, fn ($action) => !$action instanceof ActionInterface) === [];
+                    if (!$valid) {
+                        Logger::error(sprintf('Pricing rule %s is disabled, its %s have an unexpected type.', $this->getId(), $key));
+                        $this->unreadable[$key] = true;
+
                         return $this;
                     }
             }
@@ -196,12 +231,13 @@ class Rule extends AbstractModel implements RuleInterface
 
     public function getActive(): bool
     {
-        return $this->active;
+        return $this->active && $this->unreadable === [];
     }
 
     public function setCondition(ConditionInterface $condition): static
     {
         $this->condition = $condition;
+        unset($this->unreadable['condition']);
 
         return $this;
     }
@@ -219,6 +255,7 @@ class Rule extends AbstractModel implements RuleInterface
     public function setActions(array $action): static
     {
         $this->action = $action;
+        unset($this->unreadable['actions']);
 
         return $this;
     }
@@ -268,6 +305,10 @@ class Rule extends AbstractModel implements RuleInterface
      */
     public function check(EnvironmentInterface $environment): bool
     {
+        if ($this->unreadable !== []) {
+            return false;
+        }
+
         $condition = $this->getCondition();
         if ($condition) {
             return $condition->check($environment);
