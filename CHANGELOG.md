@@ -19,6 +19,7 @@ All notable changes to `catlyn/ecommerce-bundle`. The versions before 1.0.0 are 
   the admin again makes it usable. Such a session cart is dropped, such a mockup is rebuilt.
 - Existing rules, carts and caches stay readable, also with the old `Pimcore\Bundle\EcommerceFrameworkBundle`
   class names.
+- The Composer license id is now `GPL-3.0-only`, matching LICENSE.md.
 
 ## 1.0.1 LTS
 
