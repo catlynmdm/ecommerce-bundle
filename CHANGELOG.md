@@ -3,6 +3,12 @@
 All notable changes to `catlyn/ecommerce-bundle`. The versions before 1.0.0 are those of
 `pimcore/ecommerce-framework-bundle`, see its own release notes.
 
+## 1.0.3 LTS
+
+- Works with strict SQL mode, which Catlyn uses since 1.0.3: saving a new pricing rule or a new database cart
+  failed with "Field 'prio' doesn't have a default value" (or `userid`, `creationDateTimestamp`). New rules
+  and carts are now inserted with all their columns.
+
 ## 1.0.2 LTS
 
 - Security: pricing rules, session carts, mockup cache entries and index queue items no longer restore

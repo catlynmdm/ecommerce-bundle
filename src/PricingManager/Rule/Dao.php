@@ -61,7 +61,8 @@ class Dao extends AbstractDao
      */
     public function create(): void
     {
-        $this->db->insert(self::TABLE_NAME, []);
+        // insert the whole row: strict SQL mode refuses NOT NULL columns without a value
+        $this->db->insert(self::TABLE_NAME, Helper::quoteDataIdentifiers($this->db, $this->collectData()));
         $this->model->setId((int) $this->db->lastInsertId());
     }
 
@@ -74,6 +75,8 @@ class Dao extends AbstractDao
         $this->db->transactional(function () {
             if (!$this->model->getId()) {
                 $this->create();
+
+                return;
             }
 
             $this->update();
@@ -82,6 +85,16 @@ class Dao extends AbstractDao
     }
 
     public function update(): void
+    {
+        $this->db->update(self::TABLE_NAME, Helper::quoteDataIdentifiers($this->db, $this->collectData()), ['id' => $this->model->getId()]);
+    }
+
+    /**
+     * The row of the model: the fields to save, serialized where needed.
+     *
+     * @return array<string, mixed>
+     */
+    private function collectData(): array
     {
         $data = [];
 
@@ -105,12 +118,15 @@ class Dao extends AbstractDao
                     $value = serialize($value);
                 } elseif (is_bool($value)) {
                     $value = (int)$value;
+                } elseif ($value === null && in_array($field, ['condition', 'actions'], true)) {
+                    // NOT NULL columns; an empty string reads back as "no condition"
+                    $value = '';
                 }
                 $data[$field] = $value;
             }
         }
 
-        $this->db->update(self::TABLE_NAME, Helper::quoteDataIdentifiers($this->db, $data), ['id' => $this->model->getId()]);
+        return $data;
     }
 
     /**
