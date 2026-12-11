@@ -12,8 +12,10 @@ declare(strict_types=1);
 namespace Catlyn\EcommerceBundle\IndexService\Worker;
 
 use Catlyn\EcommerceBundle\Exception\InvalidConfigException;
+use Catlyn\EcommerceBundle\Exception\UnserializeException;
 use Catlyn\EcommerceBundle\IndexService\Config\MockupConfigInterface;
 use Catlyn\EcommerceBundle\Model\DefaultMockup;
+use Catlyn\EcommerceBundle\Tools\SafeUnserializer;
 use Catlyn\Cache;
 use Catlyn\Logger;
 
@@ -105,7 +107,12 @@ abstract class AbstractMockupCacheWorker extends ProductCentricBatchProcessingWo
         $cachedItem = Cache::load($key);
 
         if (is_string($cachedItem)) {
-            $cachedItem = unserialize($cachedItem);
+            try {
+                $cachedItem = SafeUnserializer::unserializeMockup($cachedItem);
+            } catch (UnserializeException $e) {
+                Logger::warning("Mockup cache entry for element with ID $objectId is not readable, rebuilding it: " . $e->getMessage());
+                $cachedItem = null;
+            }
         }
         if ($cachedItem instanceof DefaultMockup) {
             return $cachedItem;

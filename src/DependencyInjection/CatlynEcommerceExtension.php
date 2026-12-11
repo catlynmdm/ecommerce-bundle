@@ -73,6 +73,7 @@ final class CatlynEcommerceExtension extends ConfigurableExtension implements Pr
 
         $container->setParameter('catlyn_ecommerce.catlyn.config', $config['catlyn']);
         $container->setParameter('catlyn_ecommerce.decimal_scale', $config['decimal_scale']);
+        $container->setParameter('catlyn_ecommerce.unserialize_allowed_classes', $config['unserialize_allowed_classes']);
 
         $loader->load('services.yaml');
         $loader->load('event_listeners.yaml');
@@ -139,6 +140,7 @@ final class CatlynEcommerceExtension extends ConfigurableExtension implements Pr
     private function registerCartManagerConfiguration(ContainerBuilder $container, array $config): void
     {
         $mapping = [];
+        $cartClasses = [];
 
         foreach ($config['tenants'] as $tenant => $tenantConfig) {
             $cartManager = new ChildDefinition($tenantConfig['cart_manager_id']);
@@ -148,6 +150,12 @@ final class CatlynEcommerceExtension extends ConfigurableExtension implements Pr
 
             if (!empty($tenantConfig['cart']['factory_options'])) {
                 $cartFactory->setArgument('$options', $tenantConfig['cart']['factory_options']);
+
+                foreach (['cart_class_name', 'guest_cart_class_name'] as $option) {
+                    if (is_string($tenantConfig['cart']['factory_options'][$option] ?? null)) {
+                        $cartClasses[] = $tenantConfig['cart']['factory_options'][$option];
+                    }
+                }
             }
 
             $priceCalculatorFactory = new ChildDefinition($tenantConfig['price_calculator']['factory_id']);
@@ -171,6 +179,8 @@ final class CatlynEcommerceExtension extends ConfigurableExtension implements Pr
 
             $mapping[$tenant] = $aliasName;
         }
+
+        $container->setParameter('catlyn_ecommerce.cart_manager.cart_classes', array_values(array_unique($cartClasses)));
 
         $this->setupTenantAwareComponentLocator(
             $container,

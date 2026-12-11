@@ -12,6 +12,9 @@ declare(strict_types=1);
 namespace Catlyn\EcommerceBundle\CartManager;
 
 use Catlyn\EcommerceBundle\EventListener\SessionBagListener;
+use Catlyn\EcommerceBundle\Exception\UnserializeException;
+use Catlyn\EcommerceBundle\Tools\SafeUnserializer;
+use Catlyn\Logger;
 use Symfony\Component\HttpFoundation\Exception\SessionNotFoundException;
 use Symfony\Component\HttpFoundation\Session\Attribute\AttributeBagInterface;
 
@@ -113,9 +116,32 @@ class SessionCart extends AbstractCart implements CartInterface
         if (null === static::$unserializedCarts) {
             static::$unserializedCarts = [];
 
-            foreach (static::getSessionBag()->get('carts') as $serializedCart) {
-                $cart = unserialize($serializedCart);
+            $sessionBag = static::getSessionBag();
+            $carts = $sessionBag->get('carts');
+            $dropped = false;
+
+            foreach ($carts as $key => $serializedCart) {
+                $cart = null;
+
+                try {
+                    $cart = is_string($serializedCart) ? SafeUnserializer::unserializeCart($serializedCart) : null;
+                } catch (UnserializeException $e) {
+                    Logger::warning('Session cart dropped: ' . $e->getMessage());
+                }
+
+                if (!$cart instanceof self || $cart->getId() === null) {
+                    // not a cart this code wrote: drop it instead of failing on every request
+                    unset($carts[$key]);
+                    $dropped = true;
+
+                    continue;
+                }
+
                 static::$unserializedCarts[$cart->getId()] = $cart;
+            }
+
+            if ($dropped) {
+                $sessionBag->set('carts', $carts);
             }
         }
 

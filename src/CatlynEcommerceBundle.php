@@ -15,6 +15,7 @@ use Catlyn\Bundle\ApplicationLoggerBundle\CatlynApplicationLoggerBundle;
 use Catlyn\EcommerceBundle\DependencyInjection\Compiler\RegisterConfiguredServicesPass;
 use Catlyn\EcommerceBundle\DependencyInjection\LegacyConfigExtension;
 use Catlyn\EcommerceBundle\Tools\Installer;
+use Catlyn\EcommerceBundle\Tools\SafeUnserializer;
 use Catlyn\EcommerceBundle\Type\Decimal;
 use Catlyn\Extension\Bundle\AbstractCatlynBundle;
 use Catlyn\Extension\Bundle\CatlynBundleAdminClassicInterface;
@@ -72,6 +73,16 @@ class CatlynEcommerceBundle extends AbstractCatlynBundle implements DependentBun
         $container = $this->container;
         // set default decimal scale from config
         Decimal::setDefaultScale($container->getParameter('catlyn_ecommerce.decimal_scale'));
+
+        // classes that may be restored from serialized carts, pricing rules and mockups
+        SafeUnserializer::configure(
+            $container->getParameter('catlyn_ecommerce.unserialize_allowed_classes'),
+            array_merge(
+                array_values($container->getParameter('catlyn_ecommerce.pricing_manager.condition_mapping')),
+                array_values($container->getParameter('catlyn_ecommerce.pricing_manager.action_mapping'))
+            ),
+            $container->getParameter('catlyn_ecommerce.cart_manager.cart_classes')
+        );
     }
 
     public function getInstaller(): Installer
